@@ -22,13 +22,13 @@ There is no test suite.
 
 ## Architecture
 
-- `src/App.tsx` — shared shell (background, `Navbar`, `Footer`, `ScrollToTop`) and routes: `/` (Home), `/workshops` (list), `/workshop/:id` (detail), anything else redirects to `/`. SPA fallback is configured in both `vercel.json` and `public/_redirects`.
+- `src/App.tsx` — routes are language-prefixed: `/:lang` (`fr` | `en`) → `LangLayout` validates the segment and wraps the shell (`Navbar`, `Footer`, skip-link, background) in `I18nProvider`; children are `index` (Home), `workshops`, `workshop/:id`. Un-prefixed legacy URLs (`/workshops`) are redirected to `/<detected-lang>/...`; `/` redirects to the detected language (localStorage `lang`, then `navigator.language`, default `en`). SPA fallback is in both `vercel.json` and `public/_redirects`.
+- **i18n** (`src/i18n/`): `fr.ts` is the source dictionary (its type is `Dictionary`), `en.ts` must match it. Use `const { t, lang, path } = useI18n()`; always build internal links with `path('/workshops')` so the language prefix is kept. Content data uses `Localized` (`{ fr, en }`) fields.
+- **Theming**: light/dark via a `.dark` class on `<html>` (set before paint by an inline script in `index.html`, toggled by `hooks/useTheme`). Components use semantic Tailwind tokens defined in `src/index.css` (`bg-surface`, `bg-surface-2`, `border-line`, `text-fg`, `text-muted`, `text-subtle`, `text-brand`, `text-warn`) instead of `slate-*`/`white`; use `bg-brand-solid` for fixed-colour solid backgrounds. Logos swap with `ThemedImage` (`*-white.png` variants in `public/`).
 - **Content is data-driven**:
-  - `src/data/links.ts` — `socialLinks` and `events` arrays; the "Our Previous Events" section only renders when `events` is non-empty.
-  - `src/data/workshops.ts` — `workshops` list used by the Workshops page cards.
-- **Workshop detail pages need two registrations.** Each workshop has an entry in `src/data/workshops.ts` (card: id, title, description, image) *and* a page component in `src/pages/workshop-details/` that wraps `components/WorkshopDetail` with its resources (PDF / video / link). The component must be added to the `workshopPages` map in `src/pages/workshop-details/index.ts`, keyed by the same `id`; `WorkshopRoute` redirects to `/workshops` if the id is unmapped.
+  - `src/data/links.ts` — `socialLinks` and `events`; the events section only renders when `events` is non-empty.
+  - `src/data/workshops.ts` — single source for workshops (localized title/summary/description + `resources`). Adding a workshop = one entry here; `WorkshopDetail` renders every workshop generically.
 - Workshop images/PDFs are served from `public/workshops/` and referenced by absolute path (`/workshops/...`).
-- Theme tokens (`ieee-blue` `#00629B`, CS orange `#FAA41A`, Montserrat headings, Inter body) are defined in `src/index.css`.
 - `dist/` is committed/present locally but is build output; don't edit it.
 
 ## Git workflow

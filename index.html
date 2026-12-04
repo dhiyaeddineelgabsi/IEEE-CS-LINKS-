@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/cs-logo.png" />
@@ -10,6 +10,14 @@
       content="Official website of the IEEE Computer Society ENIT Student Chapter — our links, workshops, events and resources in one place."
     />
     <meta name="theme-color" content="#00629B" />
+    <script>
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    </script>
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="IEEE CS ENIT" />
     <meta property="og:title" content="IEEE CS ENIT | Official Website" />
