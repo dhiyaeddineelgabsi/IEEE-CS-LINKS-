@@ -51,8 +51,7 @@ const fr = {
     followCta: 'Suivre',
     events: 'Nos événements',
     nextEvent: 'Prochain événement',
-    pillars: 'Ce qui se passe ici',
-    pillarsIntro: 'Tout commence à zéro. Il suffit d’un peu de curiosité.',
+    pillars: 'Ce que nous faisons',
   },
   hero: {
     eyebrow: 'Chapitre étudiant · ENIT · Tunis',
@@ -60,8 +59,8 @@ const fr = {
       'Apprendre, pratiquer et partager autour de l’informatique à l’ENIT.',
     words: ['Apprendre', 'Pratiquer', 'Partager'],
     scroll: 'Défiler vers le contenu',
-    ctaPrimary: 'Voir nos événements',
-    ctaSecondary: 'Rejoindre le chapitre',
+    ctaPrimary: 'Découvrir nos workshops',
+    ctaSecondary: 'Nous suivre',
   },
   stats: {
     workshops: 'Workshops',
@@ -69,17 +68,14 @@ const fr = {
   },
   pillars: {
     learn: {
-      caption: 'Supports et replays en ligne',
       title: 'Apprendre',
       text: 'Des workshops techniques, de Git au Competitive Programming, avec supports et replays disponibles en ligne.',
     },
     practice: {
-      caption: 'Bootcamps et concours',
       title: 'Pratiquer',
       text: 'Un bootcamp de Competitive Programming pour s’entraîner sur des problèmes types et préparer les concours.',
     },
     connect: {
-      caption: 'Une communauté depuis 2018',
       title: 'Se rencontrer',
       text: 'Des événements et une communauté d’étudiants passionnés d’informatique à l’ENIT.',
     },
@@ -104,8 +100,6 @@ const fr = {
     branchAlt: 'Logo IEEE ENIT Student Branch',
     ieeeCs: 'IEEE Computer Society',
     rights: 'Tunis, Tunisie',
-    tagline: 'Apprendre, construire et partager l’informatique à l’ENIT depuis 2018.',
-    explore: 'Explorer',
   },
   events: {
     title: 'Nos événements',
@@ -190,26 +184,10 @@ const fr = {
     demo: 'Démo',
   },
   sponsors: {
-    title: 'Ils nous soutiennent',
+    title: 'Nos sponsors',
     intro:
       'Merci à celles et ceux qui soutiennent nos événements et font vivre la communauté tech de l’ENIT.',
     ieee: 'Soutiens IEEE',
-    become: 'Votre logo ici ?',
-    becomeCta: 'Devenir partenaire',
-  },
-  join: {
-    label: 'Membres',
-    title: 'Devenir membre',
-    text:
-      'Débutants bienvenus. Nos workshops sont ouverts à tous les étudiants de l’ENIT ; en devenant membre IEEE et Computer Society, tu profites en plus des ressources et du réseau IEEE dans le monde entier.',
-    cta: 'Adhérer à l’IEEE',
-    contact: 'Nous écrire',
-    benefits: {
-      workshops: { title: 'Workshops et bootcamps', text: 'Des sessions pratiques toute l’année, avec les supports en ligne.' },
-      resources: { title: 'Ressources IEEE', text: 'Publications, webinaires et réductions de l’IEEE et de la Computer Society.' },
-      contests: { title: 'Compétitions', text: 'IEEEXtreme, hackathons et challenges, en équipe avec le chapitre.' },
-      network: { title: 'Réseau et leadership', text: 'Organiser des événements, rejoindre le bureau, rencontrer des professionnels.' },
-    },
   },
   station: {
     title: 'Explorer la station',

@@ -80,9 +80,8 @@ export default function About() {
       </section>
 
       <section aria-labelledby="history-heading" className="flex scroll-mt-24 flex-col gap-4 lg:gap-5" id="history">
-        <SectionTitle id="history-heading" intro={t.about.historyIntro}>
-          {t.about.historyTitle}
-        </SectionTitle>
+        <SectionTitle id="history-heading">{t.about.historyTitle}</SectionTitle>
+        <p className="mx-auto max-w-xl text-center text-sm text-muted">{t.about.historyIntro}</p>
         <Reveal>
           <Tesseract years={years} counts={counts} selected={year} onSelect={setYear} labelledBy="history-heading" />
         </Reveal>

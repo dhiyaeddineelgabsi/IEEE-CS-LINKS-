@@ -7,7 +7,6 @@ import { Highlights, LatestEvents } from "../components/EventsShowcase";
 import ProjectsPreview from "../components/ProjectsPreview";
 import Sponsors from "../components/Sponsors";
 import AchievementsPreview from "../components/AchievementsPreview";
-import JoinSection from "../components/JoinSection";
 import StationRing from "../components/StationRing";
 import WorkshopsPreview from "../components/WorkshopsPreview";
 import SectionTitle from "../components/SectionTitle";
@@ -34,9 +33,11 @@ export default function Home() {
         }}
       />
       <Hero />
-      <Pillars />
       <Reveal>
         <StationRing />
+      </Reveal>
+      <Reveal>
+        <Pillars />
       </Reveal>
       <Reveal>
         <NextEvent />
@@ -49,16 +50,13 @@ export default function Home() {
         <LatestEvents />
       </Reveal>
       <Reveal>
-        <JoinSection />
-      </Reveal>
-      <Reveal>
         <AchievementsPreview />
       </Reveal>
       <Reveal>
-        <ProjectsPreview />
+        <WorkshopsPreview />
       </Reveal>
       <Reveal>
-        <WorkshopsPreview />
+        <ProjectsPreview />
       </Reveal>
       <Reveal>
         <Sponsors />
@@ -70,9 +68,10 @@ export default function Home() {
           aria-labelledby="follow-heading"
           className="flex scroll-mt-24 flex-col gap-4 lg:gap-5"
         >
-          <SectionTitle id="follow-heading" intro={t.home.followText}>
-            {t.home.follow}
-          </SectionTitle>
+          <SectionTitle id="follow-heading">{t.home.follow}</SectionTitle>
+          <p className="mx-auto max-w-md text-center text-sm text-muted">
+            {t.home.followText}
+          </p>
 
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-5">
             {socialLinks.map((link) => (
