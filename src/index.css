@@ -18,11 +18,12 @@
   color-scheme: light;
 }
 
+/* Dark = deep space: near-black blue, IEEE blue for links, accretion orange for actions. */
 .dark {
-  --page: #0a1120;
-  --surface: #111b2f;
-  --surface-2: #1b2842;
-  --line: #26344f;
+  --page: #04070e;
+  --surface: #0b1322;
+  --surface-2: #142036;
+  --line: #1e2c46;
   --fg: #f1f5f9;
   --muted: #b8c4d6;
   --subtle: #93a2b8;
@@ -136,6 +137,44 @@ body {
   to { opacity: 1; transform: none; }
 }
 .page-in { animation: page-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* ---- Space theme (kept subtle) ---- */
+.dark .matrix-bg {
+  opacity: 0.35;
+}
+
+/* Soft accretion-disk glow used behind key elements. */
+.glow-orange {
+  box-shadow: 0 0 0 1px rgba(250, 164, 26, 0.35), 0 10px 40px -12px rgba(250, 164, 26, 0.55);
+}
+
+/* Section eyebrow, e.g. "// MISSION LOG". */
+.eyebrow {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cs-orange-text, #b45309);
+}
+.dark .eyebrow {
+  --cs-orange-text: #faa41a;
+}
+
+/* Timeline line drawn as the list scrolls into view. */
+.trajectory {
+  transform-origin: top;
+  transform: scaleY(0);
+  transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.trajectory-in {
+  transform: scaleY(1);
+}
+
+@keyframes beacon {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(250, 164, 26, 0.55); }
+  50% { box-shadow: 0 0 0 7px rgba(250, 164, 26, 0); }
+}
+.beacon { animation: beacon 2.4s ease-in-out infinite; }
 
 @keyframes lb-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes lb-zoom { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
