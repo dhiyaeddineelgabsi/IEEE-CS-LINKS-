@@ -249,3 +249,12 @@ header {
 .intro-caption {
   animation: intro-caption 2.6s ease both;
 }
+@media (hover: hover) and (pointer: fine) {
+  .flip-hover:hover .badge-flip,
+  .flip-hover:focus-visible .badge-flip {
+    transform: rotateY(180deg);
+  }
+  .flip-hover:hover .badge-flip[data-flipped="true"] {
+    transform: rotateY(0deg);
+  }
+}

@@ -23,7 +23,12 @@ function RotatingWord({ words }: { words: readonly string[] }) {
   }, [words.length])
   return (
     <span key={i} className="tag-swap inline-block font-bold text-cs-orange">
-      {export default function Hero() {
+      {words[i % words.length]}
+    </span>
+  )
+}
+
+export default function Hero() {
   const { t, lang, path } = useI18n()
   const video = !useSyncExternalStore(subscribeMotion, reduceMotion, () => false)
   const showStats = stats.length >= 2
