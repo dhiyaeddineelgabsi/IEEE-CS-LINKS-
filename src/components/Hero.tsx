@@ -51,7 +51,7 @@ export default function Hero() {
             preload="auto"
             poster="/hero/techx-loop-poster.webp"
             tabIndex={-1}
-            className="h-full w-full object-cover sm:opacity-30 sm:mix-blend-luminosity"
+            className="h-full w-full object-cover"
           >
             <source src="/hero/techx-loop.mp4" type="video/mp4" />
           </video>
@@ -62,22 +62,24 @@ export default function Hero() {
             width={1280}
             height={720}
             fetchPriority="high"
-            className="h-full w-full object-cover sm:opacity-25 sm:mix-blend-luminosity"
+            className="h-full w-full object-cover"
           />
         )}
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#00497a] to-transparent sm:hidden" />
-        <div className="absolute inset-0 hidden bg-gradient-to-b from-[#002a45]/60 via-transparent to-[#002a45]/70 sm:block" />
+        <div className="absolute inset-0 hidden bg-[#002a45]/40 sm:block" />
+        <div className="absolute inset-0 hidden bg-[radial-gradient(ellipse_at_center,rgba(0,34,56,0.55)_0%,rgba(0,34,56,0.15)_70%)] sm:block" />
+        <div className="absolute inset-0 hidden bg-gradient-to-b from-[#002a45]/50 via-transparent to-[#002a45]/60 sm:block" />
       </div>
       <div
         aria-hidden="true"
-        className="absolute inset-0 opacity-30 [background-image:radial-gradient(circle,rgba(255,255,255,0.35)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
+        className="absolute inset-0 opacity-15 [background-image:radial-gradient(circle,rgba(255,255,255,0.35)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
       />
       <div
         aria-hidden="true"
         className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-cs-orange/25 blur-3xl"
       />
 
-      <div className="relative flex flex-col items-center">
+      <div className="relative flex flex-col items-center [text-shadow:0_2px_14px_rgba(0,20,40,0.55)]">
         <img
           src="/cs-logo-white.png"
           alt=""
