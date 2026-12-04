@@ -34,6 +34,7 @@ const fr = {
     primary: 'Navigation principale',
     skip: 'Aller au contenu',
     switchTo: 'Passer en anglais',
+    language: 'Langue',
     themeToLight: 'Activer le thème clair',
     themeToDark: 'Activer le thème sombre',
   },
