@@ -8,6 +8,7 @@ const fr = {
       workshops: 'Supports, vidéos et ressources des workshops et bootcamps organisés par IEEE CS ENIT.',
       projects: 'Les projets étudiants portés par le chapitre IEEE Computer Society ENIT.',
       team: 'Le bureau du chapitre étudiant IEEE Computer Society ENIT.',
+      achievements: 'Prix, distinctions et classements obtenus par le chapitre IEEE Computer Society ENIT et ses membres.',
       about: 'Qui nous sommes, nos valeurs et toute l’histoire du chapitre IEEE Computer Society ENIT, année par année.',
     },
   },
@@ -181,6 +182,21 @@ const fr = {
     intro:
       'Merci à celles et ceux qui soutiennent nos événements et font vivre la communauté tech de l’ENIT.',
     ieee: 'Soutiens IEEE',
+  },
+  achievements: {
+    title: 'Nos distinctions',
+    eyebrow: '// Jalons de mission',
+    intro: 'Les prix, labels et classements qui jalonnent le parcours du chapitre et de ses membres.',
+    cta: 'Toutes nos distinctions',
+    proof: 'Voir la source',
+    event: 'Événement',
+    empty: 'Les distinctions du chapitre arrivent bientôt.',
+    levels: {
+      local: 'Local',
+      national: 'National',
+      regional: 'Région 8',
+      international: 'International',
+    },
   },
   social: {
     instagram: 'Résumés d’événements, annonces et communauté',
