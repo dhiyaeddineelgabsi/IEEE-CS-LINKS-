@@ -267,3 +267,17 @@ header {
 .seat-in {
   animation: seat-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+/* Stone colours for the pillar columns (a touch of IEEE blue in the shadows). */
+.pillars-stone {
+  --col-light: #f3f6f9;
+  --col-mid: #d9e2ea;
+  --col-dark: #9fb2c4;
+  --col-line: #8aa0b5;
+}
+.dark .pillars-stone {
+  --col-light: #e4ebf2;
+  --col-mid: #b9c8d6;
+  --col-dark: #6f86a0;
+  --col-line: #5d7590;
+}
