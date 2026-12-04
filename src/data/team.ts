@@ -13,6 +13,9 @@ export interface TeamMember {
   linkedin?: string
   /** Optional short bio; the role description is shown otherwise. */
   bio?: Localized
+  /** Fun side of the card: nickname and a fun fact (only when the member wants it public). */
+  nickname?: string
+  fun?: Localized
 }
 
 export interface Board {
@@ -22,7 +25,8 @@ export interface Board {
 
 /**
  * Boards by mandate, newest first. Public data only: no phone numbers, IEEE IDs or personal e-mails.
- * TODO(board): add each member's GitHub / LinkedIn, and the previous mandates (photos in /public/team/<year>/).
+ * TODO(board): add each member's GitHub / LinkedIn, nickname + fun fact, and the previous mandates
+ * (photos in /public/team/<year>/).
  */
 export const boards: Board[] = [
   {

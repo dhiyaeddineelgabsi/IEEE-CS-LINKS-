@@ -9,6 +9,7 @@ import Sponsors from "../components/Sponsors";
 import AchievementsPreview from "../components/AchievementsPreview";
 import StationRing from "../components/StationRing";
 import JoinSection from "../components/JoinSection";
+import KeywordBand from "../components/KeywordBand";
 import WorkshopsPreview from "../components/WorkshopsPreview";
 import SectionTitle from "../components/SectionTitle";
 import SocialCard from "../components/SocialCard";
@@ -34,12 +35,11 @@ export default function Home() {
         }}
       />
       <Hero />
+      <KeywordBand />
       <Reveal>
         <StationRing />
       </Reveal>
-      <Reveal>
-        <Pillars />
-      </Reveal>
+      <Pillars />
       <Reveal>
         <NextEvent />
       </Reveal>

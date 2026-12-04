@@ -55,6 +55,10 @@
   --font-body: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
+html {
+  overflow-x: clip;
+}
+
 body {
   font-family: var(--font-body);
   background-color: var(--page);
@@ -215,4 +219,42 @@ body {
 }
 .badge-back {
   transform: rotateY(180deg);
+}
+
+/* ---- Launch intro ---- */
+.intro-cover {
+  display: none;
+}
+html.intro .intro-cover {
+  display: block;
+}
+html.intro body {
+  overflow: hidden;
+}
+/* Hold the hero entrance until the intro is over. */
+html.intro .hero-rise {
+  animation-play-state: paused;
+}
+html.intro header {
+  opacity: 0;
+}
+header {
+  transition: opacity 0.5s ease;
+}
+@keyframes intro-caption {
+  0%, 10% { opacity: 0; letter-spacing: 0.6em; }
+  35%, 65% { opacity: 1; letter-spacing: 0.35em; }
+  100% { opacity: 0; }
+}
+.intro-caption {
+  animation: intro-caption 2.6s ease both;
+}
+@media (hover: hover) and (pointer: fine) {
+  .flip-hover:hover .badge-flip,
+  .flip-hover:focus-visible .badge-flip {
+    transform: rotateY(180deg);
+  }
+  .flip-hover:hover .badge-flip[data-flipped="true"] {
+    transform: rotateY(0deg);
+  }
 }

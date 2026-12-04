@@ -5,30 +5,6 @@ import { badgeId, type TeamMember } from '../data/team'
 import { useI18n } from '../i18n'
 import { BadgeFace } from './MemberBadge'
 
-/** Deterministic QR-looking pattern (decorative) derived from the badge ID. */
-function FauxCode({ seed }: { seed: string }) {
-  const n = 11
-  let h = 0
-  for (const c of seed) h = (Math.imul(h, 31) + c.charCodeAt(0)) | 0
-  const cells: boolean[] = []
-  for (let i = 0; i < n * n; i++) {
-    h = (Math.imul(h, 1103515245) + 12345) | 0
-    cells.push(((h >>> 16) & 1) === 1)
-  }
-  const finder = (x: number, y: number) =>
-    [[0, 0], [n - 3, 0], [0, n - 3]].some(([fx, fy]) => x >= fx && x < fx + 3 && y >= fy && y < fy + 3)
-  return (
-    <svg aria-hidden="true" viewBox={`0 0 ${n} ${n}`} className="h-36 w-36 rounded-lg bg-white p-2" shapeRendering="crispEdges">
-      {cells.map((on, i) => {
-        const x = i % n
-        const y = Math.floor(i / n)
-        const f = finder(x, y)
-        return f || on ? <rect key={i} x={x} y={y} width="1" height="1" fill={f ? '#00629b' : '#0f172a'} /> : null
-      })}
-    </svg>
-  )
-}
-
 function LinkButton({ href, label, Icon, soon }: { href?: string; label: string; Icon: typeof FaGithub; soon: string }) {
   if (!href) {
     if (!__SHOW_DRAFTS__) return null
@@ -54,7 +30,7 @@ function LinkButton({ href, label, Icon, soon }: { href?: string; label: string;
 
 /**
  * Profile popup: the member's badge drops in on its lanyard and swings to rest;
- * clicking it flips it to a "scan me" back. GitHub / LinkedIn links sit beside it.
+ * clicking it flips it to the fun side (nickname, fun fact). GitHub / LinkedIn links sit beside it.
  */
 export default function ProfileDialog({
   member,
@@ -132,11 +108,13 @@ export default function ProfileDialog({
               <span className="badge-face absolute inset-0">
                 <BadgeFace member={member} mandate={mandate} large />
               </span>
-              <span className="badge-face badge-back absolute inset-0 flex flex-col items-center justify-center gap-4 rounded-2xl border border-line bg-gradient-to-b from-[#002a45] to-brand-solid p-6 text-center text-white shadow-lg">
-                <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/70">IEEE CS ENIT · {mandate}</span>
-                <FauxCode seed={id} />
-                <span className="font-display text-lg font-extrabold">{t.team.scan}</span>
-                <span className="font-mono text-xs text-white/70">ID {id}</span>
+              <span className="badge-face badge-back absolute inset-0 flex flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-cs-orange to-[#e07b00] p-6 text-center text-slate-900 shadow-lg">
+                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-slate-900/70">IEEE CS ENIT · {mandate}</span>
+                <img src={member.photo} alt="" width={320} height={320} className="h-24 w-24 rounded-full border-4 border-white object-cover object-top" />
+                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-slate-900/70">{t.team.aka}</span>
+                <span className="font-display text-3xl font-extrabold leading-tight">{member.nickname ?? t.team.nicknameSoon}</span>
+                <span className="text-sm leading-snug text-slate-900/80">{member.fun ? member.fun[lang] : t.team.funSoon}</span>
+                <span className="font-mono text-xs text-slate-900/60">ID {id}</span>
               </span>
             </button>
           </div>
