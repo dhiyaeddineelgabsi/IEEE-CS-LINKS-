@@ -33,54 +33,45 @@ export function achievementDate(date: string, lang: 'fr' | 'en') {
   return new Intl.DateTimeFormat(lang, { month: 'long', year: 'numeric' }).format(d)
 }
 
-/** Compact card used on the home page. */
-export default function AchievementCard({ achievement }: { achievement: Achievement }) {
+const tilts = ['-rotate-2', 'rotate-1', '-rotate-1', 'rotate-2']
+
+/** Taped polaroid used on the home page. */
+export default function AchievementCard({ achievement, index = 0 }: { achievement: Achievement; index?: number }) {
   const { lang, t } = useI18n()
   const a = achievement
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-cs-orange/60 hover:shadow-xl">
-      <div className="relative aspect-[16/9] overflow-hidden bg-gradient-to-br from-[#04070e] via-[#0b1d33] to-[#00497a]">
+    <article className={`snapshot tape flex h-full flex-col ${tilts[index % tilts.length]}`}>
+      <div className="relative aspect-[4/3] overflow-hidden bg-[#0b0b0b]">
         {a.image ? (
-          <img
-            src={a.image}
-            alt=""
-            loading="lazy"
-            width={800}
-            height={450}
-            className="h-full w-full object-cover opacity-90 transition-transform duration-500 group-hover:scale-105"
-          />
+          <img src={a.image} alt="" loading="lazy" width={800} height={600} className="h-full w-full object-cover" />
         ) : (
           <span aria-hidden="true" className="flex h-full items-center justify-center">
-            <span className="beacon flex h-14 w-14 items-center justify-center rounded-full bg-cs-orange/15 text-cs-orange ring-1 ring-cs-orange/40">
-              <FaTrophy className="h-6 w-6" />
-            </span>
+            <FaTrophy className="h-10 w-10 text-cs-orange" />
           </span>
         )}
-        <span className="absolute left-3 top-3 rounded-full bg-black/55 px-2.5 py-1 font-mono text-[11px] font-semibold text-white backdrop-blur">
-          {achievementDate(a.date, lang)}
-        </span>
-      </div>
-      <div className="flex flex-1 flex-col gap-2 p-4">
-        <div className="flex flex-wrap items-center gap-2">
-          <LevelBadge level={a.level} />
-          {a.draft && <DraftBadge />}
-        </div>
-        <h3 className="font-display font-bold leading-snug text-fg">{a.title[lang]}</h3>
-        {a.recipient && <p className="text-xs font-semibold text-brand">{a.recipient[lang]}</p>}
-        <p className="text-sm leading-relaxed text-muted">{a.description[lang]}</p>
-        {a.url && (
-          <a
-            href={a.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-auto inline-flex items-center gap-1.5 pt-1 text-xs font-semibold text-brand hover:underline"
-          >
-            {t.achievements.proof}
-            <FaExternalLinkAlt aria-hidden="true" className="h-3 w-3" />
-          </a>
+        {a.draft && (
+          <span className="absolute right-2 top-2">
+            <DraftBadge />
+          </span>
         )}
       </div>
+      <p className="marker mt-4 text-sm uppercase text-[#c2410c]">
+        {t.achievements.levels[a.level]} · {achievementDate(a.date, lang)}
+      </p>
+      <h3 className="heading-xl mt-1 text-2xl leading-tight">{a.title[lang]}</h3>
+      <p className="mt-2 text-sm leading-relaxed text-[#4a443b]">{a.description[lang]}</p>
+      {a.url && (
+        <a
+          href={a.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-auto inline-flex items-center gap-1.5 pt-3 text-xs font-semibold text-[#92400e] hover:underline"
+        >
+          {t.achievements.proof}
+          <FaExternalLinkAlt aria-hidden="true" className="h-3 w-3" />
+        </a>
+      )}
     </article>
   )
 }

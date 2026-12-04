@@ -4,14 +4,10 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/cs-logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#00629B" />
+    <meta name="theme-color" content="#0b0b0b" />
     <script>
-      try {
-        var t = localStorage.getItem('theme');
-        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) {
-          document.documentElement.classList.add('dark');
-        }
-      } catch (e) {}
+      // The site has a single dark design; the class keeps `dark:` variants active.
+      document.documentElement.classList.add('dark');
     </script>
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

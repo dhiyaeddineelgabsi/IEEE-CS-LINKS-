@@ -11,7 +11,6 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import ScrollProgress from './components/ScrollProgress'
 import ScrollToTop from './components/ScrollToTop'
-import Starfield from './components/Starfield'
 const WorkshopDetail = lazy(() => import('./components/WorkshopDetail'))
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
@@ -51,12 +50,6 @@ function Shell() {
         {t.nav.skip}
       </a>
 
-      <Starfield />
-      <div aria-hidden="true" className="matrix-bg fixed inset-0" />
-      <div
-        aria-hidden="true"
-        className="fixed inset-x-0 top-0 h-72 bg-gradient-to-b from-brand-solid/10 to-transparent dark:from-[#faa41a]/[0.06]"
-      />
 
       <ScrollToTop />
       <ScrollProgress />

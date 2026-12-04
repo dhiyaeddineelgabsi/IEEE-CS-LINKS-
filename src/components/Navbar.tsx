@@ -3,7 +3,6 @@ import { NavLink, useLocation } from 'react-router-dom'
 import { FaBars, FaTimes } from 'react-icons/fa'
 import { useI18n } from '../i18n'
 import ThemedImage from './ThemedImage'
-import ThemeToggle from './ThemeToggle'
 import LangSwitch from './LangSwitch'
 
 const desktopLink = ({ isActive }: { isActive: boolean }) =>
@@ -59,16 +58,12 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled ? 'px-3 pt-2' : 'border-b border-line/80 bg-surface/90 backdrop-blur'
-      }`}
+      className={`fixed inset-x-0 top-0 z-50 px-3 transition-all duration-300 ${scrolled ? 'pt-2' : 'pt-4'}`}
     >
       <nav
         aria-label={t.nav.primary}
-        className={`mx-auto flex max-w-xl items-center justify-between px-5 transition-all duration-300 lg:max-w-5xl ${
-          scrolled
-            ? 'h-12 rounded-full border border-line bg-surface/90 shadow-lg backdrop-blur'
-            : 'h-16'
+        className={`mx-auto flex h-14 max-w-xl items-center justify-between rounded-full border border-white/10 bg-[#141414]/85 px-5 shadow-[0_10px_30px_rgba(0,0,0,0.35)] backdrop-blur-md transition-all duration-300 lg:max-w-5xl ${
+          scrolled ? 'h-12' : ''
         }`}
       >
         <NavLink
@@ -79,7 +74,7 @@ export default function Navbar() {
           aria-label={t.nav.homeLabel}
         >
           <ThemedImage
-            light="/cs-logo.png"
+            light="/cs-logo-white.png"
             dark="/cs-logo-white.png"
             alt={t.workshops.logoAlt}
             className="h-8 w-auto sm:h-9"
@@ -106,7 +101,6 @@ export default function Navbar() {
 
         <div className="flex items-center gap-0.5 sm:gap-1">
           <LangSwitch />
-          <ThemeToggle />
           <button
             type="button"
             aria-expanded={open}
@@ -123,8 +117,8 @@ export default function Navbar() {
       {open && (
         <div
           id="mobile-menu"
-          className={`bg-surface px-3 py-3 md:hidden ${
-            scrolled ? 'mx-auto mt-2 max-w-xl rounded-2xl border border-line shadow-lg' : 'border-t border-line'
+          className={`px-3 py-3 md:hidden ${
+            'mx-auto mt-2 max-w-xl rounded-2xl border border-white/10 bg-[#141414]/95 shadow-lg backdrop-blur-md'
           }`}
         >
           <ul className="mx-auto flex max-w-xl flex-col gap-1">

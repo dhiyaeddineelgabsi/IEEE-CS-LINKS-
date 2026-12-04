@@ -3,35 +3,50 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* Semantic tokens: components never hard-code light/dark colours. */
-:root {
-  --page: #f8fafc;
-  --surface: #ffffff;
-  --surface-2: #f1f5f9;
-  --line: #e2e8f0;
-  --fg: #0f172a;
-  --muted: #475569;
-  --subtle: #64748b;
-  --brand: #00629b;
-  --brand-strong: #00497a;
-  --warn: #b45309;
-  --dots: rgba(0, 98, 155, 0.09);
-  color-scheme: light;
+:root,
+.dark {
+  /* Ink: the site is dark by design (Securinets-like), IEEE orange as the accent. */
+  --page: #0b0b0b;
+  --surface: #151515;
+  --surface-2: #1e1e1e;
+  --line: #2b2a28;
+  --fg: #f5f1e8;
+  --muted: #bdb6a9;
+  --subtle: #938b7e;
+  --brand: #faa41a;
+  --brand-strong: #ffc266;
+  --warn: #fbbf24;
+  --dots: rgba(245, 241, 232, 0.05);
+  --paper: #ede6d6;
+  color-scheme: dark;
 }
 
-/* Dark = deep space: near-black blue, IEEE blue for links, accretion orange for actions. */
-.dark {
-  --page: #04070e;
-  --surface: #0b1322;
-  --surface-2: #142036;
-  --line: #1e2c46;
-  --fg: #f1f5f9;
-  --muted: #b8c4d6;
-  --subtle: #93a2b8;
-  --brand: #4db4ef;
-  --brand-strong: #8fd0f7;
-  --warn: #fbbf24;
-  --dots: rgba(77, 180, 239, 0.12);
-  color-scheme: dark;
+/* Cream "paper" sections: same tokens, light values. */
+.paper {
+  --page: #ede6d6;
+  --surface: #fbf8f1;
+  --surface-2: #f3ecdf;
+  --line: #d6cbb6;
+  --fg: #15130f;
+  --muted: #4a443b;
+  --subtle: #6b6358;
+  --brand: #b45309;
+  --brand-strong: #92400e;
+  color-scheme: light;
+  color: var(--fg);
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/bricolage-grotesque.woff") format("woff");
+  font-weight: 500 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Permanent Marker";
+  src: url("/fonts/permanent-marker.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
 }
 
 @theme inline {
@@ -51,7 +66,8 @@
   /* Fixed brand colours (solid backgrounds, identical in both themes). */
   --color-brand-solid: #00629b;
   --color-cs-orange: #faa41a;
-  --font-display: "Montserrat Variable", "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-marker: "Permanent Marker", "Comic Sans MS", cursive;
   --font-body: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -64,8 +80,12 @@ body {
 }
 
 ::selection {
-  background-color: #00629b;
-  color: #ffffff;
+  background-color: #faa41a;
+  color: #0b0b0b;
+}
+
+html {
+  overflow-x: clip;
 }
 
 :focus-visible {
@@ -138,11 +158,7 @@ body {
 }
 .page-in { animation: page-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
-/* ---- Space theme (kept subtle) ---- */
-.dark .matrix-bg {
-  opacity: 0.35;
-}
-
+/* ---- Accents ---- */
 /* Soft accretion-disk glow used behind key elements. */
 .glow-orange {
   box-shadow: 0 0 0 1px rgba(250, 164, 26, 0.35), 0 10px 40px -12px rgba(250, 164, 26, 0.55);
@@ -154,10 +170,7 @@ body {
   font-size: 0.7rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--cs-orange-text, #b45309);
-}
-.dark .eyebrow {
-  --cs-orange-text: #faa41a;
+  color: var(--brand);
 }
 
 /* Timeline line drawn as the list scrolls into view. */
@@ -183,3 +196,49 @@ body {
 
 @keyframes station-dash { to { stroke-dashoffset: -80; } }
 .station-dash { animation: station-dash 12s linear infinite; }
+
+/* ---- Securinets-style scrapbook pieces ---- */
+@layer components {
+  .heading-xl {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 0.95;
+  }
+
+  /* Hand-drawn marker caption. */
+  .marker {
+    font-family: var(--font-marker);
+    color: var(--brand);
+    letter-spacing: 0.02em;
+  }
+}
+
+/* Masking tape on top of a photo card. */
+.tape::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 96px;
+  height: 24px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(236, 225, 200, 0.82);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  z-index: 2;
+}
+
+/* Polaroid-like card with an offset accent edge. */
+.snapshot {
+  position: relative;
+  background: #fbf8f1;
+  color: #15130f;
+  padding: 12px 12px 18px;
+  box-shadow: 6px 6px 0 var(--snap-accent, #faa41a), 0 18px 40px -18px rgba(0, 0, 0, 0.6);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s;
+}
+.snapshot:hover {
+  rotate: 0deg !important;
+  translate: 0 -6px;
+  box-shadow: 9px 9px 0 var(--snap-accent, #faa41a), 0 26px 50px -18px rgba(0, 0, 0, 0.7);
+}
