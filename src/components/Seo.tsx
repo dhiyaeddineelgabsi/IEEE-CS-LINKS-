@@ -13,13 +13,19 @@ type Props = {
   jsonLd?: object
 }
 
+const clip = (text: string, max = 160) => {
+  if (text.length <= max) return text
+  const cut = text.slice(0, max - 1)
+  return `${cut.slice(0, cut.lastIndexOf(' '))}…`
+}
+
 const abs = (p: string) => (p.startsWith('http') ? p : `${SITE_URL}${p}`)
 
 /** Per-page head tags (React 19 hoists these into <head>, also when prerendering). */
 export default function Seo({ title, description, path = '/', image = '/og-image.png', noindex, type = 'website', jsonLd }: Props) {
   const { t, lang } = useI18n()
   const fullTitle = title ? `${title} | IEEE CS ENIT` : t.meta.title
-  const desc = description ?? t.meta.description
+  const desc = clip(description ?? t.meta.description)
   const rest = path === '/' ? '' : path
   const url = `${SITE_URL}/${lang}${rest}`
   const other = lang === 'fr' ? 'en' : 'fr'
