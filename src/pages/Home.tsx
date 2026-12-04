@@ -7,6 +7,7 @@ import { Highlights, LatestEvents } from "../components/EventsShowcase";
 import ProjectsPreview from "../components/ProjectsPreview";
 import Sponsors from "../components/Sponsors";
 import AchievementsPreview from "../components/AchievementsPreview";
+import StationRing from "../components/StationRing";
 import WorkshopsPreview from "../components/WorkshopsPreview";
 import SectionTitle from "../components/SectionTitle";
 import SocialCard from "../components/SocialCard";
@@ -32,6 +33,9 @@ export default function Home() {
         }}
       />
       <Hero />
+      <Reveal>
+        <StationRing />
+      </Reveal>
       <Reveal>
         <Pillars />
       </Reveal>
