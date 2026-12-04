@@ -9,6 +9,7 @@ import {
 } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import ScrollProgress from './components/ScrollProgress'
 import ScrollToTop from './components/ScrollToTop'
 import WorkshopDetail from './components/WorkshopDetail'
 import Home from './pages/Home'
@@ -61,6 +62,7 @@ function Shell() {
       />
 
       <ScrollToTop />
+      <ScrollProgress />
       <Navbar />
 
       <main

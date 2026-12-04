@@ -17,6 +17,7 @@ const fr = {
     projects: 'Projets',
     team: 'Équipe',
     menu: 'Menu',
+    backToTop: 'Haut de page',
     closeMenu: 'Fermer le menu',
     homeLabel: 'Retour à l’accueil',
     primary: 'Navigation principale',
@@ -41,6 +42,8 @@ const fr = {
     eyebrow: 'Chapitre étudiant · ENIT · Tunis',
     tagline:
       'Apprendre, pratiquer et partager autour de l’informatique à l’ENIT.',
+    words: ['Apprendre', 'Pratiquer', 'Partager'],
+    scroll: 'Défiler vers le contenu',
     ctaPrimary: 'Découvrir nos workshops',
     ctaSecondary: 'Nous suivre',
   },
