@@ -13,20 +13,30 @@ export default function Affiliations() {
   return (
     <section aria-labelledby="affiliations-heading" className="flex flex-col gap-4 lg:gap-5">
       <SectionTitle id="affiliations-heading">{t.affiliations.title}</SectionTitle>
-      <ul className="flex flex-wrap items-center justify-center gap-4">
-        {logos.map((logo) => (
-          <li key={logo.src} className="rounded-2xl border border-line bg-white p-4 shadow-sm">
-            <img
-              src={logo.src}
-              alt={logo.alt}
-              loading="lazy"
-              width={logo.w}
-              height={logo.h}
-              className="h-14 w-auto sm:h-16"
-            />
-          </li>
-        ))}
-      </ul>
+      <div className="marquee-mask overflow-hidden">
+        <div className="marquee-track flex w-max gap-4">
+          {[0, 1].map((copy) => (
+            <ul
+              key={copy}
+              aria-hidden={copy === 1}
+              className="flex shrink-0 items-center gap-4"
+            >
+              {[...logos, ...logos, ...logos].map((logo, i) => (
+                <li key={i} className="rounded-2xl border border-line bg-white p-4 shadow-sm">
+                  <img
+                    src={logo.src}
+                    alt={copy === 0 && i < logos.length ? logo.alt : ''}
+                    loading="lazy"
+                    width={logo.w}
+                    height={logo.h}
+                    className="h-14 w-auto sm:h-16"
+                  />
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
     </section>
   )
 }

@@ -3,6 +3,7 @@ import { FaArrowRight } from 'react-icons/fa'
 import { sortedEvents, type EventItem } from '../data/events'
 import { useI18n } from '../i18n'
 import EventCard from './EventCard'
+import Carousel from './Carousel'
 import SectionTitle from './SectionTitle'
 
 function Showcase({
@@ -10,11 +11,13 @@ function Showcase({
   title,
   list,
   cta = false,
+  carousel = false,
 }: {
   id: string
   title: string
   list: EventItem[]
   cta?: boolean
+  carousel?: boolean
 }) {
   const { t, path } = useI18n()
   if (list.length === 0) return null
@@ -22,13 +25,21 @@ function Showcase({
   return (
     <section aria-labelledby={id} className="flex flex-col gap-4 lg:gap-5">
       <SectionTitle id={id}>{title}</SectionTitle>
-      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-        {list.map((event) => (
-          <li key={event.slug} className="h-full">
-            <EventCard event={event} />
-          </li>
-        ))}
-      </ul>
+      {carousel ? (
+        <Carousel label={title}>
+          {list.map((event) => (
+            <EventCard key={event.slug} event={event} />
+          ))}
+        </Carousel>
+      ) : (
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+          {list.map((event) => (
+            <li key={event.slug} className="h-full">
+              <EventCard event={event} />
+            </li>
+          ))}
+        </ul>
+      )}
       {cta && (
         <Link
           to={path('/events')}
@@ -48,7 +59,7 @@ const latest = sortedEvents.filter((ev) => ev.image && !ev.imageIsScreenshot && 
 
 export function Highlights() {
   const { t } = useI18n()
-  return <Showcase id="highlights-heading" title={t.events.highlights} list={highlights} />
+  return <Showcase id="highlights-heading" title={t.events.highlights} list={highlights} carousel />
 }
 
 export function LatestEvents() {

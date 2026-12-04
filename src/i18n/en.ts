@@ -98,6 +98,8 @@ const en: Dictionary = {
     category: 'Category',
     noResults: 'No events match these filters.',
     count: 'events',
+    search: 'Search',
+    searchPlaceholder: 'Search an event or a place…',
     back: 'Events',
     attendees: 'participants',
     online: 'Online',
