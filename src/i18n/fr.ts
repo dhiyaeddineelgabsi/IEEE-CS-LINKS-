@@ -176,6 +176,12 @@ const fr = {
     intro: 'Des projets menés par les membres du chapitre autour de l’IA.',
     impact: 'Impact',
     cta: 'Voir nos projets',
+    featured: '// Projet à la une',
+    nextTitle: 'Votre projet ici ?',
+    nextText: 'Une idée à construire avec le chapitre ? Rejoignez-nous et lançons-la ensemble.',
+    status: { active: 'En cours', completed: 'Terminé' },
+    code: 'Code',
+    demo: 'Démo',
   },
   sponsors: {
     title: 'Nos sponsors',

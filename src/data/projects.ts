@@ -8,6 +8,11 @@ export interface Project {
   impact: Localized
   image: string
   tags: string[]
+  /** Optional, only when confirmed by the project team. */
+  status?: 'active' | 'completed'
+  year?: number
+  github?: string
+  demo?: string
 }
 
 export const projects: Project[] = [
