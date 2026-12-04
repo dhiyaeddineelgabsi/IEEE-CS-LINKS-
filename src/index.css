@@ -1,17 +1,63 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Semantic tokens: components never hard-code light/dark colours. */
+:root {
+  --page: #f8fafc;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --line: #e2e8f0;
+  --fg: #0f172a;
+  --muted: #475569;
+  --subtle: #64748b;
+  --brand: #00629b;
+  --brand-strong: #00497a;
+  --warn: #b45309;
+  --dots: rgba(0, 98, 155, 0.09);
+  color-scheme: light;
+}
+
+.dark {
+  --page: #0a1120;
+  --surface: #111b2f;
+  --surface-2: #1b2842;
+  --line: #26344f;
+  --fg: #f1f5f9;
+  --muted: #b8c4d6;
+  --subtle: #93a2b8;
+  --brand: #4db4ef;
+  --brand-strong: #8fd0f7;
+  --warn: #fbbf24;
+  --dots: rgba(77, 180, 239, 0.12);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-warn: var(--warn);
+}
+
 @theme {
-  --color-ieee-blue: #00629b;
-  --color-ieee-blue-dark: #00497a;
+  /* Fixed brand colours (solid backgrounds, identical in both themes). */
+  --color-brand-solid: #00629b;
   --color-cs-orange: #faa41a;
-  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Montserrat Variable", "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
   font-family: var(--font-body);
-  background-color: #f8fafc;
-  color: #1e293b;
+  background-color: var(--page);
+  color: var(--fg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -21,12 +67,86 @@ body {
   color: #ffffff;
 }
 
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
 .matrix-bg {
-  background-image: radial-gradient(
-    circle,
-    rgba(0, 98, 155, 0.09) 1px,
-    transparent 1px
-  );
+  background-image: radial-gradient(circle, var(--dots) 1px, transparent 1px);
   background-size: 24px 24px;
   mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---- Interactivity ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-rise {
+  opacity: 0;
+  animation: hero-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes scroll-cue {
+  0%, 100% { transform: translateY(0); opacity: 0.4; }
+  50% { transform: translateY(6px); opacity: 1; }
+}
+.scroll-cue { animation: scroll-cue 1.8s ease-in-out infinite; }
+
+@keyframes tag-swap {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.tag-swap { animation: tag-swap 0.5s ease both; }
+
+@keyframes marquee {
+  to { transform: translateX(calc(-50% - 0.5rem)); }
+}
+.marquee-track { animation: marquee 30s linear infinite; }
+.marquee-track:hover { animation-play-state: paused; }
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.page-in { animation: page-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes lb-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lb-zoom { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+.lightbox-in { animation: lb-fade 0.2s ease both; }
+.lightbox-img { animation: lb-zoom 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }

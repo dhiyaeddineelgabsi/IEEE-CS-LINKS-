@@ -7,108 +7,85 @@ import {
   FaFilePdf,
   FaYoutube,
 } from 'react-icons/fa'
+import type { ResourceKind, Workshop } from '../data/workshops'
+import { useI18n } from '../i18n'
+import Seo from './Seo'
+import SectionTitle from './SectionTitle'
 
-export interface WorkshopResource {
-  title: string
-  meta: string
-  url: string
-  kind: 'pdf' | 'video' | 'link'
-}
-
-const resourceIcons: Record<WorkshopResource['kind'], IconType> = {
+const resourceIcons: Record<ResourceKind, IconType> = {
   pdf: FaFilePdf,
   video: FaYoutube,
   link: FaBookOpen,
 }
 
-interface WorkshopDetailProps {
-  image: string
-  title: string
-  description: string
-  resources: WorkshopResource[]
-}
+export default function WorkshopDetail({ workshop }: { workshop: Workshop }) {
+  const { lang, t, path } = useI18n()
 
-export default function WorkshopDetail({
-  image,
-  title,
-  description,
-  resources,
-}: WorkshopDetailProps) {
   return (
     <div className="flex flex-col gap-8">
+      <Seo
+        title={workshop.title[lang]}
+        description={workshop.summary[lang]}
+        path={`/workshop/${workshop.id}`}
+        image={workshop.image}
+      />
       <Link
-        to="/workshops"
-        className="inline-flex w-fit items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-600 shadow-sm transition-all duration-200 hover:border-ieee-blue hover:text-ieee-blue"
+        to={path('/workshops')}
+        className="inline-flex w-fit items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-muted shadow-sm transition-all duration-200 hover:border-brand hover:text-brand"
       >
         <FaArrowLeft aria-hidden="true" className="h-3.5 w-3.5" />
-        Workshops
+        {t.workshops.back}
       </Link>
 
-      <div className="rounded-3xl border border-slate-200/80 bg-white p-7 shadow-[0_10px_35px_rgba(0,98,155,0.12)] sm:p-9">
+      <div className="rounded-3xl border border-line/80 bg-surface p-7 shadow-[0_10px_35px_rgba(0,98,155,0.12)] sm:p-9">
         <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
-          <span className="block h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-slate-100">
-            <img
-              src={image}
-              alt=""
-              className="h-full w-full object-cover"
-            />
+          <span className="block h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-surface-2">
+            <img src={workshop.image} alt="" className="h-full w-full object-cover" />
           </span>
           <div>
-            <span className="inline-flex items-center rounded-full border border-cs-orange/40 bg-cs-orange/10 px-3 py-1 font-display text-[10px] font-bold uppercase tracking-[0.22em] text-amber-700">
-              Workshop
+            <span className="inline-flex items-center rounded-full border border-cs-orange/40 bg-cs-orange/10 px-3 py-1 font-display text-[10px] font-bold uppercase tracking-[0.22em] text-warn">
+              {t.workshops.kind}
             </span>
-            <h1 className="mt-2 font-display text-2xl font-extrabold leading-tight text-slate-900 sm:text-3xl">
-              {title}
+            <h1 className="mt-2 font-display text-2xl font-extrabold leading-tight text-fg sm:text-3xl">
+              {workshop.title[lang]}
             </h1>
           </div>
         </div>
-        <p className="mt-5 text-sm leading-relaxed text-slate-600 sm:text-base">
-          {description}
+        <p className="mt-5 text-sm leading-relaxed text-muted sm:text-base">
+          {workshop.description[lang]}
         </p>
       </div>
 
       <section aria-labelledby="resources-heading" className="flex flex-col gap-4">
-        <div className="flex items-center gap-3">
-          <span className="h-px flex-1 bg-slate-200" />
-          <h2
-            id="resources-heading"
-            className="font-display text-sm font-bold uppercase tracking-[0.2em] text-slate-500"
-          >
-            Ressources
-          </h2>
-          <span className="h-px flex-1 bg-slate-200" />
-        </div>
+        <SectionTitle id="resources-heading">{t.workshops.resources}</SectionTitle>
 
         <ul className="flex flex-col gap-3">
-          {resources.map((item) => {
+          {workshop.resources.map((item) => {
             const ResourceIcon = resourceIcons[item.kind]
             const isPlaceholder = item.url === '#'
+            const title = item.title[lang]
 
             return (
-              <li key={item.title}>
+              <li key={item.url + title}>
                 <a
                   href={item.url}
                   target={isPlaceholder ? undefined : '_blank'}
                   rel={isPlaceholder ? undefined : 'noopener noreferrer'}
-                  aria-label={
-                    isPlaceholder ? `${item.title} (à venir)` : item.title
-                  }
-                  className="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-all duration-300 hover:border-ieee-blue hover:shadow-[0_12px_28px_rgba(0,98,155,0.14)]"
+                  aria-label={isPlaceholder ? `${title} (${t.workshops.soon})` : title}
+                  className="group flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 shadow-sm transition-all duration-300 hover:border-brand hover:shadow-[0_12px_28px_rgba(0,98,155,0.14)]"
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-ieee-blue/10 text-ieee-blue">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand">
                     <ResourceIcon aria-hidden="true" className="h-5 w-5" />
                   </span>
                   <span className="flex-1">
-                    <span className="block font-display font-bold text-slate-900">
-                      {item.title}
-                    </span>
-                    <span className="mt-0.5 block text-xs font-medium text-slate-400">
-                      {item.meta}
+                    <span className="block font-display font-bold text-fg">{title}</span>
+                    <span className="mt-0.5 block text-xs font-medium text-subtle">
+                      {item.meta[lang]}
                     </span>
                   </span>
                   <FaExternalLinkAlt
                     aria-hidden="true"
-                    className="h-3.5 w-3.5 text-slate-300 transition-colors group-hover:text-ieee-blue"
+                    className="h-3.5 w-3.5 text-subtle/60 transition-colors group-hover:text-brand"
                   />
                 </a>
               </li>

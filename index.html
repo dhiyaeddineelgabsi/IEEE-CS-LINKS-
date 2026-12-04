@@ -1,32 +1,30 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/cs-logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>IEEE CS ENIT | Official Website</title>
-    <meta
-      name="description"
-      content="Official website of the IEEE Computer Society ENIT Student Chapter — our links, workshops, events and resources in one place."
-    />
     <meta name="theme-color" content="#00629B" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="IEEE CS ENIT" />
-    <meta property="og:title" content="IEEE CS ENIT | Official Website" />
-    <meta
-      property="og:description"
-      content="Official website of the IEEE Computer Society ENIT Student Chapter — our links, workshops, events and resources in one place."
-    />
-    <meta property="og:url" content="https://ieee-cs-links.vercel.app/" />
-    <meta property="og:image" content="https://ieee-cs-links.vercel.app/cs-logo.png" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:image" content="https://ieee-cs-links.vercel.app/cs-logo.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <script>
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    </script>
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <noscript>
+      <style>
+        .reveal,
+        .hero-rise {
+          opacity: 1 !important;
+          transform: none !important;
+          animation: none !important;
+        }
+      </style>
+    </noscript>
   </head>
   <body>
     <div id="root"></div>

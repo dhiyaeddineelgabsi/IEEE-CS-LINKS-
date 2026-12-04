@@ -8,7 +8,8 @@ export default function ScrollToTop() {
     if (hash) {
       const element = document.getElementById(hash.slice(1))
       if (element) {
-        element.scrollIntoView({ behavior: 'smooth' })
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+        element.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' })
         return
       }
     }
