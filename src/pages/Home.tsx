@@ -7,8 +7,8 @@ import { Highlights, LatestEvents } from "../components/EventsShowcase";
 import ProjectsPreview from "../components/ProjectsPreview";
 import Sponsors from "../components/Sponsors";
 import AchievementsPreview from "../components/AchievementsPreview";
-import JoinSection from "../components/JoinSection";
 import StationRing from "../components/StationRing";
+import JoinSection from "../components/JoinSection";
 import WorkshopsPreview from "../components/WorkshopsPreview";
 import SectionTitle from "../components/SectionTitle";
 import SocialCard from "../components/SocialCard";
@@ -34,9 +34,11 @@ export default function Home() {
         }}
       />
       <Hero />
-      <Pillars />
       <Reveal>
         <StationRing />
+      </Reveal>
+      <Reveal>
+        <Pillars />
       </Reveal>
       <Reveal>
         <NextEvent />
@@ -55,10 +57,10 @@ export default function Home() {
         <AchievementsPreview />
       </Reveal>
       <Reveal>
-        <ProjectsPreview />
+        <WorkshopsPreview />
       </Reveal>
       <Reveal>
-        <WorkshopsPreview />
+        <ProjectsPreview />
       </Reveal>
       <Reveal>
         <Sponsors />

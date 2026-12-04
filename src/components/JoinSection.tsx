@@ -22,12 +22,13 @@ export default function JoinSection() {
       <div className="flex gap-5 sm:gap-8">
         <div
           aria-hidden="true"
-          className="paper flex w-16 shrink-0 items-center justify-center bg-[var(--paper)] [clip-path:polygon(0_0,100%_2%,92%_10%,100%_22%,90%_35%,100%_50%,92%_63%,100%_78%,90%_90%,100%_100%,0_100%)] sm:w-20"
+          className="relative flex w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-b from-brand-solid to-[#002a45] sm:w-20"
         >
-          <span className="heading-xl -rotate-90 whitespace-nowrap text-4xl text-[#15130f] sm:text-5xl">{t.join.label}</span>
+          <span className="absolute inset-0 opacity-20 [background-image:radial-gradient(circle,rgba(255,255,255,0.6)_1px,transparent_1px)] [background-size:12px_12px]" />
+          <span className="relative -rotate-90 whitespace-nowrap font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">{t.join.label}</span>
         </div>
         <div className="flex flex-col justify-center py-4">
-          <h2 id="join-heading" className="heading-xl text-5xl text-fg sm:text-6xl">
+          <h2 id="join-heading" className="font-display text-4xl font-extrabold tracking-tight text-fg sm:text-5xl">
             {t.join.title}
           </h2>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-muted sm:text-base">{t.join.text}</p>
@@ -36,7 +37,7 @@ export default function JoinSection() {
               href={IEEE_JOIN}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-md bg-cs-orange px-5 py-2.5 font-display font-bold text-[#0b0b0b] shadow-[4px_4px_0_#f5f1e8] transition-all hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#f5f1e8]"
+              className="group inline-flex items-center gap-2 rounded-full bg-cs-orange px-5 py-2.5 font-display text-sm font-bold text-slate-900 shadow-lg transition-all hover:-translate-y-0.5 hover:bg-[#ffb83d]"
             >
               {t.join.cta}
               <FaArrowRight aria-hidden="true" className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
@@ -46,7 +47,7 @@ export default function JoinSection() {
                 href={instagram.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-md border border-line px-5 py-2.5 font-display font-bold text-fg transition-colors hover:border-brand hover:text-brand"
+                className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-5 py-2.5 font-display text-sm font-bold text-brand transition-colors hover:border-brand"
               >
                 {t.join.contact}
               </a>
@@ -58,8 +59,8 @@ export default function JoinSection() {
       <ul className="flex flex-col gap-3">
         {benefits.map(({ Icon, title, text }, i) => (
           <Reveal as="li" key={title} delay={i * 90}>
-            <div className="flex gap-4 rounded-xl border border-line bg-surface p-4 transition-colors hover:border-brand/60">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-cs-orange/10 text-cs-orange">
+            <div className="group flex gap-4 rounded-2xl border border-line bg-surface p-4 shadow-sm transition-all duration-300 hover:translate-x-1 hover:border-brand">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand transition-colors group-hover:bg-brand-solid group-hover:text-white">
                 <Icon aria-hidden="true" className="h-4 w-4" />
               </span>
               <span>

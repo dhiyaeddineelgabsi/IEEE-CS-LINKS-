@@ -51,8 +51,7 @@ const fr = {
     followCta: 'Suivre',
     events: 'Nos événements',
     nextEvent: 'Prochain événement',
-    pillars: 'Ce qui se passe ici',
-    pillarsIntro: 'Tout commence à zéro. Il suffit d’un peu de curiosité.',
+    pillars: 'Ce que nous faisons',
   },
   hero: {
     eyebrow: 'Chapitre étudiant · ENIT · Tunis',
@@ -60,7 +59,8 @@ const fr = {
       'Apprendre, pratiquer et partager autour de l’informatique à l’ENIT.',
     words: ['Apprendre', 'Pratiquer', 'Partager'],
     scroll: 'Défiler vers le contenu',
-    ctaPrimary: 'Voir nos événements',
+    quick: 'Accès rapide',
+    ctaPrimary: 'Découvrir nos workshops',
     ctaSecondary: 'Rejoindre le chapitre',
   },
   stats: {
@@ -69,17 +69,14 @@ const fr = {
   },
   pillars: {
     learn: {
-      caption: 'Supports et replays en ligne',
       title: 'Apprendre',
       text: 'Des workshops techniques, de Git au Competitive Programming, avec supports et replays disponibles en ligne.',
     },
     practice: {
-      caption: 'Bootcamps et concours',
       title: 'Pratiquer',
       text: 'Un bootcamp de Competitive Programming pour s’entraîner sur des problèmes types et préparer les concours.',
     },
     connect: {
-      caption: 'Une communauté depuis 2018',
       title: 'Se rencontrer',
       text: 'Des événements et une communauté d’étudiants passionnés d’informatique à l’ENIT.',
     },
@@ -104,8 +101,6 @@ const fr = {
     branchAlt: 'Logo IEEE ENIT Student Branch',
     ieeeCs: 'IEEE Computer Society',
     rights: 'Tunis, Tunisie',
-    tagline: 'Apprendre, construire et partager l’informatique à l’ENIT depuis 2018.',
-    explore: 'Explorer',
   },
   events: {
     title: 'Nos événements',
@@ -144,6 +139,31 @@ const fr = {
   team: {
     title: 'Le bureau',
     intro: 'Les officiers du chapitre pour le mandat',
+    eyebrow: '// Équipage',
+    lead: 'Les étudiants qui font vivre le chapitre. Cliquez sur un badge pour découvrir le profil et retrouver chaque membre sur GitHub et LinkedIn.',
+    mandates: 'Mandats',
+    mandateLabel: 'Mandat',
+    officers: 'Bureau exécutif',
+    officersIntro: 'Ils organisent les workshops, les événements et la vie du chapitre.',
+    advisor: 'Conseillère',
+    advisorIntro: 'Elle accompagne le chapitre et le bureau tout au long du mandat.',
+    active: 'ACTIF',
+    open: 'Voir le profil de',
+    view: 'Voir le profil',
+    close: 'Fermer le profil',
+    flip: 'Retourner le badge',
+    flipHint: 'Cliquez sur le badge pour le retourner',
+    scan: 'Retrouve-moi en ligne',
+    soon: 'bientôt',
+    pastSoon: 'Les bureaux des mandats précédents arrivent bientôt.',
+    roles: {
+      chair: 'Porte la vision du chapitre, coordonne le bureau et représente IEEE CS ENIT auprès de la branche et de la section.',
+      'vice-chair': 'Seconde le chair, pilote les projets et les événements, et assure le suivi des équipes.',
+      treasurer: 'Gère le budget, les dépenses et les partenariats financiers du chapitre.',
+      secretary: 'Organise les réunions, rédige les rapports et assure la communication interne.',
+      webmaster: 'Construit et maintient la présence en ligne du chapitre, dont ce site.',
+      advisor: 'Enseignante à l’ENIT, elle conseille le bureau et accompagne les activités du chapitre.',
+    },
   },
   about: {
     title: 'À propos',
@@ -190,7 +210,7 @@ const fr = {
     demo: 'Démo',
   },
   sponsors: {
-    title: 'Ils nous soutiennent',
+    title: 'Nos sponsors',
     intro:
       'Merci à celles et ceux qui soutiennent nos événements et font vivre la communauté tech de l’ENIT.',
     ieee: 'Soutiens IEEE',

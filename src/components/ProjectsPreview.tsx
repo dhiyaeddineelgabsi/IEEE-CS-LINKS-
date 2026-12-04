@@ -12,7 +12,9 @@ export default function ProjectsPreview() {
 
   return (
     <section aria-labelledby="projects-heading" className="flex flex-col gap-4 lg:gap-5">
-      <SectionTitle id="projects-heading">{t.projects.title}</SectionTitle>
+      <SectionTitle id="projects-heading" action={{ to: path('/projects'), label: t.projects.cta }}>
+        {t.projects.title}
+      </SectionTitle>
       <ul className="grid grid-cols-1 gap-4 md:grid-cols-3 md:grid-rows-2 lg:gap-5">
         <li className="md:col-span-2 md:row-span-2">
           <Link

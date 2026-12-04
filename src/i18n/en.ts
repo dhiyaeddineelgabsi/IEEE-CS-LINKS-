@@ -53,15 +53,15 @@ const en: Dictionary = {
     followCta: 'Follow',
     events: 'Our events',
     nextEvent: 'Next event',
-    pillars: 'What happens here',
-    pillarsIntro: 'Everything starts from zero. All you need is curiosity.',
+    pillars: 'What we do',
   },
   hero: {
     eyebrow: 'Student chapter · ENIT · Tunis',
     tagline: 'Learn, practice and share computing at ENIT.',
     words: ['Learn', 'Practice', 'Share'],
     scroll: 'Scroll to content',
-    ctaPrimary: 'See our events',
+    quick: 'Quick access',
+    ctaPrimary: 'Explore our workshops',
     ctaSecondary: 'Join the chapter',
   },
   stats: {
@@ -70,17 +70,14 @@ const en: Dictionary = {
   },
   pillars: {
     learn: {
-      caption: 'Slides and replays online',
       title: 'Learn',
       text: 'Technical workshops, from Git to Competitive Programming, with slides and replays available online.',
     },
     practice: {
-      caption: 'Bootcamps and contests',
       title: 'Practice',
       text: 'A Competitive Programming bootcamp to train on typical problems and prepare for contests.',
     },
     connect: {
-      caption: 'A community since 2018',
       title: 'Connect',
       text: 'Events and a community of students passionate about computing at ENIT.',
     },
@@ -105,8 +102,6 @@ const en: Dictionary = {
     branchAlt: 'IEEE ENIT Student Branch logo',
     ieeeCs: 'IEEE Computer Society',
     rights: 'Tunis, Tunisia',
-    tagline: 'Learning, building and sharing computing at ENIT since 2018.',
-    explore: 'Explore',
   },
   events: {
     title: 'Our events',
@@ -145,6 +140,31 @@ const en: Dictionary = {
   team: {
     title: 'The board',
     intro: 'The chapter officers for the mandate',
+    eyebrow: '// Crew',
+    lead: 'The students who keep the chapter running. Click a badge to see the profile and find each member on GitHub and LinkedIn.',
+    mandates: 'Mandates',
+    mandateLabel: 'Mandate',
+    officers: 'Executive board',
+    officersIntro: 'They run the workshops, the events and the life of the chapter.',
+    advisor: 'Advisor',
+    advisorIntro: 'She supports the chapter and the board throughout the mandate.',
+    active: 'ACTIVE',
+    open: 'Open the profile of',
+    view: 'View profile',
+    close: 'Close the profile',
+    flip: 'Flip the badge',
+    flipHint: 'Click the badge to flip it',
+    scan: 'Find me online',
+    soon: 'soon',
+    pastSoon: 'Boards from previous mandates are coming soon.',
+    roles: {
+      chair: 'Carries the chapter’s vision, coordinates the board and represents IEEE CS ENIT to the branch and the section.',
+      'vice-chair': 'Supports the chair, leads projects and events, and follows up with the teams.',
+      treasurer: 'Manages the chapter’s budget, expenses and financial partnerships.',
+      secretary: 'Organises meetings, writes reports and handles internal communication.',
+      webmaster: 'Builds and maintains the chapter’s online presence, including this website.',
+      advisor: 'A faculty member at ENIT who advises the board and supports the chapter’s activities.',
+    },
   },
   about: {
     title: 'About us',
@@ -190,7 +210,7 @@ const en: Dictionary = {
     demo: 'Demo',
   },
   sponsors: {
-    title: 'Backed by',
+    title: 'Our sponsors',
     intro:
       'Thank you to everyone who supports our events and helps the ENIT tech community thrive.',
     ieee: 'IEEE support',
