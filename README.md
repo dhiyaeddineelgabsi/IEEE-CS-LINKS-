@@ -57,6 +57,14 @@ npm run build
 npm run preview
 ```
 
+## Workflow
+
+- `main` = stable, production version (auto-deployed on Vercel).
+- `dev` = integration branch. All work is pushed here first.
+- Work on short-lived branches (`feat/...`, `fix/...`, `chore/...`) cut from `dev`, then merge into `dev`.
+- When `dev` is validated (preview deploy checked, CI green), merge `dev` into `main` and tag the release.
+- CI (`.github/workflows/ci.yml`) runs lint + build on `dev` and `main`.
+
 ## Deployment
 
-The project is auto-deployed on Vercel from the `main` branch.
+The project is auto-deployed on Vercel: `main` is production, `dev` gets a preview deployment.
