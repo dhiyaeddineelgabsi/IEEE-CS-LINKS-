@@ -37,35 +37,37 @@ export default function Hero() {
       aria-labelledby="page-title"
       className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#002a45] via-[#00497a] to-brand-solid px-6 py-12 text-center text-white shadow-[0_20px_50px_rgba(0,73,122,0.35)] sm:px-10 sm:py-16"
     >
-      {video ? (
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          poster="/hero/techx-loop-poster.webp"
-          aria-hidden="true"
-          tabIndex={-1}
-          className="absolute inset-0 h-full w-full object-cover opacity-30 mix-blend-luminosity"
-        >
-          <source src="/hero/techx-loop.mp4" type="video/mp4" />
-        </video>
-      ) : (
-        <img
-          src="/hero/techx-loop-poster.webp"
-          alt=""
-          aria-hidden="true"
-          width={1280}
-          height={720}
-          fetchPriority="high"
-          className="absolute inset-0 h-full w-full object-cover opacity-25 mix-blend-luminosity"
-        />
-      )}
+      {/* Mobile: full 16:9 frame at the top of the card. sm+: immersive background. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-[#002a45]/60 via-transparent to-[#002a45]/70"
-      />
+        className="relative -mx-6 -mt-12 mb-8 aspect-video overflow-hidden sm:absolute sm:inset-0 sm:m-0 sm:aspect-auto"
+      >
+        {video ? (
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            poster="/hero/techx-loop-poster.webp"
+            tabIndex={-1}
+            className="h-full w-full object-cover sm:opacity-30 sm:mix-blend-luminosity"
+          >
+            <source src="/hero/techx-loop.mp4" type="video/mp4" />
+          </video>
+        ) : (
+          <img
+            src="/hero/techx-loop-poster.webp"
+            alt=""
+            width={1280}
+            height={720}
+            fetchPriority="high"
+            className="h-full w-full object-cover sm:opacity-25 sm:mix-blend-luminosity"
+          />
+        )}
+        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#00497a] to-transparent sm:hidden" />
+        <div className="absolute inset-0 hidden bg-gradient-to-b from-[#002a45]/60 via-transparent to-[#002a45]/70 sm:block" />
+      </div>
       <div
         aria-hidden="true"
         className="absolute inset-0 opacity-30 [background-image:radial-gradient(circle,rgba(255,255,255,0.35)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
