@@ -9,8 +9,9 @@ const { render, manifest } = await import(pathToFileURL(join(ssrDir, 'entry-serv
 const { routes, pages, SITE_URL } = manifest
 const template = await readFile(join(dist, 'index.html'), 'utf8')
 
-// Head tags React emits inline (title/meta/link/ld+json) are moved into <head>.
-const headRe = /<title>[\s\S]*?<\/title>|<meta\b[^>]*>|<link\b[^>]*>|<script type="application\/ld\+json">[\s\S]*?<\/script>/g
+// Hoistable head tags React emits inline (title/meta/link) are moved into <head>.
+// The JSON-LD <script> is NOT hoisted by React, so it stays in the body to keep hydration in sync.
+const headRe = /<title>[\s\S]*?<\/title>|<meta\b[^>]*>|<link\b[^>]*>/g
 
 function build(html, lang) {
   const head = html.match(headRe) ?? []
