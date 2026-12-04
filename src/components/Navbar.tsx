@@ -54,6 +54,7 @@ export default function Navbar() {
     { to: '/workshops', label: t.nav.workshops },
     { to: '/projects', label: t.nav.projects },
     { to: '/team', label: t.nav.team },
+    { to: '/about', label: t.nav.about },
   ]
 
   return (
