@@ -142,8 +142,11 @@ const fr = {
     impact: 'Impact',
     cta: 'Voir nos projets',
   },
-  affiliations: {
-    title: 'Nos affiliations',
+  sponsors: {
+    title: 'Nos sponsors',
+    intro:
+      'Merci à celles et ceux qui soutiennent nos événements et font vivre la communauté tech de l’ENIT.',
+    ieee: 'Soutiens IEEE',
   },
   social: {
     instagram: 'Résumés d’événements, annonces et communauté',
