@@ -3,7 +3,6 @@ import Seo from '../components/Seo'
 import SectionTitle from '../components/SectionTitle'
 import Reveal from '../components/Reveal'
 import MemberRow from '../components/MemberRow'
-import TeamCollage from '../components/TeamCollage'
 import RoundTable from '../components/RoundTable'
 import ProfileDialog from '../components/ProfileDialog'
 import { boards, type TeamMember } from '../data/team'
@@ -73,40 +72,9 @@ function MandateTabs({ value, onChange }: { value: number; onChange: (m: number)
   )
 }
 
-type View = 'rows' | 'table'
-
-/** Generic pill tabs with a sliding indicator (used for the view switch). */
-function ViewTabs({ value, onChange }: { value: View; onChange: (v: View) => void }) {
-  const { t } = useI18n()
-  const views: { id: View; label: string; desktopOnly?: boolean }[] = [
-    { id: 'rows', label: t.team.viewRows },
-    { id: 'table', label: t.team.viewTable, desktopOnly: true },
-  ]
-  return (
-    <div role="tablist" aria-label={t.team.views} className="hidden w-fit gap-1 rounded-full border border-line bg-surface p-1 shadow-sm md:flex">
-      {views.map((v) => {
-        const on = v.id === value
-        return (
-          <button
-            key={v.id}
-            type="button"
-            role="tab"
-            aria-selected={on}
-            onClick={() => onChange(v.id)}
-            className={`rounded-full px-4 py-1.5 text-xs font-bold transition-colors ${on ? 'bg-cs-orange text-slate-900' : 'text-muted hover:text-brand'}`}
-          >
-            {v.label}
-          </button>
-        )
-      })}
-    </div>
-  )
-}
-
 export default function Team() {
   const { t } = useI18n()
   const [mandate, setMandate] = useState(boards[0].mandate)
-  const [view, setView] = useState<View>('rows')
   const [open, setOpen] = useState<TeamMember | null>(null)
   const board = boards.find((b) => b.mandate === mandate) ?? boards[0]
   const officers = board.members.filter((m) => m.roleKey !== 'advisor')
@@ -131,30 +99,21 @@ export default function Team() {
           <h1 className="sr-only">{t.team.title}</h1>
           <p className="mx-auto mt-3 max-w-xl text-sm text-muted sm:text-base">{t.team.lead}</p>
         </div>
-        <Reveal className="w-full">
-          <TeamCollage members={board.members} title={[t.team.meet, t.team.crew]} accent={String(board.mandate)} onOpen={openProfile} />
-        </Reveal>
+        <div className="w-full">
+          <RoundTable members={board.members} mandate={board.mandate} onOpen={openProfile} />
+          <p className="mt-3 text-center text-xs text-subtle">{t.team.tableHint}</p>
+        </div>
       </header>
 
       <MandateTabs value={mandate} onChange={setMandate} />
 
       <div id="board-panel" role="tabpanel" aria-labelledby={`tab-${board.mandate}`} className="flex flex-col gap-12">
         <section aria-labelledby="officers-heading" className="flex flex-col gap-8">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <SectionTitle id="officers-heading" intro={t.team.officersIntro}>
-              {t.team.officers}
-            </SectionTitle>
-            <ViewTabs value={view} onChange={setView} />
-          </div>
+          <SectionTitle id="officers-heading" intro={t.team.officersIntro}>
+            {t.team.officers}
+          </SectionTitle>
 
-          {view === 'table' && (
-            <div className="hidden md:block">
-              <RoundTable members={board.members} mandate={board.mandate} onOpen={openProfile} />
-              <p className="mt-3 text-center text-xs text-subtle">{t.team.tableHint}</p>
-            </div>
-          )}
-
-          <ul key={board.mandate} className={`flex flex-col gap-10 sm:gap-12 ${view === 'table' ? 'md:hidden' : ''}`}>
+          <ul key={board.mandate} className="flex flex-col gap-10 sm:gap-12">
             {officers.map((m, i) => (
               <Reveal as="li" key={m.name}>
                 <MemberRow member={m} index={i} onBadge={() => openProfile(m)} />
@@ -164,7 +123,7 @@ export default function Team() {
         </section>
 
         {advisors.length > 0 && (
-          <section aria-labelledby="advisor-heading" className={`flex flex-col gap-8 ${view === 'table' ? 'md:hidden' : ''}`}>
+          <section aria-labelledby="advisor-heading" className="flex flex-col gap-8">
             <SectionTitle id="advisor-heading" intro={t.team.advisorIntro}>
               {t.team.advisor}
             </SectionTitle>
