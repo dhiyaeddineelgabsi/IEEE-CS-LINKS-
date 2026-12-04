@@ -27,7 +27,7 @@ export const workshops: Workshop[] = [
     id: 'bootcamp-cp-1',
     image: '/workshops/bootcamp-session-1.png',
     tag: { fr: 'Session 1', en: 'Session 1' },
-    title: { fr: 'Bootcamp CP — Session 1', en: 'CP Bootcamp — Session 1' },
+    title: { fr: 'From Theory to Victory — Session 1', en: 'From Theory to Victory — Session 1' },
     summary: {
       fr: 'Introduction au Competitive Programming : les bases, la méthodologie et les premiers réflexes de résolution.',
       en: 'Introduction to Competitive Programming: the basics, methodology and first problem-solving reflexes.',
@@ -52,7 +52,7 @@ export const workshops: Workshop[] = [
     id: 'bootcamp-cp-2',
     image: '/workshops/bootcamp-session-2.png',
     tag: { fr: 'Session 2', en: 'Session 2' },
-    title: { fr: 'Bootcamp CP — Session 2', en: 'CP Bootcamp — Session 2' },
+    title: { fr: 'From Theory to Victory — Session 2', en: 'From Theory to Victory — Session 2' },
     summary: {
       fr: 'Deuxième session du bootcamp : structures de données et techniques essentielles pour les concours.',
       en: 'Second bootcamp session: data structures and essential techniques for contests.',
@@ -74,7 +74,7 @@ export const workshops: Workshop[] = [
     id: 'bootcamp-cp-3',
     image: '/workshops/bootcamp-session-3.png',
     tag: { fr: 'Session 3', en: 'Session 3' },
-    title: { fr: 'Bootcamp CP — Session 3', en: 'CP Bootcamp — Session 3' },
+    title: { fr: 'From Theory to Victory — Session 3', en: 'From Theory to Victory — Session 3' },
     summary: {
       fr: 'Troisième session du bootcamp : algorithmes avancés et entraînement sur des problèmes types.',
       en: 'Third bootcamp session: advanced algorithms and practice on typical problems.',

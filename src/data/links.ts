@@ -7,17 +7,6 @@ export interface SocialLink {
   url: string
 }
 
-export interface EventSocial {
-  platform: SocialPlatform
-  url: string
-}
-
-export interface EventLink {
-  name: string
-  year?: number
-  socials: EventSocial[]
-}
-
 export const socialLinks: SocialLink[] = [
   {
     platform: 'instagram',
@@ -38,5 +27,3 @@ export const socialLinks: SocialLink[] = [
     url: 'https://www.linkedin.com/company/106629452/',
   },
 ]
-
-export const events: EventLink[] = []
