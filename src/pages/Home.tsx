@@ -6,6 +6,7 @@ import NextEvent from "../components/NextEvent";
 import { Highlights, LatestEvents } from "../components/EventsShowcase";
 import ProjectsPreview from "../components/ProjectsPreview";
 import Sponsors from "../components/Sponsors";
+import AchievementsPreview from "../components/AchievementsPreview";
 import WorkshopsPreview from "../components/WorkshopsPreview";
 import SectionTitle from "../components/SectionTitle";
 import SocialCard from "../components/SocialCard";
@@ -43,6 +44,9 @@ export default function Home() {
       </Reveal>
       <Reveal>
         <LatestEvents />
+      </Reveal>
+      <Reveal>
+        <AchievementsPreview />
       </Reveal>
       <Reveal>
         <WorkshopsPreview />

@@ -10,6 +10,7 @@ const en: Dictionary = {
       workshops: 'Slides, videos and resources from the workshops and bootcamps run by IEEE CS ENIT.',
       projects: 'Student projects led by the IEEE Computer Society ENIT chapter.',
       team: 'The board of the IEEE Computer Society ENIT Student Chapter.',
+      achievements: 'Awards, recognitions and rankings earned by the IEEE Computer Society ENIT chapter and its members.',
       about: 'Who we are, our values and the full history of the IEEE Computer Society ENIT chapter, year by year.',
     },
   },
@@ -181,6 +182,21 @@ const en: Dictionary = {
     intro:
       'Thank you to everyone who supports our events and helps the ENIT tech community thrive.',
     ieee: 'IEEE support',
+  },
+  achievements: {
+    title: 'Our achievements',
+    eyebrow: '// Mission milestones',
+    intro: 'The awards, labels and rankings that mark the journey of the chapter and its members.',
+    cta: 'All our achievements',
+    proof: 'View source',
+    event: 'Event',
+    empty: 'The chapter’s achievements are coming soon.',
+    levels: {
+      local: 'Local',
+      national: 'National',
+      regional: 'Region 8',
+      international: 'International',
+    },
   },
   social: {
     instagram: 'Event recaps, announcements and community',
