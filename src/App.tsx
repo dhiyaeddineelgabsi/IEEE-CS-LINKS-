@@ -13,6 +13,10 @@ import ScrollToTop from './components/ScrollToTop'
 import WorkshopDetail from './components/WorkshopDetail'
 import Home from './pages/Home'
 import Workshops from './pages/Workshops'
+import Events from './pages/Events'
+import EventDetail from './pages/EventDetail'
+import Team from './pages/Team'
+import Projects from './pages/Projects'
 import { workshops } from './data/workshops'
 import { I18nProvider, detectLang, isLang, useI18n } from './i18n'
 
@@ -62,7 +66,7 @@ function Shell() {
       <main
         id="main"
         tabIndex={-1}
-        className="relative mx-auto flex w-full max-w-xl flex-1 flex-col justify-center gap-10 px-5 pb-12 pt-28 outline-none sm:gap-12 sm:pb-16 sm:pt-32 lg:max-w-5xl"
+        className="relative mx-auto flex w-full max-w-xl flex-1 flex-col justify-start gap-10 px-5 pb-12 pt-28 outline-none sm:gap-12 sm:pb-16 sm:pt-32 lg:max-w-5xl"
       >
         <Outlet />
       </main>
@@ -94,8 +98,12 @@ export default function App() {
       <Route path="/" element={<Navigate to={`/${detectLang()}`} replace />} />
       <Route path="/:lang" element={<LangLayout />}>
         <Route index element={<Home />} />
+        <Route path="events" element={<Events />} />
+        <Route path="events/:slug" element={<EventDetail />} />
         <Route path="workshops" element={<Workshops />} />
         <Route path="workshop/:id" element={<WorkshopRoute />} />
+        <Route path="projects" element={<Projects />} />
+        <Route path="team" element={<Team />} />
         <Route path="*" element={<RedirectHome />} />
       </Route>
     </Routes>
