@@ -8,6 +8,7 @@ import ProjectsPreview from "../components/ProjectsPreview";
 import Sponsors from "../components/Sponsors";
 import AchievementsPreview from "../components/AchievementsPreview";
 import StationRing from "../components/StationRing";
+import JoinSection from "../components/JoinSection";
 import WorkshopsPreview from "../components/WorkshopsPreview";
 import SectionTitle from "../components/SectionTitle";
 import SocialCard from "../components/SocialCard";
@@ -50,6 +51,9 @@ export default function Home() {
         <LatestEvents />
       </Reveal>
       <Reveal>
+        <JoinSection />
+      </Reveal>
+      <Reveal>
         <AchievementsPreview />
       </Reveal>
       <Reveal>
@@ -68,10 +72,9 @@ export default function Home() {
           aria-labelledby="follow-heading"
           className="flex scroll-mt-24 flex-col gap-4 lg:gap-5"
         >
-          <SectionTitle id="follow-heading">{t.home.follow}</SectionTitle>
-          <p className="mx-auto max-w-md text-center text-sm text-muted">
-            {t.home.followText}
-          </p>
+          <SectionTitle id="follow-heading" intro={t.home.followText}>
+            {t.home.follow}
+          </SectionTitle>
 
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-5">
             {socialLinks.map((link) => (

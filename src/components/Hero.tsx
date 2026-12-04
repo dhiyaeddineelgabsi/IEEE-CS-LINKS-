@@ -128,12 +128,34 @@ export default function Hero() {
             <FaArrowRight aria-hidden="true" className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
           </Link>
           <a
-            href={`/${lang}#follow`}
+            href={`/${lang}#join`}
             className="inline-flex items-center gap-2 rounded-full border border-white/35 px-6 py-3 font-display text-sm font-bold text-white transition-colors duration-200 hover:bg-white/10"
           >
             {t.hero.ctaSecondary}
           </a>
         </div>
+
+        <nav
+          aria-label={t.hero.quick}
+          style={{ '--d': '640ms' } as CSSProperties}
+          className="hero-rise mt-6 flex flex-wrap justify-center gap-2"
+        >
+          {[
+            { to: path('/events'), label: t.nav.events },
+            { to: path('/projects'), label: t.nav.projects },
+            { to: path('/about#history'), label: t.station.history },
+            { to: path('/achievements'), label: t.station.achievements },
+            { to: path('/team'), label: t.nav.team },
+          ].map((tab) => (
+            <Link
+              key={tab.to}
+              to={tab.to}
+              className="rounded-full border border-white/20 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-white/85 backdrop-blur transition-all duration-200 hover:-translate-y-0.5 hover:border-cs-orange hover:bg-cs-orange/15 hover:text-white"
+            >
+              {tab.label}
+            </Link>
+          ))}
+        </nav>
 
         {showStats && (
           <dl
