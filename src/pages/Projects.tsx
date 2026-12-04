@@ -1,4 +1,6 @@
+import { FaExternalLinkAlt, FaGithub } from 'react-icons/fa'
 import Seo from '../components/Seo'
+import Reveal from '../components/Reveal'
 import { projects } from '../data/projects'
 import { useI18n } from '../i18n'
 
@@ -14,20 +16,35 @@ export default function Projects() {
       </header>
 
       <ul className="flex flex-col gap-6">
-        {projects.map((project) => (
-          <li
+        {projects.map((project, i) => (
+          <Reveal
+            as="li"
             key={project.id}
-            className="grid gap-6 overflow-hidden rounded-3xl border border-line bg-surface p-5 shadow-sm md:grid-cols-2 md:items-center md:p-7"
+            id={project.id}
+            className="group scroll-mt-28 grid gap-6 overflow-hidden rounded-3xl border border-line bg-surface p-5 shadow-sm transition-colors duration-300 hover:border-brand/60 md:grid-cols-2 md:items-center md:p-7"
           >
-            <img
-              src={project.image}
-              alt=""
-              loading="lazy"
-              width={1000}
-              height={470}
-              className="w-full rounded-2xl border border-line object-cover"
-            />
+            <div className={`overflow-hidden rounded-2xl border border-line ${i % 2 === 1 ? 'md:order-2' : ''}`}>
+              <img
+                src={project.image}
+                alt=""
+                loading="lazy"
+                width={1000}
+                height={470}
+                className="w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+            </div>
             <div>
+              {(project.status || project.year) && (
+                <p className="mb-2 flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-subtle">
+                  {project.status && (
+                    <span className="inline-flex items-center gap-1.5 text-brand">
+                      <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${project.status === 'active' ? 'beacon bg-cs-orange' : 'bg-brand'}`} />
+                      {t.projects.status[project.status]}
+                    </span>
+                  )}
+                  {project.year && <span>{project.year}</span>}
+                </p>
+              )}
               <h2 className="font-display text-2xl font-extrabold text-fg">{project.name}</h2>
               <p className="mt-1 text-sm font-semibold text-brand">{project.tagline[lang]}</p>
               <p className="mt-3 text-sm leading-relaxed text-muted">{project.description[lang]}</p>
@@ -42,8 +59,24 @@ export default function Projects() {
                   </li>
                 ))}
               </ul>
+              {(project.github || project.demo) && (
+                <div className="mt-4 flex flex-wrap gap-3 text-sm font-semibold">
+                  {project.github && (
+                    <a href={project.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-brand hover:underline">
+                      <FaGithub aria-hidden="true" className="h-4 w-4" />
+                      {t.projects.code}
+                    </a>
+                  )}
+                  {project.demo && (
+                    <a href={project.demo} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-brand hover:underline">
+                      <FaExternalLinkAlt aria-hidden="true" className="h-3.5 w-3.5" />
+                      {t.projects.demo}
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
-          </li>
+          </Reveal>
         ))}
       </ul>
     </div>

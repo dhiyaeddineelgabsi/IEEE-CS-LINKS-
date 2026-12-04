@@ -176,6 +176,12 @@ const en: Dictionary = {
     intro: 'Projects built by chapter members around AI.',
     impact: 'Impact',
     cta: 'See our projects',
+    featured: '// Featured project',
+    nextTitle: 'Your project here?',
+    nextText: 'Got an idea to build with the chapter? Join us and let’s launch it together.',
+    status: { active: 'Ongoing', completed: 'Completed' },
+    code: 'Code',
+    demo: 'Demo',
   },
   sponsors: {
     title: 'Our sponsors',
