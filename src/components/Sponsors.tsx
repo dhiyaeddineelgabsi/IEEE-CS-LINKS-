@@ -37,7 +37,7 @@ export default function Sponsors() {
   const { t } = useI18n()
 
   return (
-    <section aria-labelledby="sponsors-heading" className="flex flex-col gap-8">
+    <section id="sponsors" aria-labelledby="sponsors-heading" className="flex scroll-mt-24 flex-col gap-8">
       <div className="flex flex-col gap-4 lg:gap-5">
         <SectionTitle id="sponsors-heading">{t.sponsors.title}</SectionTitle>
         <p className="mx-auto max-w-xl text-center text-sm text-muted">{t.sponsors.intro}</p>
