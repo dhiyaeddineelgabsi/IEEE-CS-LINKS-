@@ -143,8 +143,11 @@ const en: Dictionary = {
     impact: 'Impact',
     cta: 'See our projects',
   },
-  affiliations: {
-    title: 'Our affiliations',
+  sponsors: {
+    title: 'Our sponsors',
+    intro:
+      'Thank you to everyone who supports our events and helps the ENIT tech community thrive.',
+    ieee: 'IEEE support',
   },
   social: {
     instagram: 'Event recaps, announcements and community',

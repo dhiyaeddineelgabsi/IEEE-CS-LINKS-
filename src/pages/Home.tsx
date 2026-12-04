@@ -5,7 +5,7 @@ import Pillars from "../components/Pillars";
 import NextEvent from "../components/NextEvent";
 import { Highlights, LatestEvents } from "../components/EventsShowcase";
 import ProjectsPreview from "../components/ProjectsPreview";
-import Affiliations from "../components/Affiliations";
+import Sponsors from "../components/Sponsors";
 import WorkshopsPreview from "../components/WorkshopsPreview";
 import SectionTitle from "../components/SectionTitle";
 import SocialCard from "../components/SocialCard";
@@ -51,7 +51,7 @@ export default function Home() {
         <ProjectsPreview />
       </Reveal>
       <Reveal>
-        <Affiliations />
+        <Sponsors />
       </Reveal>
 
       <Reveal>
