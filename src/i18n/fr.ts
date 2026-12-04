@@ -97,6 +97,8 @@ const fr = {
     category: 'Catégorie',
     noResults: 'Aucun événement pour ces filtres.',
     count: 'événements',
+    search: 'Rechercher',
+    searchPlaceholder: 'Rechercher un événement, un lieu…',
     back: 'Événements',
     attendees: 'participants',
     online: 'En ligne',

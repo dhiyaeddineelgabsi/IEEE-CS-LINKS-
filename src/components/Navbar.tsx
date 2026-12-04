@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { NavLink } from 'react-router-dom'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { NavLink, useLocation } from 'react-router-dom'
 import { FaBars, FaTimes } from 'react-icons/fa'
 import { useI18n } from '../i18n'
 import ThemedImage from './ThemedImage'
@@ -7,8 +7,8 @@ import ThemeToggle from './ThemeToggle'
 import LangSwitch from './LangSwitch'
 
 const desktopLink = ({ isActive }: { isActive: boolean }) =>
-  `rounded-full px-3 py-1.5 text-sm font-medium transition-colors duration-200 ${
-    isActive ? 'bg-brand/10 text-brand' : 'text-muted hover:bg-brand/10 hover:text-brand'
+  `relative z-10 rounded-full px-3 py-1.5 text-sm font-medium transition-colors duration-200 ${
+    isActive ? 'text-brand' : 'text-muted hover:text-brand'
   }`
 
 const mobileLink = ({ isActive }: { isActive: boolean }) =>
@@ -17,8 +17,29 @@ const mobileLink = ({ isActive }: { isActive: boolean }) =>
   }`
 
 export default function Navbar() {
-  const { t, path } = useI18n()
+  const { t, path, lang } = useI18n()
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const { pathname } = useLocation()
+  const barRef = useRef<HTMLDivElement>(null)
+  const [pill, setPill] = useState<{ left: number; width: number } | null>(null)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useLayoutEffect(() => {
+    const measure = () => {
+      const active = barRef.current?.querySelector<HTMLElement>('[aria-current="page"]')
+      setPill(active ? { left: active.offsetLeft, width: active.offsetWidth } : null)
+    }
+    measure()
+    window.addEventListener('resize', measure)
+    return () => window.removeEventListener('resize', measure)
+  }, [pathname, lang])
 
   const links = [
     { to: '/', label: t.nav.home, end: true },
@@ -29,10 +50,18 @@ export default function Navbar() {
   ]
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-line/80 bg-surface/90 backdrop-blur">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        scrolled ? 'px-3 pt-2' : 'border-b border-line/80 bg-surface/90 backdrop-blur'
+      }`}
+    >
       <nav
         aria-label={t.nav.primary}
-        className="mx-auto flex h-16 max-w-xl items-center justify-between px-5 lg:max-w-5xl"
+        className={`mx-auto flex max-w-xl items-center justify-between px-5 transition-all duration-300 lg:max-w-5xl ${
+          scrolled
+            ? 'h-12 rounded-full border border-line bg-surface/90 shadow-lg backdrop-blur'
+            : 'h-16'
+        }`}
       >
         <NavLink
           to={path('/')}
@@ -52,7 +81,14 @@ export default function Navbar() {
           </span>
         </NavLink>
 
-        <div className="hidden items-center gap-1 md:flex">
+        <div ref={barRef} className="relative hidden items-center gap-1 md:flex">
+          {pill && (
+            <span
+              aria-hidden="true"
+              className="absolute inset-y-0 my-auto h-8 rounded-full bg-brand/10 transition-all duration-300 ease-out"
+              style={{ left: pill.left, width: pill.width }}
+            />
+          )}
           {links.map((link) => (
             <NavLink key={link.to} to={path(link.to)} end={link.end} className={desktopLink}>
               {link.label}
@@ -77,7 +113,12 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <div id="mobile-menu" className="border-t border-line bg-surface px-3 py-3 md:hidden">
+        <div
+          id="mobile-menu"
+          className={`bg-surface px-3 py-3 md:hidden ${
+            scrolled ? 'mx-auto mt-2 max-w-xl rounded-2xl border border-line shadow-lg' : 'border-t border-line'
+          }`}
+        >
           <ul className="mx-auto flex max-w-xl flex-col gap-1">
             {links.map((link) => (
               <li key={link.to}>

@@ -2,6 +2,7 @@ import { Link, Navigate, useParams } from 'react-router-dom'
 import { FaArrowLeft, FaCalendarAlt, FaExternalLinkAlt, FaUsers } from 'react-icons/fa'
 import { IoLocationSharp } from 'react-icons/io5'
 import CategoryBadge from '../components/CategoryBadge'
+import Lightbox from '../components/Lightbox'
 import SectionTitle from '../components/SectionTitle'
 import { findEvent, hasDetail, seriesTitles, vtoolsUrl } from '../data/events'
 import { formatEventDate } from '../lib/format'
@@ -101,20 +102,7 @@ export default function EventDetail() {
       {event.gallery && event.gallery.length > 0 && (
         <section aria-labelledby="gallery-heading" className="flex flex-col gap-4">
           <SectionTitle id="gallery-heading">{t.events.gallery}</SectionTitle>
-          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {event.gallery.map((src) => (
-              <li key={src} className="overflow-hidden rounded-2xl border border-line bg-surface-2">
-                <img
-                  src={src}
-                  alt=""
-                  loading="lazy"
-                  width={1600}
-                  height={900}
-                  className="aspect-video w-full object-cover"
-                />
-              </li>
-            ))}
-          </ul>
+          <Lightbox images={event.gallery} label={event.title} />
         </section>
       )}
     </article>
