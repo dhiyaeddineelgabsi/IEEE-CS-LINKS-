@@ -24,6 +24,8 @@ export async function render(url: string) {
     <StaticRouter location={url}>
       <App />
     </StaticRouter>,
+    // Never outline large Suspense boundaries into hidden <div>s: keep the markup inline.
+    { progressiveChunkSize: Infinity },
   )
   return toString(prelude)
 }
