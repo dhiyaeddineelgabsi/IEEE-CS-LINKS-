@@ -1,33 +1,45 @@
-import { FaChalkboardTeacher, FaCode, FaUsers } from 'react-icons/fa'
 import { useI18n } from '../i18n'
+import Paper from './Paper'
 import Reveal from './Reveal'
 import SectionTitle from './SectionTitle'
 
+const photos = [
+  { src: '/events/im4.webp', tilt: '-rotate-2' },
+  { src: '/events/imxt2.webp', tilt: 'rotate-1' },
+  { src: '/events/im11.webp', tilt: '-rotate-1' },
+]
+
+/** "What happens here": three taped snapshots on a cream paper band. */
 export default function Pillars() {
   const { t } = useI18n()
-  const items = [
-    { Icon: FaChalkboardTeacher, ...t.pillars.learn },
-    { Icon: FaCode, ...t.pillars.practice },
-    { Icon: FaUsers, ...t.pillars.connect },
-  ]
+  const items = [t.pillars.learn, t.pillars.practice, t.pillars.connect]
 
   return (
-    <section aria-labelledby="pillars-heading" className="flex flex-col gap-4 lg:gap-5">
-      <SectionTitle id="pillars-heading">{t.home.pillars}</SectionTitle>
-
-      <ul className="grid grid-cols-1 gap-4 md:grid-cols-3 lg:gap-5">
-        {items.map(({ Icon, title, text }, i) => (
-          <Reveal as="li" key={title} delay={i * 120}>
-          <div className="group h-full rounded-2xl border border-line bg-surface p-6 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-brand hover:shadow-xl focus-within:border-brand">
-            <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand/10 text-brand transition-all duration-300 group-hover:scale-110 group-hover:-rotate-6 group-hover:bg-brand-solid group-hover:text-white">
-              <Icon aria-hidden="true" className="h-5 w-5" />
-            </span>
-            <h3 className="mt-4 font-display text-lg font-bold text-fg">{title}</h3>
-            <p className="mt-1.5 text-sm leading-relaxed text-muted">{text}</p>
-          </div>
-          </Reveal>
-        ))}
-      </ul>
-    </section>
+    <Paper>
+      <section aria-labelledby="pillars-heading" className="flex flex-col gap-12">
+        <SectionTitle id="pillars-heading" intro={t.home.pillarsIntro}>
+          {t.home.pillars}
+        </SectionTitle>
+        <ul className="grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-8">
+          {items.map((item, i) => (
+            <Reveal as="li" key={item.title} delay={i * 120}>
+              <article className={`snapshot tape ${photos[i].tilt}`}>
+                <img
+                  src={photos[i].src}
+                  alt=""
+                  loading="lazy"
+                  width={1200}
+                  height={800}
+                  className="aspect-[4/3] w-full object-cover"
+                />
+                <h3 className="heading-xl mt-4 text-3xl">{item.title}</h3>
+                <p className="marker mt-1 text-sm uppercase">{item.caption}</p>
+                <p className="mt-2 text-sm leading-relaxed text-[#4a443b]">{item.text}</p>
+              </article>
+            </Reveal>
+          ))}
+        </ul>
+      </section>
+    </Paper>
   )
 }
