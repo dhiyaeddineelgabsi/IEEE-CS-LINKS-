@@ -13,7 +13,7 @@ The git repo root is this directory (`ieee-cs-enit-links`). The parent folder (`
 ```bash
 npm install
 npm run dev       # vite dev server
-npm run build     # tsc -b && vite build (type-check is part of build)
+npm run build     # tsc -b, vite build, SSR build, then scripts/prerender.mjs (static HTML for every FR/EN page + sitemap.xml)
 npm run lint      # oxlint (config: .oxlintrc.json)
 npm run preview   # serve built dist
 ```
@@ -34,6 +34,12 @@ There is no test suite.
 - Images: optimised WebP under `public/events/` (+ `events/techx/`), `public/team/`, `public/projects/`, `public/partners/` (≤1600 px wide; originals are not committed). Keep that format and give `<img>` explicit `width`/`height`.
 - Workshop images/PDFs are served from `public/workshops/` and referenced by absolute path (`/workshops/...`).
 - `dist/` is committed/present locally but is build output; don't edit it.
+
+## SEO / prerender
+
+- `src/components/Seo.tsx` renders per-page `<title>`, description, canonical, hreflang, Open Graph/Twitter and JSON-LD (React 19 hoists them into `<head>`). Every page must include `<Seo />`; use `noindex` for non-content pages.
+- `src/entry-server.tsx` + `scripts/prerender.mjs` prerender every route in `src/routes.ts` (new pages/events with a `summary`/workshops are picked up automatically) to `dist/<lang>/<page>/index.html`; `dist/index.html` stays the SPA fallback (legacy URLs, `/`). The client uses `hydrateRoot` when the root has content, so render code must be SSR-safe (no `window`/`matchMedia` during render; use `useSyncExternalStore` with a server snapshot).
+- Canonical origin: `VITE_SITE_URL` (default `https://ieee-cs-links.vercel.app`). Fonts are self-hosted via `@fontsource-variable/*`.
 
 ## Git workflow
 

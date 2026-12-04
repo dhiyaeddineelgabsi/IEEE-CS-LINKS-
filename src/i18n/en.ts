@@ -5,6 +5,17 @@ const en: Dictionary = {
     title: 'IEEE CS ENIT | Official Website',
     description:
       'Official website of the IEEE Computer Society ENIT Student Chapter: our links, workshops, events and resources in one place.',
+    pages: {
+      events: 'Workshops, bootcamps, competitions and flagship events of the IEEE Computer Society ENIT chapter, from 2018 to today.',
+      workshops: 'Slides, videos and resources from the workshops and bootcamps run by IEEE CS ENIT.',
+      projects: 'Student projects led by the IEEE Computer Society ENIT chapter.',
+      team: 'The board of the IEEE Computer Society ENIT Student Chapter.',
+    },
+  },
+  notFound: {
+    title: 'Page not found',
+    text: 'This page does not exist or has been moved.',
+    cta: 'Back to home',
   },
   chapter: {
     name: 'IEEE Computer Society',
