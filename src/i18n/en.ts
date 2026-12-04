@@ -36,6 +36,7 @@ const en: Dictionary = {
     primary: 'Main navigation',
     skip: 'Skip to content',
     switchTo: 'Switch to French',
+    language: 'Language',
     themeToLight: 'Switch to light theme',
     themeToDark: 'Switch to dark theme',
   },
