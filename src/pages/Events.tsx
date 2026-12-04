@@ -2,6 +2,7 @@ import { useDeferredValue, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import EventRow from "../components/EventRow";
 import Reveal from "../components/Reveal";
+import Seo from '../components/Seo'
 import SectionTitle from "../components/SectionTitle";
 import { eventYears, sortedEvents, type EventCategory } from "../data/events";
 import { useI18n } from "../i18n";
@@ -60,6 +61,7 @@ export default function Events() {
 
   return (
     <div className="flex flex-col gap-8">
+      <Seo title={t.events.title} description={t.meta.pages.events} path="/events" />
       <header className="flex flex-col items-center text-center">
         <h1 className="font-display text-3xl font-extrabold text-fg sm:text-4xl">
           {t.events.title}

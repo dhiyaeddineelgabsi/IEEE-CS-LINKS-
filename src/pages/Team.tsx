@@ -1,4 +1,5 @@
 import TiltCard from "../components/TiltCard";
+import Seo from '../components/Seo'
 import SectionTitle from "../components/SectionTitle";
 import { mandate, team } from "../data/team";
 import { useI18n } from "../i18n";
@@ -8,6 +9,7 @@ export default function Team() {
 
   return (
     <div className="flex flex-col gap-8">
+      <Seo title={t.team.title} description={t.meta.pages.team} path="/team" />
       <header className="flex flex-col items-center text-center">
         <h1 className="font-display text-3xl font-extrabold text-fg sm:text-4xl">
           {t.team.title}

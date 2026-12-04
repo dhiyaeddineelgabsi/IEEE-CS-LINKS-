@@ -3,6 +3,17 @@ const fr = {
     title: 'IEEE CS ENIT | Site officiel',
     description:
       'Site officiel du chapitre étudiant IEEE Computer Society ENIT : nos liens, workshops, événements et ressources au même endroit.',
+    pages: {
+      events: 'Workshops, bootcamps, compétitions et événements phares du chapitre IEEE Computer Society ENIT, de 2018 à aujourd’hui.',
+      workshops: 'Supports, vidéos et ressources des workshops et bootcamps organisés par IEEE CS ENIT.',
+      projects: 'Les projets étudiants portés par le chapitre IEEE Computer Society ENIT.',
+      team: 'Le bureau du chapitre étudiant IEEE Computer Society ENIT.',
+    },
+  },
+  notFound: {
+    title: 'Page introuvable',
+    text: 'Cette page n’existe pas ou a été déplacée.',
+    cta: 'Retour à l’accueil',
   },
   chapter: {
     name: 'IEEE Computer Society',

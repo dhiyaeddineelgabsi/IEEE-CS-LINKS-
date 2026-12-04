@@ -1,4 +1,5 @@
 import Reveal from "../components/Reveal";
+import Seo from '../components/Seo'
 import Hero from "../components/Hero";
 import Pillars from "../components/Pillars";
 import NextEvent from "../components/NextEvent";
@@ -10,12 +11,25 @@ import SectionTitle from "../components/SectionTitle";
 import SocialCard from "../components/SocialCard";
 import { socialLinks } from "../data/links";
 import { useI18n } from "../i18n";
+import { SITE_URL } from "../lib/siteUrl";
 
 export default function Home() {
   const { t } = useI18n();
 
   return (
     <>
+      <Seo
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'Organization',
+          name: 'IEEE Computer Society ENIT Student Chapter',
+          alternateName: 'IEEE CS ENIT',
+          url: SITE_URL,
+          logo: `${SITE_URL}/cs-logo.png`,
+          sameAs: socialLinks.map((l) => l.url),
+          address: { '@type': 'PostalAddress', addressLocality: 'Tunis', addressCountry: 'TN' },
+        }}
+      />
       <Hero />
       <Reveal>
         <Pillars />

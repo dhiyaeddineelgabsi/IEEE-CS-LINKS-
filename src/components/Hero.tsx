@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useEffect, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { FaArrowRight } from 'react-icons/fa'
 import { IoLocationSharp } from 'react-icons/io5'
@@ -7,6 +7,11 @@ import { useI18n } from '../i18n'
 import CountUp from './CountUp'
 
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+const subscribeMotion = (cb: () => void) => {
+  const mq = matchMedia('(prefers-reduced-motion: reduce)')
+  mq.addEventListener('change', cb)
+  return () => mq.removeEventListener('change', cb)
+}
 
 function RotatingWord({ words }: { words: readonly string[] }) {
   const [i, setI] = useState(0)
@@ -24,7 +29,7 @@ function RotatingWord({ words }: { words: readonly string[] }) {
 
 export default function Hero() {
   const { t, lang, path } = useI18n()
-  const [video] = useState(() => !reduceMotion())
+  const video = !useSyncExternalStore(subscribeMotion, reduceMotion, () => false)
   const showStats = stats.length >= 2
 
   return (

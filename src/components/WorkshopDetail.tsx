@@ -9,6 +9,7 @@ import {
 } from 'react-icons/fa'
 import type { ResourceKind, Workshop } from '../data/workshops'
 import { useI18n } from '../i18n'
+import Seo from './Seo'
 import SectionTitle from './SectionTitle'
 
 const resourceIcons: Record<ResourceKind, IconType> = {
@@ -22,6 +23,12 @@ export default function WorkshopDetail({ workshop }: { workshop: Workshop }) {
 
   return (
     <div className="flex flex-col gap-8">
+      <Seo
+        title={workshop.title[lang]}
+        description={workshop.summary[lang]}
+        path={`/workshop/${workshop.id}`}
+        image={workshop.image}
+      />
       <Link
         to={path('/workshops')}
         className="inline-flex w-fit items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-muted shadow-sm transition-all duration-200 hover:border-brand hover:text-brand"

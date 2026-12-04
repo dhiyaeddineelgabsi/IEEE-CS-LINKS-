@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import {
   Navigate,
   Outlet,
@@ -11,20 +11,16 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import ScrollProgress from './components/ScrollProgress'
 import ScrollToTop from './components/ScrollToTop'
-import WorkshopDetail from './components/WorkshopDetail'
+const WorkshopDetail = lazy(() => import('./components/WorkshopDetail'))
 import Home from './pages/Home'
-import Workshops from './pages/Workshops'
-import Events from './pages/Events'
-import EventDetail from './pages/EventDetail'
-import Team from './pages/Team'
-import Projects from './pages/Projects'
+import NotFound from './pages/NotFound'
+const Workshops = lazy(() => import('./pages/Workshops'))
+const Events = lazy(() => import('./pages/Events'))
+const EventDetail = lazy(() => import('./pages/EventDetail'))
+const Team = lazy(() => import('./pages/Team'))
+const Projects = lazy(() => import('./pages/Projects'))
 import { workshops } from './data/workshops'
 import { I18nProvider, detectLang, isLang, useI18n } from './i18n'
-
-function RedirectHome() {
-  const { path } = useI18n()
-  return <Navigate to={path('/')} replace />
-}
 
 function WorkshopRoute() {
   const { id } = useParams()
@@ -41,11 +37,7 @@ function Shell() {
 
   useEffect(() => {
     document.documentElement.lang = lang
-    document.title = t.meta.title
-    document
-      .querySelector('meta[name="description"]')
-      ?.setAttribute('content', t.meta.description)
-  }, [lang, t])
+  }, [lang])
 
   return (
     <div className="relative flex min-h-screen flex-col">
@@ -72,7 +64,9 @@ function Shell() {
         className="relative mx-auto flex w-full max-w-xl flex-1 flex-col justify-start gap-10 px-5 pb-12 pt-28 outline-none sm:gap-12 sm:pb-16 sm:pt-32 lg:max-w-5xl"
       >
         <div key={pathname} className="page-in flex flex-col gap-10 sm:gap-12">
-          <Outlet />
+          <Suspense fallback={null}>
+            <Outlet />
+          </Suspense>
         </div>
       </main>
 
@@ -109,7 +103,7 @@ export default function App() {
         <Route path="workshop/:id" element={<WorkshopRoute />} />
         <Route path="projects" element={<Projects />} />
         <Route path="team" element={<Team />} />
-        <Route path="*" element={<RedirectHome />} />
+        <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
   )

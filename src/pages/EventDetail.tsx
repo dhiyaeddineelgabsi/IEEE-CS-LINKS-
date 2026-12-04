@@ -3,10 +3,12 @@ import { FaArrowLeft, FaCalendarAlt, FaExternalLinkAlt, FaUsers } from 'react-ic
 import { IoLocationSharp } from 'react-icons/io5'
 import CategoryBadge from '../components/CategoryBadge'
 import Lightbox from '../components/Lightbox'
+import Seo from '../components/Seo'
 import SectionTitle from '../components/SectionTitle'
 import { findEvent, hasDetail, seriesTitles, vtoolsUrl } from '../data/events'
 import { formatEventDate } from '../lib/format'
 import { useI18n } from '../i18n'
+import { SITE_URL } from '../lib/siteUrl'
 
 export default function EventDetail() {
   const { slug } = useParams()
@@ -17,6 +19,28 @@ export default function EventDetail() {
 
   return (
     <article className="flex flex-col gap-8">
+      <Seo
+        title={event.title}
+        description={event.summary?.[lang]}
+        path={`/events/${event.slug}`}
+        image={event.image}
+        type="article"
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'Event',
+          name: event.title,
+          startDate: event.date,
+          ...(event.endDate ? { endDate: event.endDate } : {}),
+          description: event.summary?.[lang],
+          eventAttendanceMode: event.online
+            ? 'https://schema.org/OnlineEventAttendanceMode'
+            : 'https://schema.org/OfflineEventAttendanceMode',
+          eventStatus: 'https://schema.org/EventScheduled',
+          ...(event.location ? { location: { '@type': 'Place', name: event.location } } : {}),
+          ...(event.image ? { image: `${SITE_URL}${event.image}` } : {}),
+          organizer: { '@type': 'Organization', name: 'IEEE Computer Society ENIT Student Chapter', url: SITE_URL },
+        }}
+      />
       <Link
         to={path('/events')}
         className="inline-flex w-fit items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-muted shadow-sm transition-all duration-200 hover:border-brand hover:text-brand"
