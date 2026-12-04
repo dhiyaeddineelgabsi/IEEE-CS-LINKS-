@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { FaChevronLeft, FaChevronRight, FaTimes } from 'react-icons/fa'
 import { useI18n } from '../i18n'
 
@@ -69,74 +70,76 @@ export default function Lightbox({ images, label }: Props) {
         ))}
       </ul>
 
-      {current !== null && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={label}
-          className="lightbox-in fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-3 sm:p-8"
-          onClick={close}
-          onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
-          onTouchEnd={(e) => {
-            if (touchX.current === null) return
-            const dx = e.changedTouches[0].clientX - touchX.current
-            touchX.current = null
-            if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1)
-          }}
-        >
-          <img
-            key={current}
-            src={images[current]}
-            alt=""
-            onClick={(e) => e.stopPropagation()}
-            className="lightbox-img max-h-full max-w-full rounded-lg object-contain shadow-2xl"
-          />
-          <button
-            ref={closeBtn}
-            type="button"
-            aria-label={t.nav.closeMenu}
-            onClick={(e) => {
-              e.stopPropagation()
-              close()
+      {current !== null &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={label}
+            className="lightbox-in fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-3 sm:p-8"
+            onClick={close}
+            onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
+            onTouchEnd={(e) => {
+              if (touchX.current === null) return
+              const dx = e.changedTouches[0].clientX - touchX.current
+              touchX.current = null
+              if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1)
             }}
-            className="absolute right-3 top-3 grid h-11 w-11 place-items-center rounded-full bg-white/15 text-white backdrop-blur hover:bg-white/30"
           >
-            <FaTimes aria-hidden="true" />
-          </button>
-          {images.length > 1 && (
-            <>
-              <button
-                type="button"
-                aria-label="←"
-                onClick={(e) => {
-                  e.stopPropagation()
-                  step(-1)
-                }}
-                className="absolute left-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/15 text-white backdrop-blur hover:bg-white/30 sm:left-5"
-              >
-                <FaChevronLeft aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                aria-label="→"
-                onClick={(e) => {
-                  e.stopPropagation()
-                  step(1)
-                }}
-                className="absolute right-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/15 text-white backdrop-blur hover:bg-white/30 sm:right-5"
-              >
-                <FaChevronRight aria-hidden="true" />
-              </button>
-              <p
-                aria-live="polite"
-                className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-black/50 px-3 py-1 text-xs text-white"
-              >
-                {current + 1} / {images.length}
-              </p>
-            </>
-          )}
-        </div>
-      )}
+            <img
+              key={current}
+              src={images[current]}
+              alt=""
+              onClick={(e) => e.stopPropagation()}
+              className="lightbox-img max-h-full max-w-full rounded-lg object-contain shadow-2xl"
+            />
+            <button
+              ref={closeBtn}
+              type="button"
+              aria-label={t.nav.closeMenu}
+              onClick={(e) => {
+                e.stopPropagation()
+                close()
+              }}
+              className="absolute right-3 top-3 grid h-11 w-11 place-items-center rounded-full bg-white/15 text-white backdrop-blur hover:bg-white/30"
+            >
+              <FaTimes aria-hidden="true" />
+            </button>
+            {images.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  aria-label="←"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    step(-1)
+                  }}
+                  className="absolute left-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/15 text-white backdrop-blur hover:bg-white/30 sm:left-5"
+                >
+                  <FaChevronLeft aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="→"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    step(1)
+                  }}
+                  className="absolute right-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/15 text-white backdrop-blur hover:bg-white/30 sm:right-5"
+                >
+                  <FaChevronRight aria-hidden="true" />
+                </button>
+                <p
+                  aria-live="polite"
+                  className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-black/50 px-3 py-1 text-xs text-white"
+                >
+                  {current + 1} / {images.length}
+                </p>
+              </>
+            )}
+          </div>,
+          document.body,
+        )}
     </>
   )
 }
