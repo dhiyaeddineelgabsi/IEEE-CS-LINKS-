@@ -19,6 +19,7 @@ const en: Dictionary = {
     projects: 'Projects',
     team: 'Team',
     menu: 'Menu',
+    backToTop: 'Back to top',
     closeMenu: 'Close menu',
     homeLabel: 'Back to home',
     primary: 'Main navigation',
@@ -42,6 +43,8 @@ const en: Dictionary = {
   hero: {
     eyebrow: 'Student chapter · ENIT · Tunis',
     tagline: 'Learn, practice and share computing at ENIT.',
+    words: ['Learn', 'Practice', 'Share'],
+    scroll: 'Scroll to content',
     ctaPrimary: 'Explore our workshops',
     ctaSecondary: 'Follow us',
   },
