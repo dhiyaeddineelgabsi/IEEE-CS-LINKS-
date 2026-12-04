@@ -10,6 +10,7 @@ export const pages: string[] = [
   '/workshops',
   '/projects',
   '/team',
+  '/about',
   ...events.filter(hasDetail).map((ev) => `/events/${ev.slug}`),
   ...workshops.map((w) => `/workshop/${w.id}`),
 ]

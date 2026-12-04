@@ -8,6 +8,7 @@ const fr = {
       workshops: 'Supports, vidéos et ressources des workshops et bootcamps organisés par IEEE CS ENIT.',
       projects: 'Les projets étudiants portés par le chapitre IEEE Computer Society ENIT.',
       team: 'Le bureau du chapitre étudiant IEEE Computer Society ENIT.',
+      about: 'Qui nous sommes, nos valeurs et toute l’histoire du chapitre IEEE Computer Society ENIT, année par année.',
     },
   },
   notFound: {
@@ -27,6 +28,7 @@ const fr = {
     workshops: 'Workshops',
     projects: 'Projets',
     team: 'Équipe',
+    about: 'À propos',
     menu: 'Menu',
     backToTop: 'Haut de page',
     closeMenu: 'Fermer le menu',
@@ -135,6 +137,38 @@ const fr = {
   team: {
     title: 'Le bureau',
     intro: 'Les officiers du chapitre pour le mandat',
+  },
+  about: {
+    title: 'À propos',
+    eyebrow: '// Journal de mission · depuis {year}',
+    intro:
+      'Le chapitre étudiant IEEE Computer Society de l’ENIT réunit les étudiants passionnés d’informatique autour d’une idée simple : apprendre ensemble, construire ensemble et partager ce que l’on sait.',
+    whoTitle: 'Qui sommes-nous ?',
+    who:
+      'Nous sommes un chapitre technique de l’IEEE ENIT Student Branch, rattaché à l’IEEE Computer Society, la plus grande communauté mondiale de professionnels de l’informatique. À l’École Nationale d’Ingénieurs de Tunis, nous organisons des workshops, des bootcamps, des compétitions et des événements phares ouverts à tous les étudiants.',
+    mission:
+      'Notre mission : rapprocher les étudiants des technologies d’aujourd’hui et de demain, du développement web au cloud et à l’intelligence artificielle, en mettant l’accent sur la pratique et le partage.',
+    valuesTitle: 'Nos valeurs',
+    values: {
+      curiosity: {
+        title: 'Curiosité',
+        text: 'Explorer de nouvelles technologies avant qu’elles ne deviennent la norme, et poser les bonnes questions.',
+      },
+      sharing: {
+        title: 'Partage',
+        text: 'Chaque workshop laisse des supports en ligne : ce que l’un apprend, tous peuvent en profiter.',
+      },
+      impact: {
+        title: 'Impact',
+        text: 'Des projets et des événements qui servent les étudiants, l’école et la communauté tech tunisienne.',
+      },
+    },
+    historyTitle: 'Notre histoire',
+    historyIntro:
+      'Chaque faisceau est une année d’activité. Choisissez-en une pour plonger dans les événements qui l’ont marquée.',
+    tesseractHint: 'Choisissez une année',
+    ctaAchievements: 'Nos distinctions',
+    ctaTeam: 'Rencontrer le bureau',
   },
   projects: {
     title: 'Nos projets',
