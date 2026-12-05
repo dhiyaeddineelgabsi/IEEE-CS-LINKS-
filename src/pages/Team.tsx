@@ -1,10 +1,9 @@
-import { useCallback, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
 import Seo from '../components/Seo'
 import SectionTitle from '../components/SectionTitle'
 import Reveal from '../components/Reveal'
 import MemberRow from '../components/MemberRow'
-import ProfileDialog from '../components/ProfileDialog'
-import { boards, type TeamMember } from '../data/team'
+import { boards } from '../data/team'
 import { useI18n } from '../i18n'
 
 /** Mandate tabs with a sliding indicator (arrow keys move between tabs). */
@@ -62,11 +61,10 @@ function MandateTabs({ value, onChange }: { value: number; onChange: (m: number)
           </button>
         )
       })}
-      {__SHOW_DRAFTS__ && boards.length === 1 && (
-        <span className="relative z-10 rounded-full px-4 py-2 font-display text-sm font-bold text-subtle/70" title={t.team.pastSoon}>
-          {boards[0].mandate - 1} · {t.team.soon}
-        </span>
-      )}
+      {/* the next mandate, announced but not elected yet */}
+      <span className="relative z-10 rounded-full px-4 py-2 font-display text-sm font-bold text-subtle/70" title={t.team.nextSoon}>
+        {boards[0].mandate + 1} · {t.team.soon}
+      </span>
     </div>
   )
 }
@@ -74,20 +72,9 @@ function MandateTabs({ value, onChange }: { value: number; onChange: (m: number)
 export default function Team() {
   const { t } = useI18n()
   const [mandate, setMandate] = useState(boards[0].mandate)
-  const [open, setOpen] = useState<TeamMember | null>(null)
   const board = boards.find((b) => b.mandate === mandate) ?? boards[0]
   const officers = board.members.filter((m) => m.roleKey !== 'advisor')
   const advisors = board.members.filter((m) => m.roleKey === 'advisor')
-  const lastFocus = useRef<HTMLElement | null>(null)
-
-  const openProfile = useCallback((m: TeamMember) => {
-    lastFocus.current = document.activeElement as HTMLElement | null
-    setOpen(m)
-  }, [])
-  const close = useCallback(() => {
-    setOpen(null)
-    requestAnimationFrame(() => lastFocus.current?.focus())
-  }, [])
 
   return (
     <div className="flex flex-col gap-10">
@@ -104,14 +91,14 @@ export default function Team() {
 
       <div id="board-panel" role="tabpanel" aria-labelledby={`tab-${board.mandate}`} className="flex flex-col gap-12">
         <section aria-labelledby="officers-heading" className="flex flex-col gap-8">
-          <SectionTitle id="officers-heading" intro={t.team.officersIntro}>
+          <SectionTitle id="officers-heading">
             {t.team.officers}
           </SectionTitle>
 
           <ul key={board.mandate} className="flex flex-col gap-10 sm:gap-12">
             {officers.map((m, i) => (
               <Reveal as="li" key={m.name}>
-                <MemberRow member={m} index={i} onBadge={() => openProfile(m)} />
+                <MemberRow member={m} index={i} />
               </Reveal>
             ))}
           </ul>
@@ -125,15 +112,13 @@ export default function Team() {
             <ul className="flex flex-col gap-10">
               {advisors.map((m, i) => (
                 <Reveal as="li" key={m.name}>
-                  <MemberRow member={m} index={officers.length + i} onBadge={() => openProfile(m)} />
+                  <MemberRow member={m} index={officers.length + i} />
                 </Reveal>
               ))}
             </ul>
           </section>
         )}
       </div>
-
-      {open && <ProfileDialog member={open} mandate={board.mandate} onClose={close} />}
     </div>
   )
 }

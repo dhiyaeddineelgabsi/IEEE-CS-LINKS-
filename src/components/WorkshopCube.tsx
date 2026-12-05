@@ -5,6 +5,8 @@ import { hasDetail, seriesSummaries, type EventItem } from '../data/events'
 import { workshops, type ResourceKind } from '../data/workshops'
 import { formatEventDate } from '../lib/format'
 import { useI18n } from '../i18n'
+import ClickCursor from './ClickCursor'
+import HoverLabel from './HoverLabel'
 import EventLinkWrapper from './EventLinkWrapper'
 
 export interface WorkshopGroup {
@@ -90,7 +92,7 @@ function Chain({
  * above it. Pure CSS 3D in an orthographic view, so it renders the same on the
  * server.
  */
-export default function WorkshopCube({ group }: { group: WorkshopGroup }) {
+export default function WorkshopCube({ group, hint = false, onOpened }: { group: WorkshopGroup; hint?: boolean; onOpened?: () => void }) {
   const { t, lang } = useI18n()
   const [open, setOpen] = useState(false)
   const [picked, setPicked] = useState<number | null>(null) // session clicked on the box
@@ -141,6 +143,7 @@ export default function WorkshopCube({ group }: { group: WorkshopGroup }) {
   const toggle = () => {
     if (open) return close()
     setOpen(true)
+    onOpened?.()
     // bring the whole opened box (contents included) into view once it has grown
     {
       const still = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -249,7 +252,11 @@ export default function WorkshopCube({ group }: { group: WorkshopGroup }) {
           {group.title}, {kind}, {date}
           {where && `, ${where}`}
         </span>
+        <HoverLabel label={t.hints.clickToOpen} disabled={open} />
       </button>
+
+      {/* "click me": a cursor clicking on the closed box's lid, in a loop */}
+      {hint && !open && <ClickCursor className="left-[42%] top-[30%] z-30" />}
 
       {/* Scene origin: box centre; it sinks when open so the contents can rise above it */}
       <div
