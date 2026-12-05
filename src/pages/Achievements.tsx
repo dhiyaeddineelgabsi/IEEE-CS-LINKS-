@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { FaArrowRight } from 'react-icons/fa'
 import Seo from '../components/Seo'
+import AchievementTimeline from '../components/AchievementTimeline'
 import { PendingBadge, achievementDate } from '../components/AchievementCard'
 import { achievements, type Achievement } from '../data/achievements'
 import { useI18n } from '../i18n'
@@ -13,7 +14,8 @@ const STEP = 0.7
  * Awards & honours as a deck of certificates. The section is tall and its
  * content sticks to the screen: scrolling through it deals the deck, the front
  * certificate flies off and the next one comes forward, while the side panel
- * names the award. The dots jump straight to a card.
+ * names the award. The dots jump straight to a card, and the timeline below
+ * tells the story behind each one.
  */
 export default function Achievements() {
   const { t, lang, path } = useI18n()
@@ -57,7 +59,7 @@ export default function Achievements() {
   const current = achievements[active]
 
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col gap-16 lg:gap-20">
       <Seo title={t.achievements.title} description={t.meta.pages.achievements} path="/achievements" />
 
       {n === 0 ? (
@@ -130,6 +132,13 @@ export default function Achievements() {
                             <FaArrowRight aria-hidden="true" className="h-3 w-3" />
                           </Link>
                         )}
+                        <a
+                          href={`#${current.id}`}
+                          className="inline-flex items-center gap-2 rounded-full px-3 py-2.5 text-sm font-semibold text-muted transition hover:text-fg"
+                        >
+                          {t.achievements.details}
+                          <span aria-hidden="true">↓</span>
+                        </a>
                       </div>
                     </div>
                   )}
@@ -139,6 +148,8 @@ export default function Achievements() {
           </section>
         </div>
       )}
+
+      {n > 0 && <AchievementTimeline />}
     </div>
   )
 }
