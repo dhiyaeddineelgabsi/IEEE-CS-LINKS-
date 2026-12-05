@@ -77,7 +77,7 @@ const en: Dictionary = {
   },
   hero: {
     scroll: 'Scroll to content',
-    ctaPrimary: 'Explore our workshops',
+    ctaPrimary: 'Explore our events',
     ctaSecondary: 'Join the chapter',
   },
   stats: {
@@ -131,9 +131,10 @@ const en: Dictionary = {
     explore: 'Explore',
     address: 'ENIT, BP 37, Le Belvédère, 1002 Tunis',
     map: 'Open in Maps',
-    tagline: 'Learn, practice and share computing at ENIT.',
     branchAlt: 'IEEE ENIT Student Branch logo',
     ieeeCs: 'IEEE Computer Society',
+    tunisiaSection: 'IEEE CS Tunisia Section',
+    region8: 'IEEE CS Region 8',
     rights: 'Tunis, Tunisia',
   },
   events: {
@@ -286,6 +287,7 @@ const en: Dictionary = {
       'Membership is open to every ENIT student, whatever their level. Registering with IEEE and the Computer Society is all it takes to join the chapter and take a full part in its work.',
     cta: 'Join IEEE',
     contact: 'Message us',
+    contactSubject: 'Joining IEEE CS ENIT',
     card: { member: 'Member', perks: 'Member benefits', open: 'Open {name}', visit: 'Open' },
     benefits: {
       library: 'IEEE Xplore and digital libraries',

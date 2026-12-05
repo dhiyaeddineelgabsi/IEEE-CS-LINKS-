@@ -1,17 +1,17 @@
 import { useEffect, useState } from 'react'
 import { FaArrowRight } from 'react-icons/fa'
 import { IoLocationSharp } from 'react-icons/io5'
-import { nextEvent, type NextEvent as NextEventData } from '../data/site'
+import { eventDayEnd, nextEvent, type NextEvent as NextEventData } from '../data/site'
 import { useI18n } from '../i18n'
 import SectionTitle from './SectionTitle'
 
-function useRemaining(target: number) {
+function useNow() {
   const [now, setNow] = useState(() => Date.now())
   useEffect(() => {
     const id = setInterval(() => setNow(Date.now()), 1000)
     return () => clearInterval(id)
   }, [])
-  return Math.max(0, target - now)
+  return now
 }
 
 export function Countdown({ ms }: { ms: number }) {
@@ -47,8 +47,10 @@ export default function NextEvent() {
 function NextEventSection({ event }: { event: NextEventData }) {
   const { t, lang } = useI18n()
   const target = new Date(event.date).getTime()
-  const ms = useRemaining(target)
-  if (Number.isNaN(target) || ms <= 0) return null
+  const now = useNow()
+  // shown until the end of the event's day; the countdown stops once it starts
+  if (Number.isNaN(target) || now >= eventDayEnd(event)) return null
+  const ms = Math.max(0, target - now)
 
   const date = new Intl.DateTimeFormat(lang, {
     dateStyle: 'full',
@@ -61,8 +63,8 @@ function NextEventSection({ event }: { event: NextEventData }) {
 
       <div className="grid gap-6 frame p-6 md:grid-cols-2 md:items-center md:p-8">
         <div>
-          <h3 className="font-display text-xl font-extrabold text-fg sm:text-2xl">
-            {event.name}
+          <h3 className="font-display text-xl font-extrabold sm:text-2xl">
+            <span className="bg-gradient-to-r from-cs-orange via-[#f5862a] to-[#f05a1a] bg-clip-text text-transparent">{event.name}</span>
           </h3>
           <p className="mt-2 text-sm text-muted">{date}</p>
           {event.location && (
@@ -83,7 +85,7 @@ function NextEventSection({ event }: { event: NextEventData }) {
             </a>
           )}
         </div>
-        <Countdown ms={ms} />
+        {ms > 0 && <Countdown ms={ms} />}
       </div>
     </section>
   )
