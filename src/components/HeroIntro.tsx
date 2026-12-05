@@ -5,15 +5,31 @@ import { introPhotos } from '../data/intro'
 const noop = () => () => {}
 /** Where the intro mounts: straight on <body> (so no transformed ancestor traps the fixed cover), only when it should play. */
 const introHost = () => (document.documentElement.classList.contains('intro') ? document.body : null)
-/** How long each photo stays inside the letters, and when the letters turn orange and dive. */
-const FRAME = 110
+/** When the letters turn orange and dive. */
 const FILL_AT = 1900
 const DURATION = 3500
 const DIVE_AT = 2550 / DURATION
 
+/** The "CS" is cut into a grid of frames (over the letters' measured extent), one photo per frame. */
+const COLS = 6
+const ROWS = 3
+const GRID = { x: 214, y: 140, w: 592, h: 320 }
+const GAP = 5
+const frames = Array.from({ length: COLS * ROWS }, (_, i) => {
+  const w = GRID.w / COLS
+  const h = GRID.h / ROWS
+  return {
+    src: introPhotos[i % introPhotos.length],
+    x: GRID.x + (i % COLS) * w + GAP / 2,
+    y: GRID.y + Math.floor(i / COLS) * h + GAP / 2,
+    w: w - GAP,
+    h: h - GAP,
+  }
+})
+
 /**
- * Launch intro (every full load of the home page): on a dark screen, giant "CS" letters flicker
- * through the chapter's photos, flash solid orange, then turn into windows on
+ * Launch intro (every full load of the home page): on a dark screen, giant "CS" letters are
+ * cut into a grid of frames that all fill with the chapter's photos at once, flash solid orange, then turn into windows on
  * the home page and the camera dives through the "C" until the page fills the
  * screen.
  *
@@ -28,7 +44,7 @@ export default function HeroIntro() {
   const root = useRef<HTMLDivElement>(null)
   const holes = useRef<SVGGElement>(null) // letters cut out of the dark cover
   const filled = useRef<SVGGElement>(null) // the same letters, filled with photos then orange
-  const photo = useRef<SVGImageElement>(null)
+  const tiles = useRef<SVGGElement>(null)
   const orange = useRef<SVGRectElement>(null)
   const text = useRef<SVGTextElement>(null)
   const cover = useRef<SVGRectElement>(null)
@@ -39,7 +55,6 @@ export default function HeroIntro() {
     html.classList.add('intro-live')
     let done = false
     let cancelled = false // effect cleaned up before the font/photos were ready
-    let ticker = 0
     const anims: Animation[] = []
 
     // Warm the cache so every frame is ready when it is shown
@@ -52,7 +67,6 @@ export default function HeroIntro() {
     const finish = () => {
       if (done) return
       done = true
-      window.clearInterval(ticker)
       const el = root.current
       const end = () => html.classList.remove('intro', 'intro-live')
       if (!el) return end()
@@ -65,13 +79,20 @@ export default function HeroIntro() {
       const groups = [holes.current, filled.current]
       if (!tx || groups.some((g) => !g)) return finish()
 
-      // Photos flicker inside the letters
-      let i = 0
-      ticker = window.setInterval(() => {
-        i = (i + 1) % introPhotos.length
-        photo.current?.setAttribute('href', introPhotos[i])
-      }, FRAME)
-      window.setTimeout(() => window.clearInterval(ticker), FILL_AT)
+      // Every frame of the letters fills with its photo, in one quick burst, then slowly drifts
+      tiles.current?.querySelectorAll('image').forEach((img, n) => {
+        const delay = 120 + ((n * 7) % frames.length) * 22 // scattered order, all in within ~0.5 s
+        anims.push(
+          img.animate(
+            [
+              { opacity: 0, transform: 'scale(1.35)' },
+              { opacity: 1, transform: 'scale(1)', offset: 0.25 },
+              { opacity: 1, transform: 'scale(1.08)' },
+            ],
+            { duration: FILL_AT + 300 - delay, delay, easing: 'ease-out', fill: 'forwards' },
+          ),
+        )
+      })
 
       // Then the letters flash orange
       if (orange.current) {
@@ -94,10 +115,13 @@ export default function HeroIntro() {
         { transform: 'scale(1.06)', opacity: 1, offset: DIVE_AT, easing: 'cubic-bezier(0.7, 0, 0.84, 0)' },
         { transform: 'scale(14)', opacity: 1, offset: 1 },
       ]
-      for (const g of groups) {
+      // The holes stay shut while the photo letters fade in, so the page never peeks through them
+      const holesZoom: Keyframe[] = zoom.map((k) => ({ ...k, opacity: k.offset === 0 ? 0 : 1 }))
+      holesZoom.splice(1, 0, { transform: 'scale(1)', opacity: 0, offset: 0.119 })
+      groups.forEach((g, n) => {
         g!.style.transformOrigin = origin
-        anims.push(g!.animate(zoom, { duration: DURATION, fill: 'forwards' }))
-      }
+        anims.push(g!.animate(n === 0 ? holesZoom : zoom, { duration: DURATION, fill: 'forwards' }))
+      })
       // The orange letters melt away as the dive starts, opening onto the page
       anims.push(
         filled.current!.animate([{ opacity: 1 }, { opacity: 0 }], {
@@ -139,7 +163,6 @@ export default function HeroIntro() {
     return () => {
       cancelled = true
       window.clearTimeout(fallback)
-      window.clearInterval(ticker)
       window.removeEventListener('keydown', skip)
       el?.removeEventListener('click', skip)
       anims.forEach((a) => a.cancel())
@@ -177,10 +200,24 @@ export default function HeroIntro() {
         </defs>
         {/* Dark cover with the letters cut out: once the photos fade, the page shows through */}
         <rect ref={cover} x="-20000" y="-20000" width="40000" height="40000" fill="#020d18" mask="url(#intro-mask)" />
-        {/* The letters, filled with photos, then orange */}
+        {/* The letters, cut into frames of photos, then orange */}
         <g ref={filled} style={{ transformBox: 'view-box' }}>
           <g clipPath="url(#intro-clip)">
-            <image ref={photo} href={introPhotos[0]} x="120" y="40" width="760" height="520" preserveAspectRatio="xMidYMid slice" />
+            <rect x="120" y="40" width="760" height="520" fill="#020d18" />
+            <g ref={tiles}>
+              {frames.map((f) => (
+                <image
+                  key={`${f.x}-${f.y}`}
+                  href={f.src}
+                  x={f.x}
+                  y={f.y}
+                  width={f.w}
+                  height={f.h}
+                  preserveAspectRatio="xMidYMid slice"
+                  style={{ opacity: 0, transformBox: 'fill-box', transformOrigin: 'center' }}
+                />
+              ))}
+            </g>
             <rect ref={orange} x="120" y="40" width="760" height="520" fill="url(#intro-orange)" opacity="0" />
           </g>
           <linearGradient id="intro-orange" x1="0" y1="0" x2="1" y2="1">
