@@ -263,3 +263,20 @@ header {
   animation: seat-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+
+/* Events: spotlight spread fades up on every change; the giant name drifts sideways */
+@keyframes spotlight-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.99); }
+  to { opacity: 1; transform: none; }
+}
+.spotlight-in { animation: spotlight-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes spotlight-marquee { to { transform: translateX(calc(-50% - 0.25em)); } }
+.spotlight-marquee { animation: spotlight-marquee 26s linear infinite; }
+@keyframes beam-sway {
+  0%, 100% { transform: translateX(-50%) rotate(-7deg); }
+  50% { transform: translateX(-50%) rotate(7deg); }
+}
+.beam-sway { animation: beam-sway 9s ease-in-out infinite; transform-origin: 50% 0; }
+@media (prefers-reduced-motion: reduce) {
+  .spotlight-in, .spotlight-marquee, .beam-sway { animation: none; }
+}

@@ -17,9 +17,9 @@ const navLink = 'text-sm text-white/70 transition-colors hover:text-white'
 
 /**
  * Site footer: the ENIT entrance (portico, flag and pines, traced from a photo)
- * as a skyline rising out of the page, then contacts, socials and links on a
- * night-blue ground with the school's lettering faintly behind. The colours are
- * fixed, so it looks the same in light and dark mode.
+ * between two staircases, as a skyline rising out of the page, then contacts,
+ * socials and links on a night-blue ground with the school's lettering faintly
+ * behind. The colours are fixed, so it looks the same in light and dark mode.
  */
 export default function Footer() {
   const { t, path } = useI18n()
