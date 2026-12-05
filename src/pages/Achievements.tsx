@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { FaArrowRight, FaExternalLinkAlt } from 'react-icons/fa'
 import Seo from '../components/Seo'
 import Reveal from '../components/Reveal'
+import PhotoSlider from '../components/PhotoSlider'
 import { DraftBadge, LevelBadge, PendingBadge, achievementDate } from '../components/AchievementCard'
 import { achievements } from '../data/achievements'
 import { findEvent, hasDetail } from '../data/events'
@@ -65,7 +66,9 @@ export default function Achievements() {
                       style={{ background: `linear-gradient(145deg, ${color}, color-mix(in srgb, ${color} 55%, #05070c))`, ['--glow' as string]: color }}
                     >
                       <article className="overflow-hidden rounded-2xl bg-surface">
-                        {a.image ? (
+                        {a.gallery && a.gallery.length > 0 ? (
+                          <PhotoSlider photos={a.gallery} />
+                        ) : a.image ? (
                           <img src={a.image} alt="" loading="lazy" width={800} height={400} className="aspect-[2/1] w-full object-cover" />
                         ) : (
                           <div

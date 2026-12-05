@@ -308,6 +308,8 @@ const en: Dictionary = {
     kicker: 'Milestones of the chapter',
     headline: ['Awards', '& Honors'],
     seeProject: 'See the project',
+    prevPhoto: 'Previous photo',
+    nextPhoto: 'Next photo',
     levels: {
       local: 'Local',
       national: 'National',
