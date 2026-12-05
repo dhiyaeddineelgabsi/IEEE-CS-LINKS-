@@ -12,6 +12,7 @@ const en: Dictionary = {
       team: 'The board of the IEEE Computer Society ENIT Student Chapter.',
       achievements: 'Awards, recognitions and rankings earned by the IEEE Computer Society ENIT chapter and its members.',
       about: 'Who we are, our values and the full history of the IEEE Computer Society ENIT chapter, year by year.',
+      archive: 'Every event the IEEE Computer Society ENIT chapter has organised since 2018, filterable by year, type and place.',
     },
   },
   notFound: {
@@ -126,6 +127,8 @@ const en: Dictionary = {
     next: 'Next event',
     spotlight: 'In the spotlight',
     view: 'View the event',
+    slogan: 'Together we shine',
+    archiveCta: 'Browse the archive',
     archive: 'The archive',
     archiveIntro: 'Every event since 2018. Pick a beam to filter by year.',
     title: 'Our events',

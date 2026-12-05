@@ -10,6 +10,7 @@ const fr = {
       team: 'Le bureau du chapitre étudiant IEEE Computer Society ENIT.',
       achievements: 'Prix, distinctions et classements obtenus par le chapitre IEEE Computer Society ENIT et ses membres.',
       about: 'Qui nous sommes, nos valeurs et toute l’histoire du chapitre IEEE Computer Society ENIT, année par année.',
+      archive: 'Tous les événements organisés par le chapitre IEEE Computer Society ENIT depuis 2018, filtrables par année, type et lieu.',
     },
   },
   notFound: {
@@ -125,6 +126,8 @@ const fr = {
     next: 'Événement suivant',
     spotlight: 'À la une',
     view: 'Voir l’événement',
+    slogan: 'Together we shine',
+    archiveCta: 'Parcourir les archives',
     archive: 'Les archives',
     archiveIntro: 'Tous les événements depuis 2018. Choisissez un rayon pour filtrer par année.',
     title: 'Nos événements',
