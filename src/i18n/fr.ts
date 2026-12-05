@@ -306,6 +306,8 @@ const fr = {
     kicker: 'Les jalons du chapitre',
     headline: ['Prix', '& Distinctions'],
     seeProject: 'Voir le projet',
+    prevPhoto: 'Photo précédente',
+    nextPhoto: 'Photo suivante',
     levels: {
       local: 'Local',
       national: 'National',
