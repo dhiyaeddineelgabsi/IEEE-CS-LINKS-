@@ -2,7 +2,6 @@ import Reveal from "../components/Reveal";
 import Seo from '../components/Seo'
 import Hero from "../components/Hero";
 import Pillars from "../components/Pillars";
-import NextEvent from "../components/NextEvent";
 import Sponsors from "../components/Sponsors";
 import AboutPreview from "../components/AboutPreview";
 import JoinSection from "../components/JoinSection";
@@ -35,9 +34,6 @@ export default function Home() {
         <AboutPreview />
       </Reveal>
       <Pillars />
-      <Reveal>
-        <NextEvent />
-      </Reveal>
       <JoinSection />
       <Reveal>
         <Sponsors />
