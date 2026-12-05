@@ -25,12 +25,15 @@ export const nextEvent: NextEvent | null = null
 /** IEEE Computer Society members of the branch, from the 2025-26 activity report. */
 const csMembers = 101
 
+/** First day of the current board's mandate (the 2026 mandate started in November 2025). */
+export const mandateStart = '2025-11-01'
+
 const firstYear = Math.min(...events.map((ev) => Number(ev.date.slice(0, 4))))
 const lastYear = Math.max(...events.map((ev) => Number(ev.date.slice(0, 4))))
 
 /** Participants declared in vTools reports for the latest mandate (partial: not every event reports a count). */
 const recentAttendees = events
-  .filter((ev) => ev.date >= '2025-11-01' && ev.attendees)
+  .filter((ev) => ev.date >= mandateStart && ev.attendees)
   .reduce((sum, ev) => sum + (ev.attendees ?? 0), 0)
 
 /** All figures are derived from the catalogue or the activity report; the section hides itself with fewer than 2. */

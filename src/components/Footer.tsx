@@ -17,7 +17,7 @@ const navLink = 'text-sm text-white/70 transition-colors hover:text-white'
 
 /**
  * Site footer: the ENIT entrance (portico, flag and pines, traced from a photo)
- * between two staircases, as a skyline rising out of the page, then contacts,
+ * above a wide front staircase with handrails, as a skyline rising out of the page, then contacts,
  * socials and links on a night-blue ground with the school's lettering faintly
  * behind. The colours are fixed, so it looks the same in light and dark mode.
  */
@@ -37,7 +37,7 @@ export default function Footer() {
       {/* ENIT skyline: a mask in the footer's colour, so it melts into the block below */}
       {/* (in dark mode a faint rim light keeps the outline readable against the night page) */}
       <div aria-hidden="true" className="dark:[filter:drop-shadow(0_-1px_0_rgba(140,200,255,0.35))_drop-shadow(0_-8px_18px_rgba(0,98,155,0.35))]">
-        <div className="h-[clamp(7rem,17vw,15rem)] bg-[#001a2c] [mask-image:url(/footer-skyline.webp)] [mask-position:center_bottom] [mask-repeat:no-repeat] [mask-size:cover]" />
+        <div className="h-[clamp(5rem,19.4vw,17rem)] bg-[#001a2c] [mask-image:url(/footer-skyline.webp)] [mask-position:center_bottom] [mask-repeat:no-repeat] [mask-size:cover]" />
       </div>
 
       <div className="relative -mt-px overflow-hidden bg-[#001a2c]">
@@ -48,9 +48,9 @@ export default function Footer() {
           width={1400}
           height={702}
           loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover opacity-[0.09] grayscale"
+          className="absolute inset-0 h-full w-full object-cover opacity-25 grayscale"
         />
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-[#001a2c] via-[#001a2c]/40 to-[#001a2c]" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-[#001a2c] via-[#001a2c]/20 to-[#001a2c]/90" />
 
         <div className="relative mx-auto grid max-w-xl gap-10 px-5 pb-8 pt-4 text-center sm:pb-10 lg:max-w-5xl lg:grid-cols-[1.3fr_1fr_1fr] lg:text-left">
           {/* Identity + socials */}

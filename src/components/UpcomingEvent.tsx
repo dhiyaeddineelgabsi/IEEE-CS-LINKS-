@@ -82,7 +82,7 @@ export default function UpcomingEvent() {
         ) : (
           <>
             <h3 className="max-w-2xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl">
-              {t.events.tba}
+              <span className="bg-gradient-to-r from-cs-orange via-[#f5862a] to-[#f05a1a] bg-clip-text text-transparent">{t.events.tba}</span>
             </h3>
             <p className="max-w-md text-base text-muted">{t.events.tbaText}</p>
           </>
