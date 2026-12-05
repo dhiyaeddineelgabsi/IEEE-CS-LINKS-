@@ -56,7 +56,7 @@ export default function AboutPreview() {
 
           <div className="mt-2 flex flex-wrap gap-3">
             <Link
-              to={path('/about')}
+              to={path('/achievements')}
               className="group inline-flex items-center gap-2 rounded-full bg-cs-orange px-5 py-2.5 font-display text-sm font-bold text-slate-900 shadow-lg transition-all hover:-translate-y-0.5 hover:bg-[#ffb83d]"
             >
               {t.home.aboutCta}

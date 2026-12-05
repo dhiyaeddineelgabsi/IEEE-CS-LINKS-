@@ -9,7 +9,6 @@ const fr = {
       projects: 'Les projets étudiants portés par le chapitre IEEE Computer Society ENIT.',
       team: 'Le bureau du chapitre étudiant IEEE Computer Society ENIT.',
       achievements: 'Prix, distinctions et classements obtenus par le chapitre IEEE Computer Society ENIT et ses membres.',
-      about: 'Qui nous sommes, nos valeurs et toute l’histoire du chapitre IEEE Computer Society ENIT, année par année.',
       archive: 'Tous les événements organisés par le chapitre IEEE Computer Society ENIT depuis 2018, filtrables par année, type et lieu.',
     },
   },
@@ -31,7 +30,7 @@ const fr = {
     workshops: 'Workshops',
     projects: 'Projets',
     team: 'Équipe',
-    about: 'À propos',
+    achievements: 'Distinctions',
     menu: 'Menu',
     backToTop: 'Haut de page',
     closeMenu: 'Fermer le menu',
@@ -55,7 +54,7 @@ const fr = {
     nextEvent: 'Prochain événement',
     pillars: 'Ce que nous faisons',
     aboutTitle: 'À propos de IEEE ENIT CS SBC',
-    aboutCta: 'En savoir plus sur nous',
+    aboutCta: 'Voir nos distinctions',
     since: 'Depuis',
     deckNext: 'Photo suivante',
     deckPhoto: 'Photo {n} sur {total}',
@@ -232,35 +231,12 @@ const fr = {
     },
   },
   about: {
-    title: 'À propos',
-    eyebrow: '// Journal de mission · depuis {year}',
-    intro:
-      'Le chapitre étudiant IEEE Computer Society de l’ENIT réunit les étudiants passionnés d’informatique autour d’une idée simple : apprendre ensemble, construire ensemble et partager ce que l’on sait.',
     whoTitle: 'Qui sommes-nous ?',
     who:
       'Nous sommes un chapitre technique de l’IEEE ENIT Student Branch, rattaché à l’IEEE Computer Society, la plus grande communauté mondiale de professionnels de l’informatique. À l’École Nationale d’Ingénieurs de Tunis, nous organisons des workshops, des bootcamps, des compétitions et des événements phares ouverts à tous les étudiants.',
     mission:
       'Notre mission : rapprocher les étudiants des technologies d’aujourd’hui et de demain, du développement web au cloud et à l’intelligence artificielle, en mettant l’accent sur la pratique et le partage.',
-    valuesTitle: 'Nos valeurs',
-    values: {
-      curiosity: {
-        title: 'Curiosité',
-        text: 'Explorer de nouvelles technologies avant qu’elles ne deviennent la norme, et poser les bonnes questions.',
-      },
-      sharing: {
-        title: 'Partage',
-        text: 'Chaque workshop laisse des supports en ligne : ce que l’un apprend, tous peuvent en profiter.',
-      },
-      impact: {
-        title: 'Impact',
-        text: 'Des projets et des événements qui servent les étudiants, l’école et la communauté tech tunisienne.',
-      },
-    },
-    historyTitle: 'Notre histoire',
-    historyIntro:
-      'Chaque faisceau est une année d’activité. Choisissez-en une pour plonger dans les événements qui l’ont marquée.',
     tesseractHint: 'Choisissez une année',
-    ctaAchievements: 'Nos distinctions',
     ctaTeam: 'Rencontrer le bureau',
   },
   projects: {
@@ -326,6 +302,13 @@ const fr = {
     proof: 'Voir la source',
     event: 'Événement',
     empty: 'Les distinctions du chapitre arrivent bientôt.',
+    pending: 'Résultats à venir',
+    kicker: 'Les jalons du chapitre',
+    headline: ['Prix', '& Distinctions'],
+    by: 'Décerné à',
+    certificate: 'Distinction officielle obtenue par des membres du chapitre étudiant IEEE Computer Society ENIT.',
+    visit: 'Visiter',
+    seeProject: 'Voir le projet',
     levels: {
       local: 'Local',
       national: 'National',

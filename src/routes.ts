@@ -11,7 +11,6 @@ export const pages: string[] = [
   '/workshops',
   '/projects',
   '/team',
-  '/about',
   '/achievements',
   ...events.filter(hasDetail).map((ev) => `/events/${ev.slug}`),
   ...workshops.map((w) => `/workshop/${w.id}`),

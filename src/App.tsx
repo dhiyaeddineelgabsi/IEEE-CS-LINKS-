@@ -21,7 +21,6 @@ const EventsArchive = lazy(() => import('./pages/EventsArchive'))
 const EventDetail = lazy(() => import('./pages/EventDetail'))
 const Team = lazy(() => import('./pages/Team'))
 const Projects = lazy(() => import('./pages/Projects'))
-const About = lazy(() => import('./pages/About'))
 const Achievements = lazy(() => import('./pages/Achievements'))
 import { workshops } from './data/workshops'
 import { I18nProvider, detectLang, isLang, useI18n } from './i18n'
@@ -109,7 +108,8 @@ export default function App() {
         <Route path="workshop/:id" element={<WorkshopRoute />} />
         <Route path="projects" element={<Projects />} />
         <Route path="team" element={<Team />} />
-        <Route path="about" element={<About />} />
+        {/* the About page was replaced by Achievements: keep old links working */}
+        <Route path="about" element={<Navigate to="../achievements" replace />} />
         <Route path="achievements" element={<Achievements />} />
         <Route path="*" element={<NotFound />} />
       </Route>
