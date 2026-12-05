@@ -1,12 +1,11 @@
 import { useLayoutEffect, useRef } from 'react'
-import { FaArrowRight, FaExternalLinkAlt, FaGithub, FaRegFileAlt, FaTimes } from 'react-icons/fa'
+import { FaArrowRight, FaGithub, FaGlobe, FaPlay, FaRegFileAlt, FaTimes } from 'react-icons/fa'
 import type { Project } from '../data/projects'
 import { useI18n } from '../i18n'
 
 const EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)'
-/** Folder greys: the back sheet, the front pocket. */
-const BACK = '#34373d'
-const FRONT = '#25272c'
+/** A dark folder grey tinted with the project's colour. */
+const tint = (color: string, share: number, base: string) => `color-mix(in srgb, ${color} ${share}%, ${base})`
 
 /** Transform taking the folder back onto the slab it came from, lying flat. */
 function slabPose(folder: HTMLElement | null, origin: HTMLElement | null) {
@@ -37,6 +36,8 @@ interface Props {
  */
 export default function ProjectFolder({ project, index, total, origin, onClosed }: Props) {
   const { lang, t } = useI18n()
+  const BACK = tint(project.color, 55, '#2a2c31')
+  const FRONT = tint(project.color, 32, '#1f2125')
   const dialogRef = useRef<HTMLDialogElement>(null)
   const sceneRef = useRef<HTMLDivElement>(null)
   const folderRef = useRef<HTMLDivElement>(null)
@@ -102,7 +103,8 @@ export default function ProjectFolder({ project, index, total, origin, onClosed 
 
   const links = [
     project.github && { href: project.github, label: t.projects.code, Icon: FaGithub },
-    project.demo && { href: project.demo, label: t.projects.demo, Icon: FaExternalLinkAlt },
+    project.website && { href: project.website, label: t.projects.website, Icon: FaGlobe },
+    project.demo && { href: project.demo, label: t.projects.demo, Icon: FaPlay },
     project.slides && { href: project.slides, label: t.projects.slides, Icon: FaRegFileAlt },
   ].filter((l) => !!l)
 
@@ -114,7 +116,7 @@ export default function ProjectFolder({ project, index, total, origin, onClosed 
         e.preventDefault()
         close()
       }}
-      className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none bg-transparent p-0 text-white backdrop:bg-transparent"
+      className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none overflow-x-hidden bg-transparent p-0 text-white backdrop:bg-transparent"
     >
       <div
         ref={sceneRef}
@@ -131,18 +133,23 @@ export default function ProjectFolder({ project, index, total, origin, onClosed 
         </button>
 
         <div ref={folderRef} className="relative w-full max-w-3xl pt-10 [transform-origin:50%_50%]">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-x-10 inset-y-0 rounded-full opacity-35 blur-3xl"
+            style={{ background: project.color }}
+          />
           {/* back sheet + its tab (top right) */}
           <div
             aria-hidden="true"
             className="absolute inset-x-0 bottom-0 top-10 rounded-2xl rounded-tr-none shadow-[inset_0_1.5px_0_rgba(255,255,255,0.4),0_50px_90px_-30px_rgba(0,0,0,0.9)]"
-            style={{ background: `linear-gradient(to bottom, ${BACK}, #1b1d21 45%)` }}
+            style={{ background: `linear-gradient(to bottom, ${BACK}, ${tint(project.color, 30, '#141518')} 55%)` }}
           />
           <div
             aria-hidden="true"
             className="absolute right-0 top-0 h-10 w-[34%] rounded-t-2xl shadow-[inset_0_1.5px_0_rgba(255,255,255,0.4)]"
             style={{ background: BACK }}
           >
-            <span className="absolute right-4 top-3.5 h-0 w-0 border-x-[6px] border-b-[10px] border-x-transparent" style={{ borderBottomColor: project.color }} />
+            <span className="absolute right-4 top-3.5 h-0 w-0 border-x-[6px] border-b-[10px] border-x-transparent" style={{ borderBottomColor: tint(project.color, 35, '#ffffff') }} />
           </div>
           <span
             aria-hidden="true"
@@ -163,7 +170,7 @@ export default function ProjectFolder({ project, index, total, origin, onClosed 
           {/* front pocket + its tab (from a third to the right) */}
           <div
             className="relative mx-[1.2%] mt-[clamp(5.5rem,16vw,8.5rem)] rounded-b-2xl rounded-tl-2xl shadow-[inset_0_1.5px_0_rgba(255,255,255,0.22),0_-12px_40px_-10px_rgba(0,0,0,0.6)]"
-            style={{ background: `linear-gradient(to bottom, ${FRONT}, #16171a)` }}
+            style={{ background: `linear-gradient(to bottom, ${FRONT}, ${tint(project.color, 16, '#111214')})` }}
           >
             <div
               aria-hidden="true"

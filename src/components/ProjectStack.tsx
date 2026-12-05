@@ -57,14 +57,11 @@ export default function ProjectStack() {
       <ul ref={listRef} className="[perspective:80cqw]">
         {projects.map((project, index) => (
           <li key={project.id} className="relative flex h-[calc(2.5rem+26cqw)] items-center [transform-style:preserve-3d]">
-            <a
-              href={`#${project.id}`}
-              onClick={(e) => {
-                if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
-                e.preventDefault()
-                setOpen({ index, origin: e.currentTarget })
-              }}
-              className="group relative block w-full rounded-sm [transform-style:preserve-3d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              onClick={(e) => setOpen({ index, origin: e.currentTarget })}
+              className="group relative block w-full cursor-pointer rounded-sm text-left [transform-style:preserve-3d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
             >
               {/* top face: seen when the slab is below eye level */}
               <span aria-hidden="true" className={`${face} bottom-full origin-bottom [transform:rotateX(90deg)]`}>
@@ -85,7 +82,7 @@ export default function ProjectStack() {
                 <span className="font-display font-bold">{project.name}</span>
                 <span className="truncate opacity-85">{project.tagline[lang]}</span>
               </span>
-            </a>
+            </button>
           </li>
         ))}
       </ul>
