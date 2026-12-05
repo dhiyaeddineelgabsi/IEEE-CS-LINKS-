@@ -29,7 +29,7 @@ export default function Footer() {
     { to: path('/workshops'), label: t.nav.workshops },
     { to: path('/projects'), label: t.nav.projects },
     { to: path('/team'), label: t.nav.team },
-    { to: path('/about'), label: t.nav.about },
+    { to: path('/achievements'), label: t.nav.achievements },
   ]
 
   return (

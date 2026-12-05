@@ -54,7 +54,7 @@ export default function Navbar() {
     { to: '/workshops', label: t.nav.workshops },
     { to: '/projects', label: t.nav.projects },
     { to: '/team', label: t.nav.team },
-    { to: '/about', label: t.nav.about },
+    { to: '/achievements', label: t.nav.achievements },
   ]
 
   // On the home page, the bar floats transparently over the full-screen video until you scroll.

@@ -11,7 +11,6 @@ const en: Dictionary = {
       projects: 'Student projects led by the IEEE Computer Society ENIT chapter.',
       team: 'The board of the IEEE Computer Society ENIT Student Chapter.',
       achievements: 'Awards, recognitions and rankings earned by the IEEE Computer Society ENIT chapter and its members.',
-      about: 'Who we are, our values and the full history of the IEEE Computer Society ENIT chapter, year by year.',
       archive: 'Every event the IEEE Computer Society ENIT chapter has organised since 2018, filterable by year, type and place.',
     },
   },
@@ -33,7 +32,7 @@ const en: Dictionary = {
     workshops: 'Workshops',
     projects: 'Projects',
     team: 'Team',
-    about: 'About',
+    achievements: 'Achievements',
     menu: 'Menu',
     backToTop: 'Back to top',
     closeMenu: 'Close menu',
@@ -57,7 +56,7 @@ const en: Dictionary = {
     nextEvent: 'Next event',
     pillars: 'What we do',
     aboutTitle: 'About IEEE ENIT CS SBC',
-    aboutCta: 'Learn more about us',
+    aboutCta: 'See our achievements',
     since: 'Since',
     deckNext: 'Next photo',
     deckPhoto: 'Photo {n} of {total}',
@@ -234,34 +233,12 @@ const en: Dictionary = {
     },
   },
   about: {
-    title: 'About us',
-    eyebrow: '// Mission log · since {year}',
-    intro:
-      'The IEEE Computer Society student chapter at ENIT brings together students who love computing around a simple idea: learn together, build together and share what we know.',
     whoTitle: 'Who are we?',
     who:
       'We are a technical chapter of the IEEE ENIT Student Branch, part of the IEEE Computer Society, the world’s largest community of computing professionals. At the National Engineering School of Tunis, we run workshops, bootcamps, competitions and flagship events open to every student.',
     mission:
       'Our mission: bring students closer to today’s and tomorrow’s technologies, from web development to the cloud and artificial intelligence, with a focus on practice and sharing.',
-    valuesTitle: 'Our values',
-    values: {
-      curiosity: {
-        title: 'Curiosity',
-        text: 'Exploring new technologies before they become the norm, and asking the right questions.',
-      },
-      sharing: {
-        title: 'Sharing',
-        text: 'Every workshop leaves its material online: what one of us learns, everyone can use.',
-      },
-      impact: {
-        title: 'Impact',
-        text: 'Projects and events that serve students, the school and the Tunisian tech community.',
-      },
-    },
-    historyTitle: 'Our history',
-    historyIntro: 'Every beam is a year of activity. Pick one to dive into the events that shaped it.',
     tesseractHint: 'Pick a year',
-    ctaAchievements: 'Our achievements',
     ctaTeam: 'Meet the board',
   },
   projects: {
