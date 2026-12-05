@@ -99,7 +99,11 @@ export default function Hero() {
           <span className="block text-cs-orange">{t.chapter.chapter}</span>
         </h1>
 
-        <p style={{ '--d': '240ms' } as CSSProperties} className="hero-rise mt-5 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
+        <p style={{ '--d': '200ms' } as CSSProperties} className="hero-rise mt-3 font-script text-5xl leading-tight text-white sm:text-6xl lg:text-7xl">
+          {t.chapter.slogan}
+        </p>
+
+        <p style={{ '--d': '240ms' } as CSSProperties} className="hero-rise mt-2 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
           {t.hero.tagline}
         </p>
 

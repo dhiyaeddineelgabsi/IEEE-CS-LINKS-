@@ -22,6 +22,7 @@ const en: Dictionary = {
   },
   chapter: {
     name: 'IEEE Computer Society',
+    slogan: 'Together We Shine',
     chapter: 'ENIT Student Chapter',
     affiliation: 'A technical chapter of the IEEE ENIT Student Branch',
     location: 'Tunis, Tunisia',
@@ -127,7 +128,6 @@ const en: Dictionary = {
     next: 'Next event',
     spotlight: 'In the spotlight',
     view: 'View the event',
-    slogan: 'Together we shine',
     archiveCta: 'Browse the archive',
     archive: 'The archive',
     archiveIntro: 'Every event since 2018. Pick a beam to filter by year.',

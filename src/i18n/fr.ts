@@ -20,6 +20,7 @@ const fr = {
   },
   chapter: {
     name: 'IEEE Computer Society',
+    slogan: 'Together We Shine',
     chapter: 'ENIT Student Chapter',
     affiliation: 'Un chapitre technique de l’IEEE ENIT Student Branch',
     location: 'Tunis, Tunisie',
@@ -126,7 +127,6 @@ const fr = {
     next: 'Événement suivant',
     spotlight: 'À la une',
     view: 'Voir l’événement',
-    slogan: 'Together we shine',
     archiveCta: 'Parcourir les archives',
     archive: 'Les archives',
     archiveIntro: 'Tous les événements depuis 2018. Choisissez un rayon pour filtrer par année.',
