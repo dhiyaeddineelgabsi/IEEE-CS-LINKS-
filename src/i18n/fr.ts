@@ -305,9 +305,6 @@ const fr = {
     pending: 'Résultats à venir',
     kicker: 'Les jalons du chapitre',
     headline: ['Prix', '& Distinctions'],
-    by: 'Décerné à',
-    certificate: 'Distinction officielle obtenue par des membres du chapitre étudiant IEEE Computer Society ENIT.',
-    visit: 'Visiter',
     seeProject: 'Voir le projet',
     levels: {
       local: 'Local',
