@@ -14,6 +14,9 @@ export interface Project {
   status?: 'active' | 'completed'
   year?: number
   github?: string
+  /** Live product site. */
+  website?: string
+  /** Demo video or recording. */
   demo?: string
   /** Slide deck served from public/. */
   slides?: string
@@ -39,7 +42,8 @@ export const projects: Project[] = [
     color: '#13866f',
     tags: ['n8n', 'Next.js', 'RAG'],
     github: 'https://github.com/Firas-eng-hub/Olivesoft',
-    demo: 'https://olivesoft-lime.vercel.app/',
+    website: 'https://olivesoft-lime.vercel.app/',
+    demo: 'https://we.tl/t-8tOAxsJ4kEOQj4bj',
   },
   {
     id: 'cstam-tunibot',

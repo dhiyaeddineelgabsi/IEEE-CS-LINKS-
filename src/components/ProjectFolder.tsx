@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
-import { FaArrowRight, FaExternalLinkAlt, FaGithub, FaRegFileAlt, FaTimes } from 'react-icons/fa'
+import { FaArrowRight, FaGithub, FaGlobe, FaPlay, FaRegFileAlt, FaTimes } from 'react-icons/fa'
 import type { Project } from '../data/projects'
 import { useI18n } from '../i18n'
 
@@ -103,7 +103,8 @@ export default function ProjectFolder({ project, index, total, origin, onClosed 
 
   const links = [
     project.github && { href: project.github, label: t.projects.code, Icon: FaGithub },
-    project.demo && { href: project.demo, label: t.projects.demo, Icon: FaExternalLinkAlt },
+    project.website && { href: project.website, label: t.projects.website, Icon: FaGlobe },
+    project.demo && { href: project.demo, label: t.projects.demo, Icon: FaPlay },
     project.slides && { href: project.slides, label: t.projects.slides, Icon: FaRegFileAlt },
   ].filter((l) => !!l)
 

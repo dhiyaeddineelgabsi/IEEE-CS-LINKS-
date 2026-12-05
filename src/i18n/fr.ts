@@ -273,6 +273,7 @@ const fr = {
     nextText: 'Une idée à construire avec le chapitre ? Rejoignez-nous et lançons-la ensemble.',
     status: { active: 'En cours', completed: 'Terminé' },
     code: 'Code',
+    website: 'Site web',
     demo: 'Démo',
     slides: 'Présentation',
     close: 'Fermer le projet',

@@ -274,6 +274,7 @@ const en: Dictionary = {
     nextText: 'Got an idea to build with the chapter? Join us and let’s launch it together.',
     status: { active: 'Ongoing', completed: 'Completed' },
     code: 'Code',
+    website: 'Website',
     demo: 'Demo',
     slides: 'Presentation',
     close: 'Close the project',
