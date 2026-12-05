@@ -102,6 +102,11 @@ const en: Dictionary = {
   hints: {
     clickToOpen: 'Click to open',
   },
+  featuredMembers: {
+    title: 'Members of the month',
+    intro: 'The members who stood out in the chapter.',
+    kinds: { golden: 'Golden Member', month: 'Member of the month' },
+  },
   countdown: {
     label: 'Countdown',
     days: 'days',
@@ -204,7 +209,7 @@ const en: Dictionary = {
     mandateLabel: 'Mandate',
     officers: 'Executive board',
     advisor: 'Advisor',
-    advisorIntro: 'She supports the chapter and the board throughout the mandate.',
+    contributors: 'Distinguished contributors',
     active: 'ACTIVE',
     open: 'Open the profile of',
     view: 'View profile',
@@ -232,6 +237,7 @@ const en: Dictionary = {
       secretary: 'Organises meetings, writes reports and handles internal communication.',
       webmaster: 'Builds and maintains the chapter’s online presence, including this website.',
       advisor: 'A faculty member at ENIT who advises the board and supports the chapter’s activities.',
+      contributor: 'Supports the chapter’s projects and events beyond the board.',
     },
   },
   about: {

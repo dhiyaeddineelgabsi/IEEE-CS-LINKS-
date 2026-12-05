@@ -100,6 +100,11 @@ const fr = {
   hints: {
     clickToOpen: 'Cliquez pour ouvrir',
   },
+  featuredMembers: {
+    title: 'Membres du mois',
+    intro: 'Les membres qui se sont démarqués au sein du chapitre.',
+    kinds: { golden: 'Golden Member', month: 'Membre du mois' },
+  },
   countdown: {
     label: 'Compte à rebours',
     days: 'jours',
@@ -202,7 +207,7 @@ const fr = {
     mandateLabel: 'Mandat',
     officers: 'Bureau exécutif',
     advisor: 'Conseillère',
-    advisorIntro: 'Elle accompagne le chapitre et le bureau tout au long du mandat.',
+    contributors: 'Contributeurs distingués',
     active: 'ACTIF',
     open: 'Voir le profil de',
     view: 'Voir le profil',
@@ -230,6 +235,7 @@ const fr = {
       secretary: 'Organise les réunions, rédige les rapports et assure la communication interne.',
       webmaster: 'Construit et maintient la présence en ligne du chapitre, dont ce site.',
       advisor: 'Enseignante à l’ENIT, elle conseille le bureau et accompagne les activités du chapitre.',
+      contributor: 'Accompagne le chapitre dans ses projets et ses événements, au-delà du bureau.',
     },
   },
   about: {

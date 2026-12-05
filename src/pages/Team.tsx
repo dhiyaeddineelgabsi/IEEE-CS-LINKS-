@@ -73,8 +73,9 @@ export default function Team() {
   const { t } = useI18n()
   const [mandate, setMandate] = useState(boards[0].mandate)
   const board = boards.find((b) => b.mandate === mandate) ?? boards[0]
-  const officers = board.members.filter((m) => m.roleKey !== 'advisor')
+  const officers = board.members.filter((m) => m.roleKey !== 'advisor' && m.roleKey !== 'contributor')
   const advisors = board.members.filter((m) => m.roleKey === 'advisor')
+  const contributors = board.members.filter((m) => m.roleKey === 'contributor')
 
   return (
     <div className="flex flex-col gap-10">
@@ -106,13 +107,26 @@ export default function Team() {
 
         {advisors.length > 0 && (
           <section aria-labelledby="advisor-heading" className="flex flex-col gap-8">
-            <SectionTitle id="advisor-heading" intro={t.team.advisorIntro}>
+            <SectionTitle id="advisor-heading">
               {t.team.advisor}
             </SectionTitle>
             <ul className="flex flex-col gap-10">
               {advisors.map((m, i) => (
                 <Reveal as="li" key={m.name}>
                   <MemberRow member={m} index={officers.length + i} />
+                </Reveal>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {contributors.length > 0 && (
+          <section aria-labelledby="contributors-heading" className="flex flex-col gap-8">
+            <SectionTitle id="contributors-heading">{t.team.contributors}</SectionTitle>
+            <ul className="flex flex-col gap-10">
+              {contributors.map((m, i) => (
+                <Reveal as="li" key={m.name}>
+                  <MemberRow member={m} index={officers.length + advisors.length + i} />
                 </Reveal>
               ))}
             </ul>
