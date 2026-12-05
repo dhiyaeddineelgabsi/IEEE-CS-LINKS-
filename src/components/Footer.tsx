@@ -56,6 +56,7 @@ export default function Footer() {
           {/* Identity + socials */}
           <div className="flex flex-col items-center gap-4 lg:items-start">
             <img src="/cs-logo-white.png" alt="IEEE Computer Society" width={820} height={307} loading="lazy" className="h-auto w-40" />
+            <p className="-mt-1 font-script text-4xl leading-tight text-white">{t.chapter.slogan}</p>
             <p className="max-w-xs text-sm leading-relaxed text-white/70">{t.footer.tagline}</p>
             <p className={`${heading} mt-2`}>{t.footer.follow}</p>
             <ul className="flex gap-3">
