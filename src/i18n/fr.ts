@@ -96,6 +96,12 @@ const fr = {
     logoAlt: 'Logo IEEE Computer Society',
   },
   footer: {
+    contact: 'Contact',
+    follow: 'Suivez-nous',
+    explore: 'Explorer',
+    address: 'ENIT, BP 37, Le Belvédère, 1002 Tunis',
+    map: 'Ouvrir dans Maps',
+    tagline: 'Apprendre, pratiquer et partager l’informatique à l’ENIT.',
     branchAlt: 'Logo IEEE ENIT Student Branch',
     ieeeCs: 'IEEE Computer Society',
     rights: 'Tunis, Tunisie',

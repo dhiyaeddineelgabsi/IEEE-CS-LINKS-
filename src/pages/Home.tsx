@@ -3,23 +3,18 @@ import Seo from '../components/Seo'
 import Hero from "../components/Hero";
 import Pillars from "../components/Pillars";
 import NextEvent from "../components/NextEvent";
-import { Highlights, LatestEvents } from "../components/EventsShowcase";
-import ProjectsPreview from "../components/ProjectsPreview";
 import Sponsors from "../components/Sponsors";
-import AchievementsPreview from "../components/AchievementsPreview";
 import StationRing from "../components/StationRing";
 import JoinSection from "../components/JoinSection";
 import KeywordBand from "../components/KeywordBand";
-import WorkshopsPreview from "../components/WorkshopsPreview";
-import SectionTitle from "../components/SectionTitle";
-import SocialCard from "../components/SocialCard";
 import { socialLinks } from "../data/links";
-import { useI18n } from "../i18n";
 import { SITE_URL } from "../lib/siteUrl";
 
+/**
+ * Highlights, latest events, achievements, workshops and projects live on
+ * their own pages; the social links / contacts are in the footer.
+ */
 export default function Home() {
-  const { t } = useI18n();
-
   return (
     <>
       <Seo
@@ -43,45 +38,11 @@ export default function Home() {
       <Reveal>
         <NextEvent />
       </Reveal>
-      <Reveal as="div" className="scroll-mt-24">
-        <div id="highlights" />
-        <Highlights />
-      </Reveal>
-      <Reveal>
-        <LatestEvents />
-      </Reveal>
       <Reveal>
         <JoinSection />
       </Reveal>
       <Reveal>
-        <AchievementsPreview />
-      </Reveal>
-      <Reveal>
-        <WorkshopsPreview />
-      </Reveal>
-      <Reveal>
-        <ProjectsPreview />
-      </Reveal>
-      <Reveal>
         <Sponsors />
-      </Reveal>
-
-      <Reveal>
-        <section
-          id="follow"
-          aria-labelledby="follow-heading"
-          className="flex scroll-mt-24 flex-col gap-4 lg:gap-5"
-        >
-          <SectionTitle id="follow-heading" intro={t.home.followText}>
-            {t.home.follow}
-          </SectionTitle>
-
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-5">
-            {socialLinks.map((link) => (
-              <SocialCard key={link.platform} link={link} />
-            ))}
-          </div>
-        </section>
       </Reveal>
     </>
   );

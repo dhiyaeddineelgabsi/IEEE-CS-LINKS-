@@ -97,6 +97,12 @@ const en: Dictionary = {
     logoAlt: 'IEEE Computer Society logo',
   },
   footer: {
+    contact: 'Contact',
+    follow: 'Follow us',
+    explore: 'Explore',
+    address: 'ENIT, BP 37, Le Belvédère, 1002 Tunis',
+    map: 'Open in Maps',
+    tagline: 'Learn, practice and share computing at ENIT.',
     branchAlt: 'IEEE ENIT Student Branch logo',
     ieeeCs: 'IEEE Computer Society',
     rights: 'Tunis, Tunisia',
