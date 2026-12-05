@@ -290,7 +290,7 @@ const fr = {
       'Débutants bienvenus. Nos workshops sont ouverts à tous les étudiants de l’ENIT ; en devenant membre IEEE et Computer Society, tu profites en plus des ressources et du réseau IEEE dans le monde entier.',
     cta: 'Adhérer à l’IEEE',
     contact: 'Nous écrire',
-    card: { member: 'Membre', holderLabel: 'Nom du membre', holder: 'Ton nom ici', perks: 'Avantages membres' },
+    card: { member: 'Membre', perks: 'Avantages membres' },
     benefits: {
       workshops: { title: 'Workshops et bootcamps', text: 'Des sessions pratiques toute l’année, avec les supports en ligne.' },
       resources: { title: 'Ressources IEEE', text: 'Publications, webinaires et réductions de l’IEEE et de la Computer Society.' },
