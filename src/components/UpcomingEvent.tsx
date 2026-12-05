@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { FaArrowRight, FaRegEnvelope } from 'react-icons/fa'
 import { IoLocationSharp } from 'react-icons/io5'
 import { contactEmail } from '../data/links'
-import { nextEvent } from '../data/site'
+import { eventDayEnd, nextEvent } from '../data/site'
 import { useI18n } from '../i18n'
 import { Countdown } from './NextEvent'
 import GoldBeam from './GoldBeam'
@@ -33,7 +33,9 @@ export default function UpcomingEvent() {
   const { t, lang } = useI18n()
   const target = nextEvent ? new Date(nextEvent.date).getTime() : NaN
   const ms = useRemaining(Number.isNaN(target) ? 0 : target)
-  const live = nextEvent && !Number.isNaN(target) && (ms === null || ms > 0)
+  // shown until the end of the event's day; the countdown stops once it starts
+  const dayEnd = nextEvent ? eventDayEnd(nextEvent) : NaN
+  const live = nextEvent && !Number.isNaN(target) && (ms === null || target - ms < dayEnd)
   const mail = `mailto:${contactEmail}?subject=${encodeURIComponent(t.events.ideaSubject)}`
 
   return (
@@ -50,7 +52,7 @@ export default function UpcomingEvent() {
         {live && nextEvent ? (
           <>
             <h3 className="max-w-3xl font-display text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl">
-              {nextEvent.name}
+              <span className="bg-gradient-to-r from-cs-orange via-[#f5862a] to-[#f05a1a] bg-clip-text text-transparent">{nextEvent.name}</span>
             </h3>
             {nextEvent.description && <p className="max-w-xl text-base text-muted">{nextEvent.description[lang]}</p>}
             <p className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-sm text-muted sm:text-base">
@@ -62,7 +64,7 @@ export default function UpcomingEvent() {
                 </span>
               )}
             </p>
-            {ms !== null && (
+            {ms !== null && ms > 0 && (
               <div className="w-full max-w-md">
                 <Countdown ms={ms} />
               </div>

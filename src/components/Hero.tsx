@@ -124,7 +124,7 @@ export default function Hero() {
 
         <div style={{ '--d': '360ms' } as CSSProperties} className="hero-rise mt-8 flex flex-col items-center gap-3 sm:flex-row">
           <Link
-            to={path('/workshops')}
+            to={path('/events')}
             className="group inline-flex items-center gap-2 rounded-full bg-cs-orange px-6 py-3 font-display text-sm font-bold text-slate-900 shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#ffb83d]"
           >
             {t.hero.ctaPrimary}

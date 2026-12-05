@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
-import { FaFacebookF, FaInstagram, FaLinkedinIn } from 'react-icons/fa'
+import { FaEnvelope, FaFacebookF, FaInstagram, FaLinkedinIn } from 'react-icons/fa'
 import { IoLocationSharp } from 'react-icons/io5'
-import { socialLinks, type SocialPlatform } from '../data/links'
+import { contactEmail, socialLinks, type SocialPlatform } from '../data/links'
 import { useI18n } from '../i18n'
 
 const icons: Record<SocialPlatform, typeof FaInstagram> = {
@@ -32,6 +32,14 @@ export default function Footer() {
     { to: path('/achievements'), label: t.nav.achievements },
   ]
 
+  /** The IEEE units the chapter belongs to, from the section up to IEEE itself. */
+  const ieeeLinks = [
+    { url: 'https://computer.ieee.tn/', label: t.footer.tunisiaSection },
+    { url: 'https://www.ieeer8.org/', label: t.footer.region8 },
+    { url: 'https://www.computer.org/', label: t.footer.ieeeCs },
+    { url: 'https://www.ieee.org/', label: 'IEEE.org' },
+  ]
+
   return (
     <footer id="contact" className="relative mt-6 scroll-mt-24 text-white">
       {/* ENIT skyline: a mask in the footer's colour, so it melts into the block below */}
@@ -57,7 +65,6 @@ export default function Footer() {
           <div className="flex flex-col items-center gap-4 lg:items-start">
             <img src="/cs-logo-white.png" alt="IEEE Computer Society" width={820} height={307} loading="lazy" className="h-auto w-40" />
             <p className="-mt-1 font-script text-4xl leading-tight text-white">{t.chapter.slogan}</p>
-            <p className="max-w-xs text-sm leading-relaxed text-white/70">{t.footer.tagline}</p>
             <p className={`${heading} mt-2`}>{t.footer.follow}</p>
             <ul className="flex gap-3">
               {socialLinks.map((link) => {
@@ -96,12 +103,13 @@ export default function Footer() {
                   <span className="block text-xs text-white/50 group-hover:text-cs-orange">{t.footer.map} ↗</span>
                 </span>
               </a>
-              {socialLinks.map((link) => (
-                <a key={link.platform} href={link.url} target="_blank" rel="noopener noreferrer" className={navLink}>
-                  <span className="text-white/40">{link.label} · </span>
-                  {link.handle}
-                </a>
-              ))}
+              <a
+                href={`mailto:${contactEmail}`}
+                className="inline-flex items-center gap-2 text-sm text-white/80 transition-colors hover:text-white"
+              >
+                <FaEnvelope aria-hidden="true" className="h-4 w-4 shrink-0 text-cs-orange" />
+                {contactEmail}
+              </a>
             </address>
           </div>
 
@@ -124,14 +132,15 @@ export default function Footer() {
           <img src="/enit-branch-white.png" alt={t.footer.branchAlt} width={2481} height={688} loading="lazy" className="h-auto w-36 opacity-80" />
           <p className="text-xs text-white/50">{t.chapter.affiliation}</p>
           <div className="flex flex-col items-center gap-1 text-xs text-white/50 lg:items-end">
-            <nav className="flex items-center gap-4 font-semibold uppercase tracking-wider">
-              <a href="https://www.computer.org/" target="_blank" rel="noopener noreferrer" className="text-white/70 hover:text-white">
-                {t.footer.ieeeCs}
-              </a>
-              <span aria-hidden="true" className="h-1 w-1 rounded-full bg-white/30" />
-              <a href="https://www.ieee.org/" target="_blank" rel="noopener noreferrer" className="text-white/70 hover:text-white">
-                IEEE.org
-              </a>
+            <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-semibold uppercase tracking-wider lg:justify-end">
+              {ieeeLinks.map((l, i) => (
+                <span key={l.url} className="flex items-center gap-4">
+                  {i > 0 && <span aria-hidden="true" className="h-1 w-1 rounded-full bg-white/30" />}
+                  <a href={l.url} target="_blank" rel="noopener noreferrer" className="text-white/70 hover:text-white">
+                    {l.label}
+                  </a>
+                </span>
+              ))}
             </nav>
             <p>
               © {new Date().getFullYear()} IEEE CS ENIT · {t.footer.rights}

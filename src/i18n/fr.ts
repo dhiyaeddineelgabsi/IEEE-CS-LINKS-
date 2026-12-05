@@ -75,7 +75,7 @@ const fr = {
   },
   hero: {
     scroll: 'Défiler vers le contenu',
-    ctaPrimary: 'Découvrir nos workshops',
+    ctaPrimary: 'Découvrir nos événements',
     ctaSecondary: 'Rejoindre le chapitre',
   },
   stats: {
@@ -129,9 +129,10 @@ const fr = {
     explore: 'Explorer',
     address: 'ENIT, BP 37, Le Belvédère, 1002 Tunis',
     map: 'Ouvrir dans Maps',
-    tagline: 'Apprendre, pratiquer et partager l’informatique à l’ENIT.',
     branchAlt: 'Logo IEEE ENIT Student Branch',
     ieeeCs: 'IEEE Computer Society',
+    tunisiaSection: 'IEEE CS Section Tunisie',
+    region8: 'IEEE CS Région 8',
     rights: 'Tunis, Tunisie',
   },
   events: {
@@ -284,6 +285,7 @@ const fr = {
       'L’adhésion est ouverte à tous les étudiants de l’ENIT, quel que soit leur niveau. Une inscription à l’IEEE et à la Computer Society suffit pour rejoindre le chapitre et participer pleinement à ses activités.',
     cta: 'Adhérer à l’IEEE',
     contact: 'Nous écrire',
+    contactSubject: 'Adhésion à l’IEEE CS ENIT',
     card: { member: 'Membre', perks: 'Avantages membres', open: 'Ouvrir {name}', visit: 'Ouvrir' },
     benefits: {
       library: 'IEEE Xplore et bibliothèques numériques',
