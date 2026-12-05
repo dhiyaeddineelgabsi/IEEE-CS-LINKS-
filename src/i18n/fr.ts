@@ -41,6 +41,8 @@ const fr = {
     language: 'Langue',
     themeToLight: 'Activer le thème clair',
     themeToDark: 'Activer le thème sombre',
+    soundOn: 'Activer les sons',
+    soundOff: 'Couper les sons',
   },
   home: {
     badge: 'Site officiel',
@@ -53,6 +55,7 @@ const fr = {
     events: 'Nos événements',
     nextEvent: 'Prochain événement',
     pillars: 'Ce que nous faisons',
+    sections: 'Sections de la page',
     aboutTitle: 'À propos de IEEE ENIT CS SBC',
     aboutCta: 'Voir nos distinctions',
     since: 'Depuis',

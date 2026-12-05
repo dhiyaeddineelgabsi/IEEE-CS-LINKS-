@@ -47,10 +47,10 @@ export default function PhotoSlider({ photos, className = 'aspect-[3/2]' }: { ph
 
       {photos.length > 1 && (
         <>
-          <button type="button" onClick={() => go(index - 1)} disabled={index === 0} aria-label={t.achievements.prevPhoto} className={`${arrow} left-3`}>
+          <button type="button" data-sound="swipe" onClick={() => go(index - 1)} disabled={index === 0} aria-label={t.achievements.prevPhoto} className={`${arrow} left-3`}>
             <FaChevronLeft aria-hidden="true" className="h-3.5 w-3.5" />
           </button>
-          <button type="button" onClick={() => go(index + 1)} disabled={index === last} aria-label={t.achievements.nextPhoto} className={`${arrow} right-3`}>
+          <button type="button" data-sound="swipe" onClick={() => go(index + 1)} disabled={index === last} aria-label={t.achievements.nextPhoto} className={`${arrow} right-3`}>
             <FaChevronRight aria-hidden="true" className="h-3.5 w-3.5" />
           </button>
           <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5">
@@ -58,7 +58,7 @@ export default function PhotoSlider({ photos, className = 'aspect-[3/2]' }: { ph
               <button
                 key={p.src}
                 type="button"
-                onClick={() => go(i)}
+                data-sound="swipe" onClick={() => go(i)}
                 aria-label={`${i + 1} / ${photos.length}`}
                 aria-current={i === index}
                 className={`h-1.5 rounded-full transition-all ${i === index ? 'w-5 bg-white' : 'w-1.5 bg-white/50 hover:bg-white/80'}`}

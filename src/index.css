@@ -363,16 +363,16 @@ header {
   --spark: 255, 214, 130;
 }
 
-/* project idea: the glass pointer drifts and taps the folder */
-@keyframes idea-pointer {
-  0%, 100% { transform: translate(0, 0) rotate(0deg); }
-  45% { transform: translate(-6px, -6px) rotate(-4deg); }
-  55% { transform: translate(-4px, -4px) scale(0.92); }
+
+/* light theme: the day sky's colour blooms drift slowly */
+@keyframes day-drift {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(6vw, 4vh) scale(1.08); }
+  100% { transform: translate(-4vw, 8vh) scale(0.96); }
 }
-.idea-pointer {
-  animation: idea-pointer 3.2s ease-in-out infinite;
-  transform-origin: 20% 20%;
-}
+.day-bloom { animation: day-drift 38s ease-in-out infinite alternate; will-change: transform; }
+.day-bloom-2 { animation-duration: 46s; animation-direction: alternate-reverse; }
+.day-bloom-3 { animation-duration: 54s; }
 @media (prefers-reduced-motion: reduce) {
-  .idea-pointer { animation: none; }
+  .day-bloom { animation: none; }
 }

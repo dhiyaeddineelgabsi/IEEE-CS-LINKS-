@@ -32,7 +32,7 @@ export function FlipCard({ member, className = '' }: { member: TeamMember; class
   return (
     <button
       type="button"
-      onClick={() => setFlipped((f) => !f)}
+      data-sound="flip" onClick={() => setFlipped((f) => !f)}
       aria-pressed={flipped}
       aria-label={`${t.team.funFlip} ${member.name}`}
       className={`flip-hover relative block aspect-[4/5] [perspective:1000px] ${className}`}

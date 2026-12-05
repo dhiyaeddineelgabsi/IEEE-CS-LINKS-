@@ -243,7 +243,7 @@ export default function WorkshopCube({ group, hint = false, onOpened }: { group:
       {/* Closed, the whole box is the button that opens it */}
       <button
         type="button"
-        onClick={toggle}
+        data-sound={open ? 'close' : 'open'} onClick={toggle}
         aria-expanded={open}
         aria-controls={panelId}
         className={`absolute inset-0 z-20 block cursor-pointer focus-visible:outline-none ${open ? 'pointer-events-none' : ''}`}
@@ -372,7 +372,7 @@ export default function WorkshopCube({ group, hint = false, onOpened }: { group:
           </div>
           <button
             type="button"
-            onClick={close}
+            data-sound="close" onClick={close}
             aria-label={t.workshops.close}
             className="shrink-0 rounded-full border border-line p-2 text-muted transition-colors hover:border-cs-orange hover:text-fg"
           >
@@ -439,15 +439,6 @@ export default function WorkshopCube({ group, hint = false, onOpened }: { group:
           )}
         </div>
 
-        {n === 1 && (
-          <EventLinkWrapper
-            event={first}
-            className="inline-flex w-fit items-center gap-2 rounded-full bg-cs-orange px-4 py-2 font-display text-xs font-bold text-slate-900 transition-transform hover:-translate-y-0.5"
-          >
-            {hasDetail(first) ? t.events.view : t.events.vtools}
-            {hasDetail(first) ? <FaArrowRight aria-hidden="true" className="h-2.5 w-2.5" /> : <FaExternalLinkAlt aria-hidden="true" className="h-2.5 w-2.5" />}
-          </EventLinkWrapper>
-        )}
       </div>
     </div>
   )

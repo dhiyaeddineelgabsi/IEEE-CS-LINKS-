@@ -64,7 +64,7 @@ export default function ProjectStack() {
             <button
               type="button"
               aria-haspopup="dialog"
-              onClick={(e) => {
+              data-sound="open" onClick={(e) => {
                 setOpen({ index, origin: e.currentTarget })
                 setOpened(true)
               }}

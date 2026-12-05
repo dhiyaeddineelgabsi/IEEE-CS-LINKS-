@@ -1,8 +1,6 @@
-import { FaArrowRight } from 'react-icons/fa'
 import { seriesTitles, type EventItem } from '../data/events'
 import { formatEventDate } from '../lib/format'
 import { useI18n } from '../i18n'
-import EventLinkWrapper from './EventLinkWrapper'
 
 /** Short display name: "AWS & AI Essentials — Session 3" → "AWS & AI Essentials". */
 const shortName = (title: string) => title.split(/ — | – |: /)[0]
@@ -48,13 +46,6 @@ export default function EventSpotlight({ event }: { event: EventItem }) {
             {name}
           </h2>
           {pitch && <p className="line-clamp-6 max-w-sm text-base font-semibold leading-snug text-white/95">{pitch}</p>}
-          <EventLinkWrapper
-            event={event}
-            className="group mt-1 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 font-display text-sm font-bold text-[#c2410c] transition-transform hover:-translate-y-0.5"
-          >
-            {t.events.view}
-            <FaArrowRight aria-hidden="true" className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
-          </EventLinkWrapper>
         </div>
 
         {/* Tall photo */}

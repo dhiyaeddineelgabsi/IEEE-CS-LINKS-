@@ -125,7 +125,7 @@ export default function ProjectFolder({ project, index, total, origin, onClosed 
       >
         <button
           type="button"
-          onClick={close}
+          data-sound="close" onClick={close}
           aria-label={t.projects.close}
           className="fixed right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white/80 transition hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-white sm:right-8 sm:top-8"
         >

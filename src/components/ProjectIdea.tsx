@@ -61,20 +61,16 @@ export default function ProjectIdea() {
           : 'grid-rows-[auto_0fr] gap-0 md:grid-cols-[minmax(0,32rem)_0rem]'
       }`}
     >
-      {/* a glass folder: a solid back sheet, the idea sheet peeking out, a frosted front pocket and a glass pointer */}
+      {/* a glass folder: a muted back sheet, the idea sheet peeking out and a frosted front pocket */}
       <section aria-labelledby="idea-heading" className="relative mx-auto w-full max-w-lg pt-10 text-left text-white">
-        {/* halo */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-[10%] -top-6 h-48 rounded-full bg-[#1a86c7]/45 blur-3xl" />
-        <div aria-hidden="true" className="pointer-events-none absolute -bottom-6 right-[8%] h-24 w-40 rounded-full bg-[#f7c948]/25 blur-3xl" />
-
         {/* back sheet + its tab */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-[3%] bottom-3 top-10 rounded-[1.75rem] bg-gradient-to-b from-[#2390d4] to-[#004a77] shadow-[inset_0_1.5px_0_rgba(255,255,255,0.55),0_30px_60px_-30px_rgba(0,0,0,0.7)]"
+          className="absolute inset-x-[3%] bottom-3 top-10 rounded-[1.75rem] bg-gradient-to-b from-[#3d5a73] to-[#233a4f] shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_24px_48px_-28px_rgba(0,0,0,0.6)]"
         />
         <div
           aria-hidden="true"
-          className="absolute left-[3%] top-4 h-10 w-[46%] rounded-t-[1.5rem] bg-[#2390d4] shadow-[inset_0_1.5px_0_rgba(255,255,255,0.55)]"
+          className="absolute left-[3%] top-4 h-10 w-[46%] rounded-t-[1.5rem] bg-[#3d5a73] shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]"
         />
 
         {/* the idea sheet, blurred by the glass where it goes behind the pocket */}
@@ -94,44 +90,29 @@ export default function ProjectIdea() {
           >
             <span className="absolute inset-x-6 top-0 h-px bg-white/60" />
           </div>
-          <div className="relative rounded-b-[1.75rem] rounded-tr-[1.75rem] border-x border-b border-white/25 bg-gradient-to-b from-white/[0.14] to-white/[0.06] shadow-[0_30px_60px_-25px_rgba(0,30,60,0.8)] backdrop-blur-xl backdrop-saturate-150">
+          <div className="relative rounded-b-[1.75rem] rounded-tr-[1.75rem] border-x border-b border-white/25 bg-gradient-to-b from-white/[0.14] to-white/[0.06] shadow-[0_24px_48px_-28px_rgba(0,0,0,0.6)] backdrop-blur-xl backdrop-saturate-150">
             <span aria-hidden="true" className="absolute left-[52%] right-6 top-0 h-px bg-white/60" />
             <div className="relative p-6 sm:p-7">
-              <h2 id="idea-heading" className="font-hand text-3xl font-bold leading-none text-[#f7c948] drop-shadow-[0_2px_10px_rgba(0,0,0,0.35)] sm:text-4xl">
+              <h2 id="idea-heading" className="font-hand text-3xl font-bold leading-none text-[#f7c948] sm:text-4xl">
                 {c.title}
               </h2>
-              <p className="mt-2 max-w-sm text-sm leading-relaxed text-white/85">{c.text}</p>
+              <p className="mt-2 max-w-sm text-sm leading-relaxed text-white/80">{c.text}</p>
               <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
                 <button
                   type="button"
                   aria-expanded={open}
                   aria-controls={panelId}
-                  onClick={() => setOpen((v) => !v)}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#f7c948] px-4 py-2 font-display text-sm font-bold text-[#1a1404] shadow-[0_6px_18px_-6px_rgba(247,201,72,0.6)] transition hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  data-sound={open ? 'close' : 'open'} onClick={() => setOpen((v) => !v)}
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#f7c948] px-4 py-2 font-display text-sm font-bold text-[#1a1404] transition hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   <FaEnvelope aria-hidden="true" className="h-3.5 w-3.5" />
                   {c.cta}
                 </button>
-                <span className="font-mono text-xs text-white/60">{c.addressee}</span>
+                <span className="font-mono text-xs text-white/55">{c.addressee}</span>
               </div>
             </div>
           </div>
 
-          {/* glass pointer */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 64 64"
-            className="idea-pointer pointer-events-none absolute -bottom-6 -right-3 h-16 w-16 drop-shadow-[0_12px_18px_rgba(0,0,0,0.45)] sm:-right-6 sm:h-20 sm:w-20"
-          >
-            <defs>
-              <linearGradient id="idea-pointer-fill" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stopColor="#ffe7a3" stopOpacity="0.95" />
-                <stop offset="1" stopColor="#f7c948" stopOpacity="0.75" />
-              </linearGradient>
-            </defs>
-            <path d="M6 8 L58 26 Q61 27.5 58 29.5 L36 36 L28 58 Q26.5 61 25 58 Z" fill="url(#idea-pointer-fill)" stroke="rgba(255,255,255,0.8)" strokeWidth="1.5" strokeLinejoin="round" />
-            <path d="M12 14 L44 25" stroke="rgba(255,255,255,0.85)" strokeWidth="2.5" strokeLinecap="round" />
-          </svg>
         </div>
       </section>
 
@@ -150,7 +131,7 @@ export default function ProjectIdea() {
             <span className="flex-1 truncate font-mono text-sm text-fg">{contactEmail}</span>
             <button
               type="button"
-              onClick={copy}
+              data-sound="success" onClick={copy}
               aria-label={copied ? c.copied : c.copy}
               title={copied ? c.copied : c.copy}
               className="flex h-7 w-7 items-center justify-center rounded-md text-muted transition hover:bg-surface hover:text-brand"

@@ -43,6 +43,8 @@ const en: Dictionary = {
     language: 'Language',
     themeToLight: 'Switch to light theme',
     themeToDark: 'Switch to dark theme',
+    soundOn: 'Turn sounds on',
+    soundOff: 'Turn sounds off',
   },
   home: {
     badge: 'Official Website',
@@ -55,6 +57,7 @@ const en: Dictionary = {
     events: 'Our events',
     nextEvent: 'Next event',
     pillars: 'What we do',
+    sections: 'Page sections',
     aboutTitle: 'About IEEE ENIT CS SBC',
     aboutCta: 'See our achievements',
     since: 'Since',
