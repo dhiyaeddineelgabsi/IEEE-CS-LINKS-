@@ -25,6 +25,10 @@ const LEAF = `calc(${B} * 0.62)`
 const ease = 'ease-[cubic-bezier(0.22,1,0.36,1)]'
 const resourceIcons: Record<ResourceKind, typeof FaLink> = { pdf: FaRegFilePdf, video: FaPlay, link: FaLink }
 
+/** A leaf's frame; `lift` pulls it forward and enlarges it while its resource is pointed at. */
+const leafBox = `absolute inset-0 block origin-bottom overflow-hidden transition-transform duration-300 ease-out`
+const lift = (on: boolean): CSSProperties => ({ transform: on ? 'translateZ(8px) scale(1.16)' : 'none' })
+
 /** Centres an element of the given size on the scene origin, then applies `t`. */
 const place = (w: string, h: string, t: string): CSSProperties => ({
   width: w,
@@ -43,12 +47,14 @@ function Chain({
   side,
   open,
   render,
+  grown,
   i = 0,
 }: {
   leaves: Leaf[]
   side: 'left' | 'right'
   open: boolean
   render: (leaf: Leaf) => ReactNode
+  grown: (leaf: Leaf) => boolean
   i?: number
 }) {
   if (!leaves.length) return null
@@ -65,9 +71,11 @@ function Chain({
         transitionDelay: `${open ? 420 + i * 170 : (total - 1 - i) * 110}ms`,
       }}
     >
-      <span className="absolute inset-0 block overflow-hidden [backface-visibility:hidden]">{render(leaf)}</span>
+      <span className={`${leafBox} [backface-visibility:hidden]`} style={lift(grown(leaf))}>
+        {render(leaf)}
+      </span>
       <span className="absolute inset-0 block border border-black/10 bg-surface-2 [backface-visibility:hidden] [transform:rotateY(180deg)]" />
-      <Chain leaves={rest} side={side} open={open} render={render} i={i + 1} />
+      <Chain leaves={rest} side={side} open={open} render={render} grown={grown} i={i + 1} />
     </span>
   )
 }
@@ -85,6 +93,13 @@ function Chain({
 export default function WorkshopCube({ group }: { group: WorkshopGroup }) {
   const { t, lang } = useI18n()
   const [open, setOpen] = useState(false)
+  const [picked, setPicked] = useState<number | null>(null) // session clicked on the box
+  const [hovered, setHovered] = useState<number | null>(null) // session of the resource under the pointer
+  const [pinned, setPinned] = useState<number | null>(null) // session of the last resource clicked
+  const [pointed, setPointed] = useState<number | null>(null) // session panel under the pointer
+  const grow = hovered ?? pinned
+  const light = pointed ?? picked // session whose resources are lit
+  const card = useRef<HTMLDivElement>(null)
   const root = useRef<HTMLDivElement>(null)
   const panelId = useId()
   const first = group.sessions[0]
@@ -96,9 +111,11 @@ export default function WorkshopCube({ group }: { group: WorkshopGroup }) {
   const attendees = group.sessions.reduce((sum, s) => sum + (s.attendees ?? 0), 0)
   const summary = (first.series && seriesSummaries[first.series]?.[lang]) ?? first.summary?.[lang]
   // Slides, videos and links of every session that has a resources page
-  const resources = group.sessions
-    .flatMap((s) => workshops.find((w) => w.id === s.workshopId)?.resources ?? [])
-    .filter((res) => res.url !== '#')
+  const resources = group.sessions.flatMap((s, session) =>
+    (workshops.find((w) => w.id === s.workshopId)?.resources ?? []).filter((res) => res.url !== '#').map((res) => ({ res, session })),
+  )
+  const pickedEvent = picked === null ? null : group.sessions[picked]
+  const grown = (leaf: Leaf) => leaf.kind === 'session' && grow === leaf.index
   // Lid title size: shrink it so the longest word never breaks
   const longest = Math.max(...group.title.split(/\s+/).map((w) => w.length))
   const lidSize = Math.min(0.12, 0.86 / (longest * 0.78)).toFixed(3)
@@ -113,10 +130,19 @@ export default function WorkshopCube({ group }: { group: WorkshopGroup }) {
   const rightFace: Leaf = n > 1 ? leaves[cut] : { kind: 'session', event: first, index: 0, half: 'right' }
   const rightMore: Leaf[] = n > 1 ? leaves.slice(cut + 1) : [{ kind: 'facts' }] // unfolds further back
 
+  const close = () => {
+    setOpen(false)
+    setPicked(null)
+    setHovered(null)
+    setPinned(null)
+    setPointed(null)
+  }
+
   const toggle = () => {
-    setOpen((o) => !o)
+    if (open) return close()
+    setOpen(true)
     // bring the whole opened box (contents included) into view once it has grown
-    if (!open) {
+    {
       const still = matchMedia('(prefers-reduced-motion: reduce)').matches
       setTimeout(() => root.current?.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'nearest' }), 720)
     }
@@ -124,10 +150,17 @@ export default function WorkshopCube({ group }: { group: WorkshopGroup }) {
 
   useEffect(() => {
     if (!open) return
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close()
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
+
+  // A session pointed at or picked on the box: bring its first resource into view in the card
+  useEffect(() => {
+    const box = card.current
+    const lit = box?.querySelector<HTMLElement>('[data-lit="true"]')
+    if (box && lit) box.scrollTo({ top: lit.offsetTop - 80, behavior: 'smooth' })
+  }, [light])
 
   const detail = 'flex items-center gap-1.5 text-[calc(var(--b)*0.065)] font-medium leading-tight text-muted'
 
@@ -159,7 +192,17 @@ export default function WorkshopCube({ group }: { group: WorkshopGroup }) {
     const { event, index, half } = leaf
     const name = n > 1 ? event.title.split(' — ').slice(1).join(' — ') || event.title : event.title
     return (
-      <EventLinkWrapper event={event} className="group/leaf relative block h-full w-full bg-[#071a2b] text-left">
+      <button
+        type="button"
+        onClick={() => setPicked((p) => (p === index ? null : index))}
+        onMouseEnter={() => setPointed(index)}
+        onMouseLeave={() => setPointed(null)}
+        onFocus={() => setPointed(index)}
+        onBlur={() => setPointed(null)}
+        aria-pressed={picked === index}
+        aria-label={name}
+        className={`group/leaf relative block h-full w-full cursor-pointer bg-[#071a2b] text-left focus-visible:outline-none ${picked === index ? 'shadow-[inset_0_0_0_3px_#faa41a]' : 'focus-visible:shadow-[inset_0_0_0_3px_#faa41a]'}`}
+      >
         {event.image && (
           <img
             src={event.image}
@@ -181,7 +224,7 @@ export default function WorkshopCube({ group }: { group: WorkshopGroup }) {
           <span className="text-[calc(var(--b)*0.048)] text-white/75">{formatEventDate(event.date, event.endDate, lang)}</span>
         </span>
         )}
-      </EventLinkWrapper>
+      </button>
     )
   }
 
@@ -269,16 +312,18 @@ export default function WorkshopCube({ group }: { group: WorkshopGroup }) {
 
         {/* Front side, with its leaves unfolding to the left */}
         <span className="absolute left-0 top-0 block [transform-style:preserve-3d]" style={place(B, H, `translateZ(calc(${B} / 2))`)}>
-          <span className="absolute inset-0 block overflow-hidden">{render(frontFace)}</span>
-          <Chain leaves={frontMore} side="left" open={open} render={render} />
+          <span className={leafBox} style={lift(grown(frontFace))}>
+            {render(frontFace)}
+          </span>
+          <Chain leaves={frontMore} side="left" open={open} render={render} grown={grown} />
         </span>
         {/* Right side, a shade darker, with its leaves unfolding further back */}
         <span className="absolute left-0 top-0 block [transform-style:preserve-3d]" style={place(B, H, `rotateY(90deg) translateZ(calc(${B} / 2))`)}>
-          <span className="absolute inset-0 block overflow-hidden">
+          <span className={leafBox} style={lift(grown(rightFace))}>
             {render(rightFace)}
             <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-black/15" />
           </span>
-          <Chain leaves={rightMore} side="right" open={open} render={render} />
+          <Chain leaves={rightMore} side="right" open={open} render={render} grown={grown} />
         </span>
 
         {/* Lid: lifts off first and floats above the open box */}
@@ -304,6 +349,7 @@ export default function WorkshopCube({ group }: { group: WorkshopGroup }) {
 
       {/* Contents: the description and the resources rise out of the open box */}
       <div
+        ref={card}
         id={panelId}
         role="region"
         aria-label={group.title}
@@ -319,7 +365,7 @@ export default function WorkshopCube({ group }: { group: WorkshopGroup }) {
           </div>
           <button
             type="button"
-            onClick={() => setOpen(false)}
+            onClick={close}
             aria-label={t.workshops.close}
             className="shrink-0 rounded-full border border-line p-2 text-muted transition-colors hover:border-cs-orange hover:text-fg"
           >
@@ -329,19 +375,43 @@ export default function WorkshopCube({ group }: { group: WorkshopGroup }) {
 
         {summary && <p className="text-sm leading-relaxed text-muted">{summary}</p>}
 
+        {/* The session picked on the box */}
+        {n > 1 && pickedEvent && picked !== null && (
+          <div className="flex flex-col gap-1.5 rounded-xl border border-cs-orange/60 bg-cs-orange/10 px-3 py-2.5" aria-live="polite">
+            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.25em] text-cs-orange">
+              {t.workshops.session} {String(picked + 1).padStart(2, '0')} · {formatEventDate(pickedEvent.date, pickedEvent.endDate, lang)}
+            </span>
+            <span className="text-sm font-semibold text-fg">{pickedEvent.title.split(' — ').slice(1).join(' — ') || pickedEvent.title}</span>
+            <EventLinkWrapper event={pickedEvent} className="inline-flex w-fit items-center gap-1.5 text-xs font-bold text-cs-orange hover:underline">
+              {hasDetail(pickedEvent) ? t.workshops.viewSession : t.events.vtools}
+              {hasDetail(pickedEvent) ? <FaArrowRight aria-hidden="true" className="h-2.5 w-2.5" /> : <FaExternalLinkAlt aria-hidden="true" className="h-2.5 w-2.5" />}
+            </EventLinkWrapper>
+          </div>
+        )}
+
         <div className="flex flex-col gap-2">
           <h4 className="font-mono text-[10px] font-semibold uppercase tracking-[0.25em] text-subtle">{t.workshops.resources}</h4>
+          {n > 1 && resources.length > 0 && light === null && <p className="text-xs text-subtle">{t.workshops.pickSession}</p>}
+          {light !== null && n > 1 && !resources.some((r) => r.session === light) && (
+            <p className="text-xs text-subtle">{t.workshops.noSessionResources}</p>
+          )}
           {resources.length > 0 ? (
             <ul className="flex flex-col gap-2">
-              {resources.map((res) => {
+              {resources.map(({ res, session }) => {
                 const Icon = resourceIcons[res.kind]
+                const lit = light === session
                 return (
-                  <li key={res.url}>
+                  <li key={res.url} data-lit={lit}>
                     <a
                       href={res.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group/r flex items-center gap-3 rounded-xl border border-line bg-surface-2 px-3 py-2.5 transition-colors hover:border-cs-orange"
+                      onMouseEnter={() => setHovered(session)}
+                      onMouseLeave={() => setHovered(null)}
+                      onFocus={() => setHovered(session)}
+                      onBlur={() => setHovered(null)}
+                      onClick={() => setPinned(session)}
+                      className={`group/r flex items-center gap-3 rounded-xl border px-3 py-2.5 transition-all duration-300 hover:border-cs-orange ${lit ? 'border-cs-orange bg-cs-orange/15 shadow-[0_0_0_3px_rgba(250,164,26,0.25),0_0_24px_rgba(250,164,26,0.35)]' : `border-line bg-surface-2 ${light !== null ? 'opacity-55 hover:opacity-100' : ''}`}`}
                     >
                       <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-cs-orange/15 text-cs-orange">
                         <Icon aria-hidden="true" className="h-3.5 w-3.5" />
@@ -350,6 +420,7 @@ export default function WorkshopCube({ group }: { group: WorkshopGroup }) {
                         <span className="truncate text-sm font-semibold text-fg">{res.title[lang]}</span>
                         <span className="text-xs text-subtle">{res.meta[lang]}</span>
                       </span>
+                      {n > 1 && <span className="font-mono text-[10px] font-semibold text-subtle">{String(session + 1).padStart(2, '0')}</span>}
                       <FaExternalLinkAlt aria-hidden="true" className="h-3 w-3 shrink-0 text-subtle transition-colors group-hover/r:text-cs-orange" />
                     </a>
                   </li>
