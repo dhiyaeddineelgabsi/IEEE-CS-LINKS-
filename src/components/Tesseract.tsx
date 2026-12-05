@@ -9,9 +9,14 @@ type Props = {
   selected: string
   onSelect: (year: string) => void
   labelledBy: string
+  /** Dark rounded box (About page). Unframed, it sits straight on the page and follows the theme. */
+  framed?: boolean
+  /** Caption in the top-left corner; `null` hides it. */
+  hint?: string | null
 }
 
 const BEAM = 'rgba(143, 208, 247,'
+const BEAM_LIGHT = 'rgba(0, 98, 155,'
 const ORANGE = 'rgba(250, 164, 26,'
 
 /** Horizontal position (0–1) of the beam for year `i` out of `n`. */
@@ -25,7 +30,7 @@ const beamX = (i: number, n: number) => {
  * vanishing point; the selected year glows. The canvas is decorative — the year
  * buttons below it carry the semantics and keyboard support.
  */
-export default function Tesseract({ years, counts, selected, onSelect, labelledBy }: Props) {
+export default function Tesseract({ years, counts, selected, onSelect, labelledBy, framed = true, hint }: Props) {
   const { t } = useI18n()
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const state = useRef({ selected, hover: -1, mx: 0.5, my: 0.5 })
@@ -63,12 +68,14 @@ export default function Tesseract({ years, counts, selected, onSelect, labelledB
       const vx = w * (0.5 - cx)
       const vy = h * (0.46 - cy)
       ctx.clearRect(0, 0, w, h)
+      // Unframed on a light page, the beams switch to IEEE blue to stay visible.
+      const beam = !framed && !document.documentElement.classList.contains('dark') ? BEAM_LIGHT : BEAM
 
       // Receding frames (the "rooms" of the tesseract).
       for (let k = 0; k < 12; k++) {
         const z = (k / 12 + tt * 0.035) % 1
         const sc = 0.08 + z * 1.15
-        ctx.strokeStyle = `${BEAM} ${(z * 0.28).toFixed(3)})`
+        ctx.strokeStyle = `${beam} ${(z * 0.28).toFixed(3)})`
         ctx.lineWidth = 1
         ctx.strokeRect(vx - (w / 2) * sc, vy - (h / 2) * sc, w * sc, h * sc)
       }
@@ -78,7 +85,7 @@ export default function Tesseract({ years, counts, selected, onSelect, labelledB
         const on = year === s.selected
         const hot = i === s.hover
         const weight = (counts[year] ?? 0) / max
-        const col = on || hot ? ORANGE : BEAM
+        const col = on || hot ? ORANGE : beam
         const midX = vx + (x - vx) * 0.16
         for (let strand = -1; strand <= 1; strand++) {
           ctx.strokeStyle = `${col} ${(on ? 0.9 : hot ? 0.75 : 0.25 + weight * 0.4) - Math.abs(strand) * 0.2})`
@@ -170,7 +177,7 @@ export default function Tesseract({ years, counts, selected, onSelect, labelledB
       canvas.removeEventListener('pointerleave', onLeave)
       canvas.removeEventListener('click', onClick)
     }
-  }, [years, counts, max, onSelect])
+  }, [years, counts, max, onSelect, framed])
 
   // The animation loop reads the selection from the ref; still frames are redrawn here.
   useEffect(() => {
@@ -179,11 +186,19 @@ export default function Tesseract({ years, counts, selected, onSelect, labelledB
   }, [selected])
 
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-[#1e2c46] bg-[#04070e] shadow-[0_20px_60px_rgba(0,20,40,0.45)]">
+    <div
+      className={
+        framed
+          ? 'relative overflow-hidden rounded-3xl border border-[#1e2c46] bg-[#04070e] shadow-[0_20px_60px_rgba(0,20,40,0.45)]'
+          : 'relative [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]'
+      }
+    >
       <canvas ref={canvasRef} aria-hidden="true" className="block h-72 w-full sm:h-96" />
-      <p className="pointer-events-none absolute left-4 top-3 font-mono text-[10px] uppercase tracking-[0.22em] text-white/50 sm:left-5 sm:top-4">
-        {t.about.tesseractHint}
-      </p>
+      {hint !== null && (
+        <p className="pointer-events-none absolute left-4 top-3 font-mono text-[10px] uppercase tracking-[0.22em] text-white/50 sm:left-5 sm:top-4">
+          {hint ?? t.about.tesseractHint}
+        </p>
+      )}
       <div role="group" aria-labelledby={labelledBy} className="absolute inset-x-0 bottom-0 h-10">
         {years.map((year, i) => {
           const on = year === selected
@@ -195,7 +210,11 @@ export default function Tesseract({ years, counts, selected, onSelect, labelledB
               onClick={() => onSelect(year)}
               style={{ left: `${beamX(i, years.length) * 100}%` }}
               className={`absolute bottom-2 -translate-x-1/2 rounded-md px-1 py-0.5 font-mono text-[11px] transition-all sm:px-1.5 sm:text-sm ${
-                on ? 'scale-110 font-bold text-[#faa41a]' : 'text-white/70 hover:text-white'
+                on
+                  ? 'scale-110 font-bold text-[#faa41a]'
+                  : framed
+                    ? 'text-white/70 hover:text-white'
+                    : 'text-muted hover:text-fg'
               }`}
             >
               {year}

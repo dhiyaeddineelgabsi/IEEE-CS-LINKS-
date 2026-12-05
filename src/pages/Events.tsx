@@ -1,4 +1,4 @@
-import { useDeferredValue, useMemo, useState } from "react";
+import { useCallback, useDeferredValue, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import EventRow from "../components/EventRow";
 import EventsArc from "../components/EventsArc";
@@ -8,6 +8,7 @@ import UpcomingEvent from "../components/UpcomingEvent";
 import Reveal from "../components/Reveal";
 import Seo from '../components/Seo'
 import SectionTitle from "../components/SectionTitle";
+import Tesseract from "../components/Tesseract";
 import { eventYears, sortedEvents, type EventCategory } from "../data/events";
 import { useI18n } from "../i18n";
 
@@ -35,7 +36,6 @@ const yearsAsc = [...eventYears].reverse();
 const perYear = Object.fromEntries(
   yearsAsc.map((y) => [y, sortedEvents.filter((ev) => ev.date.startsWith(y)).length]),
 );
-const maxPerYear = Math.max(...Object.values(perYear));
 
 export default function Events() {
   const { t } = useI18n();
@@ -52,6 +52,17 @@ export default function Events() {
     else next.delete(key);
     setParams(next, { replace: true });
   };
+
+  // Picking the selected year again clears the filter.
+  const pickYear = useCallback(
+    (y: string) => {
+      const next = new URLSearchParams(params);
+      if (y && y !== year) next.set("year", y);
+      else next.delete("year");
+      setParams(next, { replace: true });
+    },
+    [params, year, setParams],
+  );
 
   const filtered = useMemo(
     () =>
@@ -73,41 +84,13 @@ export default function Events() {
     return [...groups.entries()];
   }, [filtered]);
 
-  const formats = new Set(sortedEvents.map((ev) => ev.category)).size;
-
   return (
     <div className="flex flex-col gap-12 sm:gap-16">
       <Seo title={t.events.title} description={t.meta.pages.events} path="/events" />
 
-      {/* Stage: a spotlight beam over the title, then the curved wall of photos */}
-      <section aria-labelledby="events-title" className="relative flex flex-col gap-8">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-40 h-[42rem]">
-          <div className="beam-sway absolute left-1/2 top-0 h-full w-[34rem]bg-[conic-gradient(from_160deg_at_50%_0%,transparent_0deg,rgba(250,164,26,0.28)_18deg,rgba(240,90,26,0.18)_30deg,transparent_42deg)] blur-md [clip-path:polygon(50%_0,100%_100%,0_100%)] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
-        </div>
-
-        <header className="relative flex flex-col items-center text-center">
-          <h1 id="events-title" className="font-display text-5xl font-extrabold leading-[0.95] tracking-tight text-fg sm:text-7xl">
-            {t.events.title}
-            <span className="mt-2 block bg-gradient-to-r from-cs-orange via-[#f5862a] to-[#f05a1a] bg-clip-text text-transparent">
-              {t.events.span}
-            </span>
-          </h1>
-          <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted sm:text-base">{t.events.intro}</p>
-
-          <div className="mt-8 flex w-full max-w-3xl items-end justify-between gap-6 text-left font-display text-sm font-bold uppercase leading-tight tracking-wide text-fg sm:text-base">
-            <p>
-              ENIT · Tunis
-              <span className="block text-subtle">2018 — 2026</span>
-            </p>
-            <p className="text-right">
-              {sortedEvents.length} {t.events.count}
-              <span className="block">{eventYears.length} {t.events.years}</span>
-              <span className="block">{formats} {t.events.formats}</span>
-            </p>
-          </div>
-        </header>
-
-      </section>
+      <h1 className="pt-6 text-center font-display text-5xl font-extrabold tracking-tight text-fg sm:pt-10 sm:text-7xl">
+        {t.events.title}
+      </h1>
 
       <UpcomingEvent />
 
@@ -130,44 +113,21 @@ export default function Events() {
         </div>
       </section>
 
-      {/* Archive: events per year as a bar chart that doubles as the year filter */}
+      {/* Archive: a tesseract where every beam is a year, doubling as the year filter */}
       <section aria-labelledby="archive-heading" className="flex flex-col gap-6">
         <SectionTitle id="archive-heading" intro={t.events.archiveIntro}>
           {t.events.archive}
         </SectionTitle>
 
-        <div role="group" aria-label={t.events.year} className="grid grid-cols-9 items-end gap-1.5 sm:gap-3">
-          {yearsAsc.map((y) => {
-            const on = year === y;
-            return (
-              <button
-                key={y}
-                type="button"
-                aria-pressed={on}
-                onClick={() => set("year", on ? "" : y)}
-                className="group flex flex-col items-center gap-2"
-              >
-                <span className="font-mono text-[10px] text-subtle sm:text-xs">{perYear[y]}</span>
-                <span className="flex h-32 w-full items-end sm:h-40">
-                  <span
-                    className={`w-full rounded-t-lg transition-all duration-300 ${
-                      on
-                        ? "bg-gradient-to-t from-[#f05a1a] to-cs-orange shadow-[0_0_24px_rgba(250,164,26,0.45)]"
-                        : year
-                          ? "bg-line group-hover:bg-cs-orange/50"
-                          : "bg-gradient-to-t from-brand-solid/60 to-brand/80 group-hover:from-[#f05a1a] group-hover:to-cs-orange"
-                    }`}
-                    style={{ height: `${Math.max(8, (perYear[y] / maxPerYear) * 100)}%` }}
-                  />
-                </span>
-                <span className={`font-display text-[11px] font-bold sm:text-sm ${on ? "text-cs-orange" : "text-fg"}`}>
-                  <span className="sm:hidden">’{y.slice(2)}</span>
-                  <span className="hidden sm:inline">{y}</span>
-                </span>
-              </button>
-            );
-          })}
-        </div>
+        <Tesseract
+          years={yearsAsc}
+          counts={perYear}
+          selected={year}
+          onSelect={pickYear}
+          labelledBy="archive-heading"
+          framed={false}
+          hint={null}
+        />
 
         <div className="flex flex-col gap-3">
           <input

@@ -1,16 +1,12 @@
 import { useEffect, useState } from 'react'
-import { FaArrowRight, FaFacebookF, FaInstagram, FaLinkedinIn } from 'react-icons/fa'
+import { FaArrowRight, FaRegEnvelope } from 'react-icons/fa'
 import { IoLocationSharp } from 'react-icons/io5'
-import { socialLinks, type SocialPlatform } from '../data/links'
+import { contactEmail } from '../data/links'
 import { nextEvent } from '../data/site'
 import { useI18n } from '../i18n'
 import { Countdown } from './NextEvent'
-
-const icons: Record<SocialPlatform, typeof FaInstagram> = {
-  instagram: FaInstagram,
-  facebook: FaFacebookF,
-  linkedin: FaLinkedinIn,
-}
+import GoldBeam from './GoldBeam'
+import SectionTitle from './SectionTitle'
 
 /** Milliseconds left, measured only after mount so SSR and hydration agree. */
 function useRemaining(target: number) {
@@ -28,43 +24,36 @@ function useRemaining(target: number) {
 }
 
 /**
- * Top of the events page: the next event under a stage spotlight, with a live
- * countdown (`nextEvent` in data/site.ts). With no date set (or once it has
- * passed) it becomes a "coming soon" teaser pointing to the social accounts.
+ * Top of the events page: the next event standing in a gold spotlight, with a
+ * live countdown (`nextEvent` in data/site.ts), or "coming soon" when no date
+ * is set. Below it, an invitation to e-mail the chapter an idea to build. No
+ * panel behind it, so it melts into the page in both themes.
  */
 export default function UpcomingEvent() {
   const { t, lang } = useI18n()
   const target = nextEvent ? new Date(nextEvent.date).getTime() : NaN
   const ms = useRemaining(Number.isNaN(target) ? 0 : target)
   const live = nextEvent && !Number.isNaN(target) && (ms === null || ms > 0)
+  const mail = `mailto:${contactEmail}?subject=${encodeURIComponent(t.events.ideaSubject)}`
 
   return (
-    <section aria-labelledby="upcoming-heading" className="relative overflow-hidden rounded-3xl bg-[#140904] text-white shadow-[0_30px_80px_rgba(0,0,0,0.35)]">
+    <section aria-labelledby="upcoming-heading" className="flex flex-col gap-6">
+      <SectionTitle id="upcoming-heading">{t.events.upcoming}</SectionTitle>
+
+      <div className="relative">
       {nextEvent?.image && live && (
-        <img src={nextEvent.image} alt="" width={1600} height={900} className="absolute inset-0 h-full w-full object-cover opacity-35" />
+        <img src={nextEvent.image} alt="" width={1600} height={900} className="absolute inset-0 h-full w-full rounded-3xl object-cover opacity-20 [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_75%)]" />
       )}
-      {/* stage light */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="beam-sway absolute left-1/2 top-0 h-full w-[46rem] bg-[conic-gradient(from_160deg_at_50%_0%,transparent_0deg,rgba(255,200,140,0.55)_16deg,rgba(240,90,26,0.35)_30deg,transparent_44deg)] blur-md [clip-path:polygon(50%_0,100%_100%,0_100%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_110%,rgba(240,90,26,0.45),transparent_60%)]" />
-      </div>
+      <GoldBeam topWidth="2.5rem" className="absolute -top-2 bottom-[34%] left-1/2 w-[min(40rem,95%)] -translate-x-1/2" />
 
-      <div className="relative flex flex-col items-center gap-5 px-6 py-12 text-center sm:px-10 sm:py-16">
-        <p className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.3em] text-[#ffd2a8]">
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cs-orange opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-cs-orange" />
-          </span>
-          {t.events.upcoming}
-        </p>
-
+      <div className="relative flex flex-col items-center gap-5 px-6 pb-10 pt-[clamp(9rem,18vw,12rem)] text-center text-fg sm:px-10">
         {live && nextEvent ? (
           <>
-            <h2 id="upcoming-heading" className="max-w-3xl font-display text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl">
+            <h3 className="max-w-3xl font-display text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl">
               {nextEvent.name}
-            </h2>
-            {nextEvent.description && <p className="max-w-xl text-base text-white/85">{nextEvent.description[lang]}</p>}
-            <p className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 font-display text-sm font-bold uppercase tracking-wide text-white/90 sm:text-base">
+            </h3>
+            {nextEvent.description && <p className="max-w-xl text-base text-muted">{nextEvent.description[lang]}</p>}
+            <p className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-sm text-muted sm:text-base">
               <span>{new Intl.DateTimeFormat(lang, { dateStyle: 'full', timeStyle: 'short' }).format(target)}</span>
               {nextEvent.location && (
                 <span className="inline-flex items-center gap-1.5">
@@ -74,7 +63,7 @@ export default function UpcomingEvent() {
               )}
             </p>
             {ms !== null && (
-              <div className="w-full max-w-md [&_.bg-surface-2]:bg-white/10 [&_.text-fg]:text-white [&_.text-subtle]:text-white/60">
+              <div className="w-full max-w-md">
                 <Countdown ms={ms} />
               </div>
             )}
@@ -83,7 +72,7 @@ export default function UpcomingEvent() {
                 href={nextEvent.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-display text-sm font-bold uppercase tracking-wide text-[#c2410c] transition-transform hover:-translate-y-0.5"
+                className="group inline-flex items-center gap-2 rounded-full bg-cs-orange px-6 py-3 font-display text-sm font-bold text-slate-900 transition-transform hover:-translate-y-0.5"
               >
                 {t.events.register}
                 <FaArrowRight aria-hidden="true" className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
@@ -92,30 +81,25 @@ export default function UpcomingEvent() {
           </>
         ) : (
           <>
-            <h2 id="upcoming-heading" className="max-w-2xl font-display text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl">
-              <span className="bg-gradient-to-b from-white to-[#ffc78f] bg-clip-text text-transparent">{t.events.tba}</span>
-            </h2>
-            <p className="max-w-md text-base text-white/80">{t.events.tbaText}</p>
-            <ul className="flex gap-3">
-              {socialLinks.map((link) => {
-                const Icon = icons[link.platform]
-                return (
-                  <li key={link.platform}>
-                    <a
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${link.label} — ${link.handle}`}
-                      className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-lg text-[#140904] transition-all hover:-translate-y-0.5 hover:bg-cs-orange"
-                    >
-                      <Icon aria-hidden="true" />
-                    </a>
-                  </li>
-                )
-              })}
-            </ul>
+            <h3 className="max-w-2xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl">
+              {t.events.tba}
+            </h3>
+            <p className="max-w-md text-base text-muted">{t.events.tbaText}</p>
           </>
         )}
+
+        {/* Ideas */}
+        <div className="mt-6 flex w-full max-w-xl flex-col items-center gap-4 border-t border-line pt-8 sm:flex-row sm:justify-between sm:text-left">
+          <p className="text-sm text-muted sm:text-base">{t.events.idea}</p>
+          <a
+            href={mail}
+            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-cs-orange/70 px-5 py-2.5 font-display text-sm font-bold text-fg transition-colors hover:bg-cs-orange hover:text-slate-900"
+          >
+            <FaRegEnvelope aria-hidden="true" className="h-3.5 w-3.5" />
+            {t.events.ideaCta}
+          </a>
+        </div>
+      </div>
       </div>
     </section>
   )

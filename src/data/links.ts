@@ -7,6 +7,9 @@ export interface SocialLink {
   url: string
 }
 
+/** Public contact address of the chapter (ideas, partnerships, questions). */
+export const contactEmail = 'cs-enit@ieee.tn'
+
 export const socialLinks: SocialLink[] = [
   {
     platform: 'instagram',
