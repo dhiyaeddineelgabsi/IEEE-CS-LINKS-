@@ -48,9 +48,9 @@ export default function Footer() {
           width={1400}
           height={702}
           loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover opacity-25 grayscale"
+          className="absolute inset-0 h-full w-full object-cover object-[center_85%] opacity-25 grayscale"
         />
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-[#001a2c] via-[#001a2c]/20 to-[#001a2c]/90" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-[#001a2c] via-[#001a2c]/20 to-[#001a2c]/60" />
 
         <div className="relative mx-auto grid max-w-xl gap-10 px-5 pb-8 pt-4 text-center sm:pb-10 lg:max-w-5xl lg:grid-cols-[1.3fr_1fr_1fr] lg:text-left">
           {/* Identity + socials */}
