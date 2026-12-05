@@ -14,14 +14,15 @@ export type DeckPhoto = {
 const AUTO = 4200
 const FLY = 380
 
-/** Where a print sits for its depth in the pile (0 = front), at rest and fanned out on hover. */
+/** Where a framed photo sits for its depth in the pile (0 = front), at rest and fanned out on hover. */
 const rest = ['translate(0,0) rotate(-2deg)', 'translate(5%,-7%) rotate(4deg) scale(0.94)', 'translate(-5%,-12%) rotate(-7deg) scale(0.88)']
 const fanned = ['translate(-2%,2%) rotate(-3deg)', 'translate(11%,-9%) rotate(8deg) scale(0.94)', 'translate(-11%,-14%) rotate(-12deg) scale(0.88)']
-const flyOut = 'translate(80%,8%) rotate(18deg)'
+// Leaves to the left, away from the text column beside the deck
+const flyOut = 'translate(-80%,8%) rotate(-18deg)'
 
 /**
  * A small pile of framed prints that shuffles itself: every few seconds the
- * front photo flies off to the side and tucks in at the back. Hovering fans the
+ * front photo flies off to the left (away from the text) and tucks in at the back. Hovering fans the
  * pile out and pauses it; clicking it or a dot moves on. It only plays while on
  * screen, and not at all with reduced motion.
  */
@@ -81,7 +82,7 @@ export default function PhotoDeck({ photos, children }: { photos: DeckPhoto[]; c
               key={p.src}
               aria-hidden={depth !== 0}
               style={style}
-              className="absolute inset-x-[5%] top-[14%] m-0 rounded-2xl bg-white p-2 shadow-[0_18px_40px_rgba(0,30,55,0.28)] transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none dark:bg-[#e8eef4]"
+              className="frame absolute inset-x-[5%] top-[14%] m-0 p-1.5 transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
             >
               <img
                 src={p.src}

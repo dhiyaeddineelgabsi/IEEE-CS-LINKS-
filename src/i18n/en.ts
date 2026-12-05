@@ -281,6 +281,7 @@ const en: Dictionary = {
     intro:
       'Thank you to everyone who supports our events and helps the ENIT tech community thrive.',
     ieee: 'IEEE support',
+    trusted: 'Trusted by partners and the industry',
     become: 'Your logo here?',
     becomeCta: 'Become a partner',
   },
@@ -288,17 +289,17 @@ const en: Dictionary = {
     label: 'Members',
     title: 'Become a member',
     text:
-      'Beginners welcome. Our workshops are open to every ENIT student; as an IEEE and Computer Society member, you also get IEEE resources and a worldwide network.',
+      'Membership is open to every ENIT student, whatever their level. Registering with IEEE and the Computer Society is all it takes to join the chapter and take a full part in its work.',
     cta: 'Join IEEE',
     contact: 'Message us',
-    card: { member: 'Member', perks: 'Member benefits', open: 'Open {name}' },
+    card: { member: 'Member', perks: 'Member benefits', open: 'Open {name}', visit: 'Open' },
     benefits: {
-      library: { title: 'IEEE Xplore and digital libraries', text: 'Papers, journals, standards and learning resources from IEEE and the Computer Society.' },
-      workshops: { title: 'Workshops and training', text: 'Hands-on technical sessions all year round, with the material online.' },
-      contests: { title: 'Hackathons and competitions', text: 'IEEEXtreme, hackathons and coding challenges, as a team with the chapter.' },
-      network: { title: 'Industry network', text: 'Meet professionals and recruiters at our events and IEEE gatherings.' },
-      mentorship: { title: 'Mentorship', text: 'Guidance from senior students and professionals.' },
-      projects: { title: 'Real projects and leadership', text: 'Build projects with the chapter, run events, join the board.' },
+      library: 'IEEE Xplore and digital libraries',
+      workshops: 'Workshops and training',
+      contests: 'Hackathons and competitions',
+      network: 'Industry network',
+      mentorship: 'Mentorship',
+      projects: 'Real projects and leadership',
     },
   },
   achievements: {

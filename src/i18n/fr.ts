@@ -280,6 +280,7 @@ const fr = {
     intro:
       'Merci à celles et ceux qui soutiennent nos événements et font vivre la communauté tech de l’ENIT.',
     ieee: 'Soutiens IEEE',
+    trusted: 'Ils nous font confiance, partenaires et industrie',
     become: 'Votre logo ici ?',
     becomeCta: 'Devenir partenaire',
   },
@@ -287,17 +288,17 @@ const fr = {
     label: 'Membres',
     title: 'Devenir membre',
     text:
-      'Débutants bienvenus. Nos workshops sont ouverts à tous les étudiants de l’ENIT ; en devenant membre IEEE et Computer Society, tu profites en plus des ressources et du réseau IEEE dans le monde entier.',
+      'L’adhésion est ouverte à tous les étudiants de l’ENIT, quel que soit leur niveau. Une inscription à l’IEEE et à la Computer Society suffit pour rejoindre le chapitre et participer pleinement à ses activités.',
     cta: 'Adhérer à l’IEEE',
     contact: 'Nous écrire',
-    card: { member: 'Membre', perks: 'Avantages membres', open: 'Ouvrir {name}' },
+    card: { member: 'Membre', perks: 'Avantages membres', open: 'Ouvrir {name}', visit: 'Ouvrir' },
     benefits: {
-      library: { title: 'IEEE Xplore et bibliothèques numériques', text: 'Articles, revues, normes et ressources d’apprentissage de l’IEEE et de la Computer Society.' },
-      workshops: { title: 'Workshops et formations', text: 'Des sessions techniques pratiques toute l’année, avec les supports en ligne.' },
-      contests: { title: 'Hackathons et compétitions', text: 'IEEEXtreme, hackathons et challenges de code, en équipe avec le chapitre.' },
-      network: { title: 'Réseau professionnel', text: 'Rencontrer des professionnels et des recruteurs lors de nos événements et des rencontres IEEE.' },
-      mentorship: { title: 'Mentorat', text: 'L’accompagnement d’étudiants seniors et de professionnels.' },
-      projects: { title: 'Projets concrets et leadership', text: 'Construire des projets avec le chapitre, organiser des événements, rejoindre le bureau.' },
+      library: 'IEEE Xplore et bibliothèques numériques',
+      workshops: 'Workshops et formations',
+      contests: 'Hackathons et compétitions',
+      network: 'Réseau professionnel',
+      mentorship: 'Mentorat',
+      projects: 'Projets concrets et leadership',
     },
   },
   achievements: {
