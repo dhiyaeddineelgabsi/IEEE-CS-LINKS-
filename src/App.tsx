@@ -68,7 +68,7 @@ function Shell() {
         tabIndex={-1}
         className="relative mx-auto flex w-full max-w-xl flex-1 flex-col justify-start gap-10 px-5 pb-12 pt-28 outline-none sm:gap-12 sm:pb-16 sm:pt-32 lg:max-w-5xl"
       >
-        <div key={pathname} className="page-in flex flex-col gap-10 sm:gap-12">
+        <div key={pathname} className="page-in flex flex-col gap-14 sm:gap-16 lg:gap-20">
           <Suspense fallback={null}>
             <Outlet />
           </Suspense>
