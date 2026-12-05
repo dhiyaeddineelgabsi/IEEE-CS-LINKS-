@@ -56,12 +56,25 @@ const fr = {
     pillars: 'Ce que nous faisons',
     aboutTitle: 'À propos de IEEE ENIT CS SBC',
     aboutCta: 'En savoir plus sur nous',
-    aboutPhotoAlt: 'Les membres du chapitre réunis à TechX',
     since: 'Depuis',
+    deckNext: 'Photo suivante',
+    deckPhoto: 'Photo {n} sur {total}',
+    photos: {
+      group: {
+        alt: 'Organisateurs, participants et gagnants de TechX 2026 réunis devant la scène',
+        caption: 'TechX 2026 · organisateurs, participants et gagnants',
+      },
+      team: {
+        alt: 'Notre équipe réunie devant les kakémonos de l’IEEE Computer Society',
+        caption: 'L’équipe derrière TechX 2026',
+      },
+      crowd: {
+        alt: 'Les membres du chapitre réunis derrière la bannière TechX',
+        caption: 'TechX · toute la communauté',
+      },
+    },
   },
   hero: {
-    tagline:
-      'Apprendre, pratiquer et partager autour de l’informatique à l’ENIT.',
     scroll: 'Défiler vers le contenu',
     ctaPrimary: 'Découvrir nos workshops',
     ctaSecondary: 'Rejoindre le chapitre',

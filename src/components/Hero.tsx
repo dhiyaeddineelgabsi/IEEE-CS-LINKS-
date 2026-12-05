@@ -1,9 +1,9 @@
-import { useEffect, useRef, useSyncExternalStore, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { FaArrowRight } from 'react-icons/fa'
 import { stats } from '../data/site'
 import { useI18n } from '../i18n'
-import CountUp from './CountUp'
+import Odometer from './Odometer'
 import HeroIntro from './HeroIntro'
 
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -19,6 +19,25 @@ export default function Hero() {
   const showStats = stats.length >= 2
   const frame = useRef<HTMLDivElement>(null)
   const content = useRef<HTMLDivElement>(null)
+  const [statsOn, setStatsOn] = useState(false)
+
+  // The numbers roll in once the page is actually visible: right after the launch intro, if it plays.
+  useEffect(() => {
+    const html = document.documentElement
+    let timer = 0
+    const check = () => {
+      if (html.classList.contains('intro')) return
+      observer.disconnect()
+      timer = window.setTimeout(() => setStatsOn(true), 350)
+    }
+    const observer = new MutationObserver(check)
+    observer.observe(html, { attributes: true, attributeFilter: ['class'] })
+    check()
+    return () => {
+      observer.disconnect()
+      window.clearTimeout(timer)
+    }
+  }, [])
 
   // Scroll: the full-screen video shrinks into a rounded card while the text drifts up and fades.
   useEffect(() => {
@@ -103,10 +122,6 @@ export default function Hero() {
           {t.chapter.slogan}
         </p>
 
-        <p style={{ '--d': '240ms' } as CSSProperties} className="hero-rise mt-2 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
-          {t.hero.tagline}
-        </p>
-
         <div style={{ '--d': '360ms' } as CSSProperties} className="hero-rise mt-8 flex flex-col items-center gap-3 sm:flex-row">
           <Link
             to={path('/workshops')}
@@ -125,16 +140,25 @@ export default function Hero() {
       </div>
 
       {showStats && (
-        <dl
-          style={{ '--d': '780ms' } as CSSProperties}
-          className="hero-rise absolute inset-x-0 bottom-0 z-10 mx-auto hidden max-w-4xl grid-cols-4 gap-6 border-t border-white/15 px-5 py-5 text-white sm:grid"
-        >
-          {stats.map((stat) => (
-            <div key={stat.label.en} className="flex flex-col items-center gap-0.5">
-              <dd className="order-1 font-display text-2xl font-extrabold tabular-nums sm:text-3xl">
-                <CountUp to={stat.value} suffix={stat.suffix} />
+        <dl className="absolute inset-x-0 bottom-0 z-10 mx-auto hidden max-w-4xl grid-cols-4 gap-6 border-t border-white/15 px-5 py-5 text-white sm:grid">
+          {stats.map((stat, i) => (
+            <div
+              key={stat.label.en}
+              className={`flex flex-col items-center gap-0.5 transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                statsOn ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
+              }`}
+              style={{ transitionDelay: `${i * 140}ms` }}
+            >
+              <dd className="order-1 flex flex-col items-center gap-1 font-display text-2xl font-extrabold tabular-nums sm:text-3xl">
+                <Odometer value={stat.value} suffix={stat.suffix} run={statsOn} delay={i * 140} />
+                {/* An orange line sweeps under each number as it lands */}
+                <span
+                  aria-hidden="true"
+                  className={`h-0.5 rounded-full bg-gradient-to-r from-cs-orange to-[#ffb83d] transition-[width] duration-500 ease-out motion-reduce:transition-none ${statsOn ? 'w-8' : 'w-0'}`}
+                  style={{ transitionDelay: `${i * 140 + 1100}ms` }}
+                />
               </dd>
-              <dt className="order-2 text-[11px] font-medium uppercase tracking-wider text-white/70">{stat.label[lang]}</dt>
+              <dt className="order-2 mt-1 text-[11px] font-medium uppercase tracking-wider text-white/70">{stat.label[lang]}</dt>
             </div>
           ))}
         </dl>
