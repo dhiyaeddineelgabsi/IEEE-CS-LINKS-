@@ -287,7 +287,7 @@ const fr = {
     label: 'Membres',
     title: 'Devenir membre',
     text:
-      'Débutants bienvenus. Nos workshops sont ouverts à tous les étudiants de l’ENIT ; en devenant membre IEEE et Computer Society, tu profites en plus des ressources et du réseau IEEE dans le monde entier.',
+      'Jamais écrit une ligne de code, ou déjà lancé dans tes propres projets ? Il y a une place pour toi dans les deux cas. Inscris-toi à l’IEEE et à la Computer Society et tu es des nôtres : viens à une session, apporte une idée, trouve ton équipe.',
     cta: 'Adhérer à l’IEEE',
     contact: 'Nous écrire',
     card: { member: 'Membre', perks: 'Avantages membres', open: 'Ouvrir {name}', visit: 'Ouvrir' },
