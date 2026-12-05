@@ -186,13 +186,13 @@ export default function WorkshopCube({ group }: { group: WorkshopGroup }) {
   }
 
   const turn = open
-    ? '[transform:rotateX(-28deg)_rotateY(-45deg)]'
+    ? '[transform:scale(1.06)_rotateX(-28deg)_rotateY(-45deg)] sm:[transform:scale(1.15)_rotateX(-28deg)_rotateY(-45deg)]' // a little bigger once unfolded
     : '[transform:rotateX(-32deg)_rotateY(-45deg)] group-hover:[transform:rotateX(-32deg)_rotateY(-37deg)] group-has-[:focus-visible]:[transform:rotateX(-32deg)_rotateY(-37deg)]'
 
   return (
     <div
       ref={root}
-      className={`group relative w-full overflow-hidden transition-[height] duration-700 ${ease} [--b:clamp(7.5rem,24vw,11.5rem)] [--h:calc(var(--b)*0.82)] sm:[--b:clamp(7.5rem,15vw,11.5rem)] ${open ? 'h-[max(calc(var(--b)*4),32rem)] sm:h-[max(calc(var(--b)*3),28rem)]' : 'h-[calc(var(--b)*2.15)]'}`}
+      className={`group relative w-full overflow-hidden transition-[height] duration-700 ${ease} [--b:clamp(7.5rem,24vw,11.5rem)] [--h:calc(var(--b)*0.82)] sm:[--b:clamp(7.5rem,15vw,11.5rem)] ${open ? 'h-[max(calc(var(--b)*4),32rem)] sm:h-[max(calc(var(--b)*3.3),30rem)]' : 'h-[calc(var(--b)*2.15)]'}`}
     >
       {/* Closed, the whole box is the button that opens it */}
       <button
@@ -211,7 +211,7 @@ export default function WorkshopCube({ group }: { group: WorkshopGroup }) {
       {/* Scene origin: box centre; it sinks when open so the contents can rise above it */}
       <div
         inert={!open}
-        className={`absolute block transition-[transform,top,left] duration-700 ${ease} [transform-style:preserve-3d] motion-reduce:transition-none ${turn} ${open ? 'left-1/2 top-[calc(100%-var(--b)*0.95)] sm:left-[72%] sm:top-[56%]' : 'left-[42%] top-[46%]'}`}
+        className={`absolute block transition-[transform,top,left] duration-700 ${ease} [transform-style:preserve-3d] motion-reduce:transition-none ${turn} ${open ? 'left-1/2 top-[calc(100%-var(--b)*0.95)] sm:left-[73%] sm:top-[57%]' : 'left-[42%] top-[46%]'}`}
       >
         {/* Floor: the shadow, the type and the details, cleared away when open */}
         <span
