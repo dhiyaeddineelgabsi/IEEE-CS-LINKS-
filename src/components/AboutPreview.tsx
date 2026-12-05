@@ -3,17 +3,23 @@ import { FaArrowRight, FaCompass, FaHandsHelping, FaLightbulb } from 'react-icon
 import { events } from '../data/events'
 import { useI18n } from '../i18n'
 import SectionTitle from './SectionTitle'
+import PhotoDeck from './PhotoDeck'
 
 /** Year of the chapter's first recorded event. */
 const since = events.reduce((min, ev) => (ev.date < min ? ev.date : min), events[0].date).slice(0, 4)
 
 /**
- * Home "About IEEE ENIT CS SBC": two overlapping chapter photos with a
- * "since" badge, beside who we are, our mission, our three values and links
+ * Home "About IEEE ENIT CS SBC": a self-shuffling pile of chapter photos with a
+ * "since" badge circled by the slogan, beside who we are, our mission, our three values and links
  * to the About page and the board.
  */
 export default function AboutPreview() {
   const { t, path } = useI18n()
+  const photos = [
+    { src: '/about/techx-group.webp', width: 1600, height: 1067, focus: 'center 70%', ...t.home.photos.group },
+    { src: '/about/team.webp', width: 1600, height: 1067, focus: 'center 62%', ...t.home.photos.team },
+    { src: '/events/imtx.webp', width: 1200, height: 675, ...t.home.photos.crowd },
+  ]
   const values = [
     { Icon: FaLightbulb, ...t.about.values.curiosity },
     { Icon: FaHandsHelping, ...t.about.values.sharing },
@@ -26,28 +32,26 @@ export default function AboutPreview() {
 
       <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
         {/* Photos */}
-        <div className="relative mx-auto aspect-[6/5] w-full max-w-xl">
-          <img
-            src="/events/imtx.webp"
-            alt={t.home.aboutPhotoAlt}
-            width={1200}
-            height={675}
-            loading="lazy"
-            className="absolute left-0 top-0 aspect-[4/3] w-[80%] rounded-3xl object-cover shadow-[0_18px_40px_rgba(0,40,70,0.25)]"
-          />
-          <img
-            src="/events/im3.webp"
-            alt=""
-            width={1200}
-            height={742}
-            loading="lazy"
-            className="absolute bottom-0 right-0 aspect-[4/3] w-[52%] rounded-3xl border-[6px] border-surface object-cover shadow-[0_18px_40px_rgba(0,40,70,0.3)]"
-          />
-          <span className="absolute bottom-[12%] left-[6%] flex h-24 w-24 flex-col items-center justify-center rounded-full bg-cs-orange text-slate-900 shadow-lg ring-[6px] ring-surface sm:h-28 sm:w-28">
-            <span className="text-[10px] font-bold uppercase tracking-[0.2em]">{t.home.since}</span>
-            <span className="font-display text-2xl font-extrabold leading-none sm:text-3xl">{since}</span>
+        <PhotoDeck photos={photos}>
+          <span className="absolute bottom-[2%] left-0 z-[60] flex h-28 w-28 items-center justify-center sm:h-32 sm:w-32">
+            {/* The slogan circles the badge */}
+            <svg viewBox="0 0 120 120" aria-hidden="true" className="absolute inset-0 h-full w-full animate-[spin_18s_linear_infinite] motion-reduce:animate-none">
+              <defs>
+                <path id="since-ring" d="M60,60 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0" />
+              </defs>
+              <circle cx="60" cy="60" r="59" className="fill-surface" />
+              <text className="fill-fg font-mono text-[9.5px] font-bold uppercase tracking-[0.18em]">
+                <textPath href="#since-ring" textLength="312">
+                  Together We Shine · IEEE CS ENIT ·
+                </textPath>
+              </text>
+            </svg>
+            <span className="relative flex h-[62%] w-[62%] flex-col items-center justify-center rounded-full bg-cs-orange text-slate-900 shadow-lg">
+              <span className="text-[9px] font-bold uppercase tracking-[0.2em]">{t.home.since}</span>
+              <span className="font-display text-xl font-extrabold leading-none sm:text-2xl">{since}</span>
+            </span>
           </span>
-        </div>
+        </PhotoDeck>
 
         {/* Text */}
         <div className="flex flex-col gap-4">

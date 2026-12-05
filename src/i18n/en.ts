@@ -58,11 +58,25 @@ const en: Dictionary = {
     pillars: 'What we do',
     aboutTitle: 'About IEEE ENIT CS SBC',
     aboutCta: 'Learn more about us',
-    aboutPhotoAlt: 'Chapter members together at TechX',
     since: 'Since',
+    deckNext: 'Next photo',
+    deckPhoto: 'Photo {n} of {total}',
+    photos: {
+      group: {
+        alt: 'Organizers, participants and winners of TechX 2026 together in front of the stage',
+        caption: 'TechX 2026 · organizers, participants and winners',
+      },
+      team: {
+        alt: 'Our team standing together in front of the IEEE Computer Society roll-ups',
+        caption: 'The team behind TechX 2026',
+      },
+      crowd: {
+        alt: 'Chapter members gathered behind the TechX banner',
+        caption: 'TechX · the whole community',
+      },
+    },
   },
   hero: {
-    tagline: 'Learn, practice and share computing at ENIT.',
     scroll: 'Scroll to content',
     ctaPrimary: 'Explore our workshops',
     ctaSecondary: 'Join the chapter',
