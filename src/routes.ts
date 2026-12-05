@@ -7,6 +7,7 @@ export const langs = ['fr', 'en'] as const
 export const pages: string[] = [
   '/',
   '/events',
+  '/events/archive',
   '/workshops',
   '/projects',
   '/team',

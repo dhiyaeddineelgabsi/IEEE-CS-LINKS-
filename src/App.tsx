@@ -17,6 +17,7 @@ import Home from './pages/Home'
 import NotFound from './pages/NotFound'
 const Workshops = lazy(() => import('./pages/Workshops'))
 const Events = lazy(() => import('./pages/Events'))
+const EventsArchive = lazy(() => import('./pages/EventsArchive'))
 const EventDetail = lazy(() => import('./pages/EventDetail'))
 const Team = lazy(() => import('./pages/Team'))
 const Projects = lazy(() => import('./pages/Projects'))
@@ -102,6 +103,7 @@ export default function App() {
       <Route path="/:lang" element={<LangLayout />}>
         <Route index element={<Home />} />
         <Route path="events" element={<Events />} />
+        <Route path="events/archive" element={<EventsArchive />} />
         <Route path="events/:slug" element={<EventDetail />} />
         <Route path="workshops" element={<Workshops />} />
         <Route path="workshop/:id" element={<WorkshopRoute />} />
