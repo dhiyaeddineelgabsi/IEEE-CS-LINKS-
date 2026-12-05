@@ -4,8 +4,8 @@ import type { TeamMember } from '../data/team'
 import { useI18n } from '../i18n'
 import { StarDoodle } from './Doodles'
 
-/** True when the member has a fun side to show (drafts show a placeholder outside production). */
-export const hasFunSide = (m: TeamMember) => Boolean(m.nickname) || __SHOW_DRAFTS__
+/** True when the member has a fun side to show (drafts show a placeholder outside production; never the advisor). */
+export const hasFunSide = (m: TeamMember) => m.roleKey !== 'advisor' && (Boolean(m.nickname) || __SHOW_DRAFTS__)
 
 /** Double-sided card: professional front (photo + role), fun back (nickname). */
 export function FlipCard({ member, className = '' }: { member: TeamMember; className?: string }) {
@@ -134,7 +134,7 @@ export default function MemberRow({ member, index }: { member: TeamMember; index
               {member.bio ? member.bio[lang] : t.team.roles[member.roleKey]}
             </p>
             <div className="mt-3 flex items-center gap-2">
-              <Social href={member.github} label="GitHub" Icon={FaGithub} />
+              {member.roleKey !== 'advisor' && <Social href={member.github} label="GitHub" Icon={FaGithub} />}
               <Social href={member.linkedin} label="LinkedIn" Icon={FaLinkedinIn} />
             </div>
           </div>
