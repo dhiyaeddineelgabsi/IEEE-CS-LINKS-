@@ -56,11 +56,8 @@ const en: Dictionary = {
     pillars: 'What we do',
   },
   hero: {
-    eyebrow: 'Student chapter · ENIT · Tunis',
     tagline: 'Learn, practice and share computing at ENIT.',
-    words: ['Learn', 'Practice', 'Share'],
     scroll: 'Scroll to content',
-    quick: 'Quick access',
     ctaPrimary: 'Explore our workshops',
     ctaSecondary: 'Join the chapter',
   },
