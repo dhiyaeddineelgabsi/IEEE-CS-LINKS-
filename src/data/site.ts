@@ -13,8 +13,8 @@ export interface NextEvent {
   date: string
   location?: string
   url?: string
-  /** Optional poster/cover under /public, shown on the events page. */
-  image?: string
+  /** Optional photo/poster under /public (WebP, ≤1600 px), shown beside the details on the events page. */
+  image?: { src: string; width: number; height: number; alt: Localized }
   /** Optional one-line pitch, shown on the events page. */
   description?: Localized
 }
@@ -37,6 +37,12 @@ export const nextEvent: NextEvent | null = {
   date: '2026-12-09T14:00:00+01:00',
   location: 'Dataxion',
   description: { fr: 'Participation gratuite.', en: 'Free to attend.' },
+  image: {
+    src: '/events/upcoming/dataxion.webp',
+    width: 1401,
+    height: 793,
+    alt: { fr: 'Le bâtiment du data center Dataxion', en: 'The Dataxion data center building' },
+  },
 }
 
 /** IEEE Computer Society members of the branch, from the 2025-26 activity report. */
