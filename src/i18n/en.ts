@@ -307,9 +307,6 @@ const en: Dictionary = {
     pending: 'Results coming soon',
     kicker: 'Milestones of the chapter',
     headline: ['Awards', '& Honors'],
-    by: 'Awarded to',
-    certificate: 'Official recognition earned by members of the IEEE Computer Society ENIT Student Chapter.',
-    visit: 'Visit',
     seeProject: 'See the project',
     levels: {
       local: 'Local',
