@@ -311,9 +311,6 @@ const en: Dictionary = {
     certificate: 'Official recognition earned by members of the IEEE Computer Society ENIT Student Chapter.',
     visit: 'Visit',
     seeProject: 'See the project',
-    story: 'The story behind each award',
-    details: 'Details',
-    show: 'Show achievement {n}',
     levels: {
       local: 'Local',
       national: 'National',

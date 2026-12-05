@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { FaArrowRight } from 'react-icons/fa'
+import { FaArrowRight, FaExternalLinkAlt } from 'react-icons/fa'
 import Seo from '../components/Seo'
-import AchievementTimeline from '../components/AchievementTimeline'
-import { PendingBadge, achievementDate } from '../components/AchievementCard'
+import { DraftBadge, LevelBadge, PendingBadge, achievementDate } from '../components/AchievementCard'
 import { achievements, type Achievement } from '../data/achievements'
 import { useI18n } from '../i18n'
 
@@ -11,11 +10,11 @@ import { useI18n } from '../i18n'
 const STEP = 0.7
 
 /**
- * Awards & honours as a deck of certificates. The section is tall and its
- * content sticks to the screen: scrolling through it deals the deck, the front
- * certificate flies off and the next one comes forward, while the side panel
- * names the award. The dots jump straight to a card, and the timeline below
- * tells the story behind each one.
+ * Awards & honours as one scroll-driven scene. The section is tall and its
+ * content sticks to the screen: scrolling deals a deck of certificates (centre)
+ * while a timeline (left, under the title) advances from award to award and
+ * the story card (right) tells the current one: photo, level, description,
+ * links. Clicking a date on the timeline jumps to its certificate.
  */
 export default function Achievements() {
   const { t, lang, path } = useI18n()
@@ -59,97 +58,119 @@ export default function Achievements() {
   const current = achievements[active]
 
   return (
-    <div className="flex flex-col gap-16 lg:gap-20">
+    <div className="flex flex-col">
       <Seo title={t.achievements.title} description={t.meta.pages.achievements} path="/achievements" />
 
-      {n === 0 ? (
+      {n === 0 || !current ? (
         <p className="py-24 text-center text-sm text-muted">{t.achievements.empty}</p>
       ) : (
-        // On wide screens the title holds the left column; the deck and its caption stick to the screen.
-        <div className="lg:grid lg:grid-cols-[1fr_2fr] lg:gap-14">
-          {/* title */}
-          <header className="pt-6 text-center lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:items-start lg:justify-center lg:self-start lg:pt-0 lg:text-left">
-            <p className="relative inline-block whitespace-nowrap font-script text-3xl text-fg sm:text-4xl lg:text-3xl xl:text-4xl">
-              {t.achievements.kicker}
-              <svg aria-hidden="true" viewBox="0 0 120 10" preserveAspectRatio="none" className="absolute -bottom-1.5 left-1 h-2 w-24 text-[#d6333a]">
-                <path d="M2 7 C 30 2, 70 1, 118 5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-              </svg>
-            </p>
-            <h1 id="awards-heading" className="mt-4 whitespace-nowrap font-display text-5xl font-extrabold leading-[1.05] tracking-tight text-fg sm:text-6xl lg:text-5xl xl:text-6xl">
-              {t.achievements.headline[0]}
-              <br />
-              {t.achievements.headline[1]}
-            </h1>
-          </header>
-          <section ref={sectionRef} aria-labelledby="awards-heading" className="relative" style={{ height: `calc(${n * STEP * 100}vh + 100vh)` }}>
-            <div className="sticky top-0 flex h-screen items-center py-20">
-              <div className="grid w-full items-center gap-8 lg:grid-cols-[auto_1fr] lg:gap-14">
-                {/* the deck */}
-                <ol className="relative mx-auto h-[min(26rem,55vh)] w-[min(19rem,74vw)]" aria-label={t.achievements.title}>
-                  {achievements.map((a, i) => (
-                    <Certificate key={a.id} a={a} offset={i - active} />
-                  ))}
-                </ol>
+        <section
+          ref={sectionRef}
+          aria-labelledby="awards-heading"
+          className="relative"
+          style={{ height: `calc(${n * STEP * 100}vh + 100vh)` }}
+        >
+          <div className="sticky top-0 flex h-screen items-center pb-6 pt-20 lg:py-20">
+            <div className="grid w-full items-center gap-5 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-12">
+              {/* title + timeline */}
+              <div className="flex flex-col items-center gap-8 lg:items-start">
+                <header className="text-center lg:text-left">
+                  <p className="relative inline-block whitespace-nowrap font-script text-2xl text-fg sm:text-3xl xl:text-4xl">
+                    {t.achievements.kicker}
+                    <svg aria-hidden="true" viewBox="0 0 120 10" preserveAspectRatio="none" className="absolute -bottom-1.5 left-1 h-2 w-24 text-[#d6333a]">
+                      <path d="M2 7 C 30 2, 70 1, 118 5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+                    </svg>
+                  </p>
+                  <h1 id="awards-heading" className="mt-3 font-display text-3xl font-extrabold leading-[1.05] tracking-tight text-fg sm:text-4xl lg:mt-4 lg:text-5xl xl:text-6xl">
+                    {t.achievements.headline[0]} <br className="hidden lg:block" />
+                    {t.achievements.headline[1]}
+                  </h1>
+                </header>
 
-                {/* rail + caption */}
-                <div className="flex items-center justify-center gap-6 lg:justify-start">
-                  <div className="flex flex-col gap-2.5" role="group" aria-label={t.achievements.title}>
-                    {achievements.map((a, i) => (
+                {/* the timeline: one waypoint per certificate, the line fills as the deck is dealt */}
+                <ol className="relative hidden flex-col gap-4 pl-7 lg:flex" aria-label={t.achievements.title}>
+                  <span aria-hidden="true" className="absolute bottom-2 left-[5px] top-2 w-px bg-line" />
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-[5px] top-2 w-px bg-gradient-to-b from-cs-orange to-brand transition-[height] duration-700 ease-[cubic-bezier(0.2,0.8,0.2,1)]"
+                    style={{ height: n > 1 ? `calc((100% - 1rem) * ${active / (n - 1)})` : 0 }}
+                  />
+                  {achievements.map((a, i) => (
+                    <li key={a.id} className="relative">
                       <button
-                        key={a.id}
                         type="button"
                         onClick={() => show(i)}
-                        aria-label={t.achievements.show.replace('{n}', String(i + 1))}
                         aria-current={i === active}
-                        className={`h-2.5 w-2.5 rounded-full transition-all duration-300 ${i === active ? 'scale-125 bg-fg' : 'bg-fg/25 hover:bg-fg/50'}`}
-                      />
-                    ))}
-                  </div>
-                  {current && (
-                    <div key={current.id} aria-live="polite" className="page-in max-w-xs text-left">
-                      <p className="text-base leading-snug text-muted sm:text-lg">
-                        <span className="font-semibold text-fg">{current.issuer}</span> • {current.title[lang].replace(`, ${current.issuer}`, '')}
-                      </p>
-                      {current.recipient && <p className="mt-1 text-sm text-subtle">{current.recipient[lang]}</p>}
-                      <div className="mt-5 flex flex-wrap gap-2">
-                        {current.url && (
-                          <a
-                            href={current.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 rounded-full bg-fg px-5 py-2.5 text-sm font-semibold text-page transition hover:opacity-85"
-                          >
-                            {t.achievements.visit}
-                            <span aria-hidden="true">↗</span>
-                          </a>
-                        )}
-                        {current.project && (
-                          <Link
-                            to={path('/projects')}
-                            className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-fg transition hover:border-fg/40"
-                          >
-                            {t.achievements.seeProject}
-                            <FaArrowRight aria-hidden="true" className="h-3 w-3" />
-                          </Link>
-                        )}
-                        <a
-                          href={`#${current.id}`}
-                          className="inline-flex items-center gap-2 rounded-full px-3 py-2.5 text-sm font-semibold text-muted transition hover:text-fg"
-                        >
-                          {t.achievements.details}
-                          <span aria-hidden="true">↓</span>
-                        </a>
-                      </div>
-                    </div>
-                  )}
-                </div>
+                        className="group flex flex-col items-start text-left"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={`absolute -left-7 top-1 h-[11px] w-[11px] rounded-full ring-4 ring-page transition-transform duration-300 ${i === active ? 'beacon scale-125' : ''}`}
+                          style={{ background: i <= active ? (a.color ?? '#faa41a') : 'var(--line)' }}
+                        />
+                        <span className="font-mono text-[11px] uppercase tracking-widest text-subtle">{achievementDate(a.date, lang)}</span>
+                        <span className={`text-sm font-semibold transition-colors ${i === active ? 'text-fg' : 'text-muted group-hover:text-fg'}`}>
+                          {(a.award ?? a.title)[lang]} · {(a.subject ?? a.title)[lang]}
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ol>
               </div>
-            </div>
-          </section>
-        </div>
-      )}
 
-      {n > 0 && <AchievementTimeline />}
+              {/* the deck */}
+              <ol className="relative mx-auto mt-6 h-[min(24rem,40vh)] w-[min(17rem,64vw)] lg:mt-0 lg:h-[min(26rem,60vh)] lg:w-[min(19rem,26vw)]" aria-hidden="true">
+                {achievements.map((a, i) => (
+                  <Certificate key={a.id} a={a} offset={i - active} />
+                ))}
+              </ol>
+
+              {/* the story of the current award */}
+              <article key={current.id} aria-live="polite" className="page-in mx-auto w-full max-w-sm overflow-hidden frame lg:mx-0">
+                {current.image && (
+                  <img src={current.image} alt="" width={1000} height={500} className="hidden aspect-[2/1] w-full object-cover sm:block" />
+                )}
+                <div className="flex flex-col gap-2 p-4 sm:p-5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    {/* on phones the timeline is folded into this line */}
+                    <span className="font-mono text-[11px] uppercase tracking-widest text-subtle lg:hidden">
+                      {active + 1}/{n} · {achievementDate(current.date, lang)}
+                    </span>
+                    <LevelBadge level={current.level} />
+                    {current.pending && <PendingBadge />}
+                    {current.draft && <DraftBadge />}
+                  </div>
+                  <h2 className="font-display text-base font-bold leading-snug text-fg sm:text-lg">{current.title[lang]}</h2>
+                  {current.recipient && <p className="text-xs font-semibold text-brand">{current.recipient[lang]}</p>}
+                  <p className="line-clamp-3 text-sm leading-relaxed text-muted sm:line-clamp-none">{current.description[lang]}</p>
+                  <div className="mt-1 flex flex-wrap gap-2">
+                    {current.url && (
+                      <a
+                        href={current.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full bg-fg px-4 py-2 text-xs font-semibold text-page transition hover:opacity-85"
+                      >
+                        {t.achievements.visit}
+                        <FaExternalLinkAlt aria-hidden="true" className="h-2.5 w-2.5" />
+                      </a>
+                    )}
+                    {current.project && (
+                      <Link
+                        to={path('/projects')}
+                        className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-xs font-semibold text-fg transition hover:border-fg/40"
+                      >
+                        {t.achievements.seeProject}
+                        <FaArrowRight aria-hidden="true" className="h-2.5 w-2.5" />
+                      </Link>
+                    )}
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   )
 }

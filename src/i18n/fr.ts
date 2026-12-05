@@ -309,9 +309,6 @@ const fr = {
     certificate: 'Distinction officielle obtenue par des membres du chapitre étudiant IEEE Computer Society ENIT.',
     visit: 'Visiter',
     seeProject: 'Voir le projet',
-    story: 'L’histoire de chaque distinction',
-    details: 'Détails',
-    show: 'Afficher la distinction {n}',
     levels: {
       local: 'Local',
       national: 'National',
