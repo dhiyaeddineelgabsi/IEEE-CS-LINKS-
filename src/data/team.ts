@@ -39,6 +39,7 @@ export const boards: Board[] = [
         roleKey: 'chair',
         photo: '/team/chair.webp',
         github: 'https://github.com/dhiyaeddineelgabsi',
+        linkedin: 'https://www.linkedin.com/in/dhiya-eddine-el-gabsi-251003389/',
         nickname: 'el houkouma',
       },
       {
@@ -47,6 +48,8 @@ export const boards: Board[] = [
         roleKey: 'vice-chair',
         photo: '/team/vice-chair.webp',
         funPhoto: '/team/vice-chair-fun.webp',
+        github: 'https://github.com/maramhammami-svg',
+        linkedin: 'https://www.linkedin.com/in/maram-hammami-7589a8391/',
         nickname: 'madame l vice',
       },
       {
@@ -55,6 +58,7 @@ export const boards: Board[] = [
         roleKey: 'treasurer',
         photo: '/team/treasurer.webp',
         funPhoto: '/team/treasurer-fun.webp',
+        linkedin: 'https://www.linkedin.com/in/mouadh-zitouni-494848396/',
         nickname: 'si l tresorier',
       },
       {
@@ -62,6 +66,7 @@ export const boards: Board[] = [
         role: { fr: 'Secrétaire générale', en: 'General Secretary' },
         roleKey: 'secretary',
         photo: '/team/secretary.webp',
+        linkedin: 'https://www.linkedin.com/in/nour-zouari-062113287/',
         nickname: 'madame l secretaire',
       },
       {
@@ -69,9 +74,10 @@ export const boards: Board[] = [
         role: { fr: 'Webmaster', en: 'Webmaster' },
         roleKey: 'webmaster',
         photo: '/team/webmaster.webp',
+        linkedin: 'https://www.linkedin.com/in/med-ridha-charrad-168650196/',
         nickname: 'si l webmaster',
       },
-      { name: 'Meriem Kassar', role: { fr: 'Conseillère', en: 'Advisor' }, roleKey: 'advisor', photo: '/team/advisor.webp' },
+      { name: 'Meriem Kassar', role: { fr: 'Conseillère', en: 'Advisor' }, roleKey: 'advisor', photo: '/team/advisor.webp', linkedin: 'https://www.linkedin.com/in/meriem-kassar-4b58202/' },
     ],
   },
 ]
