@@ -114,8 +114,6 @@ const en: Dictionary = {
     register: 'Details & registration',
     past: 'Past events',
     pastIntro: 'Slide through nine years of workshops, contests and flagship events. The one in the centre is detailed just below.',
-    details: 'See the details',
-    showing: 'Now showing',
     span: '2018 → 2026',
     years: 'years',
     formats: 'formats',

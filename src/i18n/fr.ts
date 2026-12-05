@@ -113,8 +113,6 @@ const fr = {
     register: 'Détails & inscription',
     past: 'Événements passés',
     pastIntro: 'Parcourez neuf ans de workshops, compétitions et événements phares. Celui du centre est détaillé juste en dessous.',
-    details: 'Voir les détails',
-    showing: 'À l’affiche',
     span: '2018 → 2026',
     years: 'ans',
     formats: 'formats',
