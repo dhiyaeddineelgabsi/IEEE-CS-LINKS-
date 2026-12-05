@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react'
-import { FaArrowLeft, FaArrowRight } from 'react-icons/fa'
+import { FaArrowDown, FaArrowLeft, FaArrowRight } from 'react-icons/fa'
 import type { EventItem } from '../data/events'
 import { formatEventDate } from '../lib/format'
 import { useI18n } from '../i18n'
@@ -25,10 +25,13 @@ export default function EventsArc({
   items,
   index,
   onChange,
+  onOpen,
 }: {
   items: EventItem[]
   index: number
   onChange: (i: number) => void
+  /** Clicking the centred card (or "See the details") jumps to the spread below. */
+  onOpen: () => void
 }) {
   const { t, lang } = useI18n()
   const n = items.length
@@ -95,12 +98,38 @@ export default function EventsArc({
 
   useEffect(() => () => cancelAnimationFrame(raf.current), [])
 
+  // Trackpad / mouse-wheel swipe: horizontal scroll (or Shift + wheel) moves
+  // one card per gesture; plain vertical scrolling still scrolls the page.
+  useEffect(() => {
+    const el = stage.current
+    if (!el) return
+    let acc = 0
+    let lock = 0
+    const onWheel = (e: WheelEvent) => {
+      const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.shiftKey ? e.deltaY : 0
+      if (!dx) return
+      e.preventDefault()
+      if (Date.now() < lock) return
+      acc += dx
+      if (Math.abs(acc) > 40) {
+        go(target.current + Math.sign(acc))
+        acc = 0
+        lock = Date.now() + 320
+      }
+    }
+    el.addEventListener('wheel', onWheel, { passive: false })
+    return () => el.removeEventListener('wheel', onWheel)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [n])
+
   const stepPx = () => {
     const card = stage.current?.querySelector<HTMLElement>('[data-card]')
     return (card?.offsetWidth ?? 200) * 1.08
   }
 
   const onPointerDown = (e: ReactPointerEvent) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return
+    e.preventDefault() // no native image drag / text selection while swiping with the mouse
     cancelAnimationFrame(raf.current)
     drag.current = { x: e.clientX, start: posRef.current, moved: false }
     dragged.current = false
@@ -111,6 +140,7 @@ export default function EventsArc({
     const dx = e.clientX - d.x
     if (Math.abs(dx) > 6 && !d.moved) {
       d.moved = true
+      setPaused(true)
       ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
     }
     if (d.moved) {
@@ -156,7 +186,7 @@ export default function EventsArc({
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
-        className="relative h-[clamp(17rem,34vw,27rem)] cursor-grab touch-pan-y select-none outline-none [perspective:1100px] active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-cs-orange/60"
+        className="relative h-[clamp(21rem,40vw,32rem)] cursor-grab touch-pan-y select-none outline-none [perspective:1100px] active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-cs-orange/60"
         style={{ '--w': 'clamp(8.5rem, 15vw, 13.5rem)' } as CSSProperties}
       >
         <div className="absolute inset-0 [transform-style:preserve-3d]">
@@ -165,7 +195,8 @@ export default function EventsArc({
             const a = Math.abs(d)
             if (a > VISIBLE) return null
             const split = Math.min(100, Math.max(0, 50 - d * 100))
-            const transform = `translateX(calc(-50% + ${d} * var(--w) * 1.08 + ${Math.sign(d) * a * a * 7}px)) translateY(-50%) translateZ(${Math.min(a * a * 16, 240)}px) rotateY(${Math.max(-58, Math.min(58, -d * 15))}deg)`
+            const focus = Math.max(0, 1 - a) // 1 for the centred card, 0 from one step away
+            const transform = `translateX(calc(-50% + ${d} * var(--w) * 1.08 + ${Math.sign(d) * Math.min(a, 1)} * var(--w) * 0.22 + ${Math.sign(d) * a * a * 7}px)) translateY(-50%) translateZ(${Math.min(a * a * 16, 240)}px) rotateY(${Math.max(-58, Math.min(58, -d * 15))}deg) scale(${1 + focus * 0.38})`
             return (
               <button
                 key={ev.slug}
@@ -174,12 +205,18 @@ export default function EventsArc({
                 tabIndex={-1}
                 aria-label={ev.title}
                 onClick={() => {
-                  if (!dragged.current) go(target.current + ringOffset(i, target.current, n))
+                  if (dragged.current) return
+                  if (i === index && a < 0.05) onOpen()
+                  else go(target.current + ringOffset(i, target.current, n))
                 }}
                 className="absolute left-1/2 top-1/2 aspect-[3/4] w-[var(--w)] [backface-visibility:hidden]"
-                style={{ transform, opacity: Math.min(1, Math.max(0, VISIBLE - a)) }}
+                style={{ transform, opacity: Math.min(1, Math.max(0, VISIBLE - a)), zIndex: Math.round(100 - a * 10) }}
               >
-                <span className="absolute inset-0 overflow-hidden rounded-2xl bg-[#0b1420] shadow-[0_20px_50px_rgba(0,0,0,0.45)] ring-1 ring-white/10">
+                <span
+                  className={`absolute inset-0 overflow-hidden rounded-2xl bg-[#0b1420] shadow-[0_20px_50px_rgba(0,0,0,0.45)] ring-1 transition-[box-shadow] ${
+                    a < 0.05 ? 'ring-2 ring-cs-orange/80 shadow-[0_0_0_1px_rgba(250,164,26,0.4),0_30px_70px_rgba(240,90,26,0.35)]' : 'ring-white/10'
+                  }`}
+                >
                   {/* halftone black & white */}
                   <img
                     src={ev.image}
@@ -231,12 +268,23 @@ export default function EventsArc({
         >
           <FaArrowLeft aria-hidden="true" className="h-3.5 w-3.5" />
         </button>
-        <p aria-live="polite" className="min-w-0 text-center">
-          <span className="block truncate font-display text-base font-bold text-fg sm:text-lg">{active?.title}</span>
-          <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-subtle">
-            {active && formatEventDate(active.date, active.endDate, lang)} · {String(index + 1).padStart(2, '0')}/{String(n).padStart(2, '0')}
-          </span>
-        </p>
+        <div className="flex min-w-0 flex-col items-center gap-2 text-center">
+          <p aria-live="polite" className="min-w-0">
+            <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-cs-orange">{t.events.showing}</span>
+            <span className="block truncate font-display text-base font-bold text-fg sm:text-lg">{active?.title}</span>
+            <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-subtle">
+              {active && formatEventDate(active.date, active.endDate, lang)} · {String(index + 1).padStart(2, '0')}/{String(n).padStart(2, '0')}
+            </span>
+          </p>
+          <button
+            type="button"
+            onClick={onOpen}
+            className="group inline-flex items-center gap-2 rounded-full bg-cs-orange px-5 py-2 font-display text-sm font-bold text-slate-900 shadow-[0_8px_24px_rgba(250,164,26,0.35)] transition-transform hover:-translate-y-0.5"
+          >
+            {t.events.details}
+            <FaArrowDown aria-hidden="true" className="h-3 w-3 animate-bounce" />
+          </button>
+        </div>
         <button
           type="button"
           onClick={() => go(target.current + 1)}

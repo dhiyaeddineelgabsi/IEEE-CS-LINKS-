@@ -13,6 +13,10 @@ export interface NextEvent {
   date: string
   location?: string
   url?: string
+  /** Optional poster/cover under /public, shown on the events page. */
+  image?: string
+  /** Optional one-line pitch, shown on the events page. */
+  description?: Localized
 }
 
 /** Set to an event to display the "Next event" countdown; `null` hides the section. */

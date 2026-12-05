@@ -2,7 +2,9 @@ import { useDeferredValue, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import EventRow from "../components/EventRow";
 import EventsArc from "../components/EventsArc";
+import EventLamp from "../components/EventLamp";
 import EventSpotlight from "../components/EventSpotlight";
+import UpcomingEvent from "../components/UpcomingEvent";
 import Reveal from "../components/Reveal";
 import Seo from '../components/Seo'
 import SectionTitle from "../components/SectionTitle";
@@ -105,13 +107,26 @@ export default function Events() {
           </div>
         </header>
 
-        <EventsArc items={photoEvents} index={pick} onChange={setPick} />
-        <p className="-mt-4 text-center font-mono text-[11px] uppercase tracking-[0.25em] text-subtle">{t.events.browse}</p>
       </section>
 
-      <Reveal>
-        <EventSpotlight key={photoEvents[pick].slug} event={photoEvents[pick]} />
-      </Reveal>
+      <UpcomingEvent />
+
+      {/* Past events: the curved wall, and the lamp lighting up the picked event */}
+      <section aria-labelledby="past-heading" className="flex flex-col gap-6">
+        <SectionTitle id="past-heading" intro={t.events.pastIntro}>
+          {t.events.past}
+        </SectionTitle>
+        <EventsArc
+          items={photoEvents}
+          index={pick}
+          onChange={setPick}
+          onOpen={() => document.getElementById("event-spotlight")?.scrollIntoView({ behavior: "smooth", block: "start" })}
+        />
+        <p className="-mt-3 text-center font-mono text-[11px] uppercase tracking-[0.25em] text-subtle">{t.events.browse}</p>
+        <EventLamp event={photoEvents[pick]}>
+          <EventSpotlight key={photoEvents[pick].slug} event={photoEvents[pick]} />
+        </EventLamp>
+      </section>
 
       {/* Archive: events per year as a bar chart that doubles as the year filter */}
       <section aria-labelledby="archive-heading" className="flex flex-col gap-6">
