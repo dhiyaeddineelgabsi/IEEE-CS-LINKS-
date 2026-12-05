@@ -302,6 +302,7 @@ const fr = {
     proof: 'Voir la source',
     event: 'Événement',
     empty: 'Les distinctions du chapitre arrivent bientôt.',
+    pending: 'Résultats à venir',
     levels: {
       local: 'Local',
       national: 'National',

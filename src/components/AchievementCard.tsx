@@ -18,6 +18,15 @@ export function LevelBadge({ level }: { level: AchievementLevel }) {
   )
 }
 
+export function PendingBadge() {
+  const { t } = useI18n()
+  return (
+    <span className="inline-flex items-center rounded-full border border-dashed border-line px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-subtle">
+      {t.achievements.pending}
+    </span>
+  )
+}
+
 export function DraftBadge() {
   return (
     <span className="inline-flex items-center rounded-full border border-dashed border-rose-400/60 bg-rose-500/10 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-rose-600 dark:text-rose-300">
@@ -64,6 +73,7 @@ export default function AchievementCard({ achievement }: { achievement: Achievem
       <div className="flex flex-1 flex-col gap-2 p-4">
         <div className="flex flex-wrap items-center gap-2">
           <LevelBadge level={a.level} />
+          {a.pending && <PendingBadge />}
           {a.draft && <DraftBadge />}
         </div>
         <h3 className="font-display font-bold leading-snug text-fg">{a.title[lang]}</h3>

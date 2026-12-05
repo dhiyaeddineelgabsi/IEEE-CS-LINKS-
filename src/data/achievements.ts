@@ -19,52 +19,58 @@ export interface Achievement {
   eventSlug?: string
   /** Placeholder waiting for real data: only rendered outside production (`__SHOW_DRAFTS__`). */
   draft?: boolean
+  /** Announced but results not out yet: shown with a "coming soon" badge. */
+  pending?: boolean
 }
 
 const L = (fr: string, en: string): Localized => ({ fr, en })
 
-/**
- * Awards and recognitions of the chapter and its members, newest first.
- * TODO(board): replace the drafts below with the real list (title, date, level, proof link, photo).
- */
+/** Awards and recognitions of the chapter and its members (sorted newest first below). */
 const all: Achievement[] = [
   {
-    id: 'draft-techx-2026',
+    id: 'cstam3-tunibot-global-award',
     date: '2026-11',
-    title: L('Exemple · TechX 2026, hackathon de référence', 'Example · TechX 2026, a reference hackathon'),
+    title: L('1re place · CSTAM Book Global Awards, CSTAM 3.0', '1st place · CSTAM Book Global Awards, CSTAM 3.0'),
     description: L(
-      'Brouillon : remplacez ce texte par une vraie distinction (prix, label, classement) avec sa source.',
-      'Draft: replace this text with a real award (prize, label, ranking) and its source.',
+      'CSTAM-TUNIBOT, le robot serveur autonome de l’équipe ConnectENIT, remporte la première place des CSTAM Book Global Awards lors du CSTAM 3.0 à Hammamet.',
+      'CSTAM-TUNIBOT, team ConnectENIT’s autonomous waiter robot, takes first place at the CSTAM Book Global Awards during CSTAM 3.0 in Hammamet.',
     ),
     level: 'national',
-    recipient: L('Le chapitre', 'The chapter'),
-    image: '/events/techx/0030.webp',
-    eventSlug: 'techx-2026',
-    draft: true,
+    recipient: L('Équipe ConnectENIT · CSTAM-TUNIBOT', 'Team ConnectENIT · CSTAM-TUNIBOT'),
+    image: '/projects/tunibot.webp',
   },
   {
-    id: 'draft-ieeextreme',
-    date: '2025-10',
-    title: L('Exemple · Classement IEEEXtreme', 'Example · IEEEXtreme ranking'),
+    id: 'cstam3-olivesoft-top3',
+    date: '2026-11',
+    title: L('Top 3 · Défi OliveSoft, CSTAM 3.0', 'Top 3 · OliveSoft challenge, CSTAM 3.0'),
     description: L(
-      'Brouillon : rang mondial / national d’une équipe du chapitre au concours IEEEXtreme.',
-      'Draft: world / national rank of a chapter team at the IEEEXtreme contest.',
+      'OliveBranch, la plateforme de veille d’appels d’offres de l’équipe Integrale IT, se classe parmi les trois meilleurs projets du défi OliveSoft.',
+      'OliveBranch, team Integrale IT’s tender intelligence platform, ranks among the top three projects of the OliveSoft challenge.',
+    ),
+    level: 'national',
+    recipient: L('Équipe Integrale IT · OliveBranch', 'Team Integrale IT · OliveBranch'),
+    image: '/projects/olivebranch.webp',
+  },
+  {
+    id: 'cstam3-non-technical-top3',
+    date: '2026-11',
+    title: L('Top 3 · Défi non technique, CSTAM 3.0', 'Top 3 · Non-technical challenge, CSTAM 3.0'),
+    description: L(
+      'Le chapitre se classe dans le top 3 du défi non technique du CSTAM 3.0, l’assemblée annuelle de l’IEEE Computer Society Tunisie.',
+      'The chapter ranks in the top 3 of the CSTAM 3.0 non-technical challenge, the annual meeting of the IEEE Computer Society Tunisia.',
+    ),
+    level: 'national',
+  },
+  {
+    id: 'ieeextreme-20',
+    date: '2026-10',
+    title: L('Classements IEEEXtreme 20.0', 'IEEEXtreme 20.0 rankings'),
+    description: L(
+      'Les classements des équipes du chapitre seront ajoutés dès la publication des résultats officiels.',
+      'The chapter teams’ rankings will be added as soon as the official results are published.',
     ),
     level: 'international',
-    recipient: L('Équipe du chapitre', 'Chapter team'),
-    draft: true,
-  },
-  {
-    id: 'draft-chapter-award',
-    date: '2025-03',
-    title: L('Exemple · Prix du meilleur chapitre', 'Example · Best chapter award'),
-    description: L(
-      'Brouillon : distinction reçue de la section IEEE Tunisie ou de la Computer Society.',
-      'Draft: recognition received from the IEEE Tunisia Section or the Computer Society.',
-    ),
-    level: 'regional',
-    recipient: L('Le chapitre', 'The chapter'),
-    draft: true,
+    pending: true,
   },
 ]
 

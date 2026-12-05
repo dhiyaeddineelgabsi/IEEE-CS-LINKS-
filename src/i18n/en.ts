@@ -304,6 +304,7 @@ const en: Dictionary = {
     proof: 'View source',
     event: 'Event',
     empty: 'The chapter’s achievements are coming soon.',
+    pending: 'Results coming soon',
     levels: {
       local: 'Local',
       national: 'National',

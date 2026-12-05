@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { FaExternalLinkAlt, FaTrophy } from 'react-icons/fa'
 import Seo from '../components/Seo'
 import Reveal from '../components/Reveal'
-import { DraftBadge, LevelBadge, achievementDate } from '../components/AchievementCard'
+import { DraftBadge, LevelBadge, PendingBadge, achievementDate } from '../components/AchievementCard'
 import { achievements } from '../data/achievements'
 import { findEvent, hasDetail } from '../data/events'
 import { useInView } from '../hooks/useInView'
@@ -55,6 +55,7 @@ export default function Achievements() {
                       <div className="flex flex-col gap-2 p-5">
                         <div className="flex flex-wrap items-center gap-2">
                           <LevelBadge level={a.level} />
+                          {a.pending && <PendingBadge />}
                           {a.draft && <DraftBadge />}
                         </div>
                         <h2 className="font-display text-lg font-bold leading-snug text-fg">{a.title[lang]}</h2>
