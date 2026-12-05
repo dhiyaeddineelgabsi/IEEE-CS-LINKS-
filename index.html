@@ -12,11 +12,10 @@
           document.documentElement.classList.add('dark');
         }
       } catch (e) {}
-      // Launch intro: home page, first visit of the session, motion allowed.
+      // Launch intro: every full load of the home page, motion allowed.
       try {
         if (
           /^\/((fr|en)\/?)?$/.test(location.pathname) &&
-          !sessionStorage.getItem('intro-seen') &&
           !matchMedia('(prefers-reduced-motion: reduce)').matches
         ) {
           document.documentElement.classList.add('intro');
