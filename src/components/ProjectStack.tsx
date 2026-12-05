@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { projects } from '../data/projects'
 import { useI18n } from '../i18n'
+import ProjectFolder from './ProjectFolder'
 
 const face =
   'absolute inset-x-0 aspect-[2/1] overflow-hidden rounded-sm bg-[#04070e] [backface-visibility:hidden]'
@@ -16,6 +17,7 @@ const face =
 export default function ProjectStack() {
   const { lang } = useI18n()
   const listRef = useRef<HTMLUListElement>(null)
+  const [open, setOpen] = useState<{ index: number; origin: HTMLElement } | null>(null)
 
   useEffect(() => {
     const list = listRef.current
@@ -53,10 +55,15 @@ export default function ProjectStack() {
   return (
     <div className="@container mx-auto w-full max-w-2xl">
       <ul ref={listRef} className="[perspective:80cqw]">
-        {projects.map((project) => (
+        {projects.map((project, index) => (
           <li key={project.id} className="relative flex h-[calc(2.5rem+26cqw)] items-center [transform-style:preserve-3d]">
             <a
               href={`#${project.id}`}
+              onClick={(e) => {
+                if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+                e.preventDefault()
+                setOpen({ index, origin: e.currentTarget })
+              }}
               className="group relative block w-full rounded-sm [transform-style:preserve-3d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
             >
               {/* top face: seen when the slab is below eye level */}
@@ -82,6 +89,16 @@ export default function ProjectStack() {
           </li>
         ))}
       </ul>
+      {open && (
+        <ProjectFolder
+          key={projects[open.index].id}
+          project={projects[open.index]}
+          index={open.index}
+          total={projects.length}
+          origin={open.origin}
+          onClosed={() => setOpen(null)}
+        />
+      )}
     </div>
   )
 }

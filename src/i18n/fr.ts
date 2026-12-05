@@ -275,6 +275,7 @@ const fr = {
     code: 'Code',
     demo: 'Démo',
     slides: 'Présentation',
+    close: 'Fermer le projet',
   },
   sponsors: {
     title: 'Nos sponsors',

@@ -276,6 +276,7 @@ const en: Dictionary = {
     code: 'Code',
     demo: 'Demo',
     slides: 'Presentation',
+    close: 'Close the project',
   },
   sponsors: {
     title: 'Our sponsors',
