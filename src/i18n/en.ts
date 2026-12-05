@@ -305,6 +305,13 @@ const en: Dictionary = {
     event: 'Event',
     empty: 'The chapter’s achievements are coming soon.',
     pending: 'Results coming soon',
+    kicker: 'Milestones of the chapter',
+    headline: ['Awards', '& Honors'],
+    by: 'Awarded to',
+    certificate: 'Official recognition earned by members of the IEEE Computer Society ENIT Student Chapter.',
+    visit: 'Visit',
+    seeProject: 'See the project',
+    show: 'Show achievement {n}',
     levels: {
       local: 'Local',
       national: 'National',

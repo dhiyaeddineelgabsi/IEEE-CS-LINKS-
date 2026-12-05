@@ -303,6 +303,13 @@ const fr = {
     event: 'Événement',
     empty: 'Les distinctions du chapitre arrivent bientôt.',
     pending: 'Résultats à venir',
+    kicker: 'Les jalons du chapitre',
+    headline: ['Prix', '& Distinctions'],
+    by: 'Décerné à',
+    certificate: 'Distinction officielle obtenue par des membres du chapitre étudiant IEEE Computer Society ENIT.',
+    visit: 'Visiter',
+    seeProject: 'Voir le projet',
+    show: 'Afficher la distinction {n}',
     levels: {
       local: 'Local',
       national: 'National',
