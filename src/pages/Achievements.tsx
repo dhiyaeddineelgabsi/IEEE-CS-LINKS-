@@ -44,7 +44,7 @@ export default function Achievements() {
                     <p className="font-mono text-xs uppercase tracking-widest text-subtle">
                       {achievementDate(a.date, lang)}
                     </p>
-                    <article className="mt-2 overflow-hidden rounded-2xl border border-line bg-surface text-left shadow-sm transition-all duration-300 hover:border-cs-orange/60 hover:shadow-xl">
+                    <article className="mt-2 overflow-hidden frame frame-hover text-left">
                       {a.image ? (
                         <img src={a.image} alt="" loading="lazy" width={800} height={400} className="aspect-[2/1] w-full object-cover" />
                       ) : (

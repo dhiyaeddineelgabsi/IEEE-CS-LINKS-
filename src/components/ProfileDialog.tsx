@@ -81,7 +81,7 @@ export default function ProfileDialog({
         aria-modal="true"
         aria-labelledby="profile-name"
         onClick={(e) => e.stopPropagation()}
-        className="relative grid w-full max-w-3xl items-center gap-8 rounded-3xl border border-line bg-page p-6 pt-12 shadow-2xl sm:p-10 md:grid-cols-[17rem_minmax(0,1fr)]"
+        className="relative grid w-full max-w-3xl items-center gap-8 rounded-2xl border border-line bg-page p-6 pt-12 shadow-2xl sm:p-10 md:grid-cols-[17rem_minmax(0,1fr)]"
       >
         <button
           ref={closeBtn}

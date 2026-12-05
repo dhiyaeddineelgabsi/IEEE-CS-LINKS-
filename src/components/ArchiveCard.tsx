@@ -24,7 +24,7 @@ export default function ArchiveCard({ event }: { event: EventItem }) {
     <EventLinkWrapper event={event} className="group block h-full [perspective:1200px] focus-visible:outline-none">
       <span className="grid h-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] [transform-style:preserve-3d] [@media(hover:hover)]:group-hover:[transform:rotateY(180deg)] [@media(hover:hover)]:group-focus-visible:[transform:rotateY(180deg)]">
         {/* Front */}
-        <span className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-2.5 shadow-sm [backface-visibility:hidden] [grid-area:1/1]">
+        <span className="flex flex-col gap-3 frame p-2.5 [backface-visibility:hidden] [grid-area:1/1]">
           <span className="relative block aspect-[4/5] overflow-hidden rounded-xl bg-[#071a2b]">
             {event.image ? (
               <img src={event.image} alt="" loading="lazy" width={400} height={500} className="h-full w-full object-cover" />

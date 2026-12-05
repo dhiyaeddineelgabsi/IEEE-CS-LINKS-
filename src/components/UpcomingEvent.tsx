@@ -42,7 +42,7 @@ export default function UpcomingEvent() {
 
       <div className="relative">
       {nextEvent?.image && live && (
-        <img src={nextEvent.image} alt="" width={1600} height={900} className="absolute inset-0 h-full w-full rounded-3xl object-cover opacity-20 [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_75%)]" />
+        <img src={nextEvent.image} alt="" width={1600} height={900} className="absolute inset-0 h-full w-full rounded-2xl object-cover opacity-20 [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_75%)]" />
       )}
       <GoldBeam topWidth="2.5rem" className="absolute -top-2 bottom-[34%] left-1/2 w-[min(40rem,95%)] -translate-x-1/2" />
 

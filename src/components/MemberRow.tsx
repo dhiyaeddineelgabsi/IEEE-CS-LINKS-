@@ -100,7 +100,7 @@ export default function MemberRow({
     >
       <FlipCard member={member} className={`z-10 w-44 shrink-0 sm:w-52 ${right ? 'rotate-2 sm:-ml-10' : '-rotate-2 sm:-mr-10'}`} />
 
-      <div className="relative w-full overflow-hidden rounded-3xl border border-line bg-surface shadow-sm">
+      <div className="relative w-full overflow-hidden frame">
         <img
           src={member.photo}
           alt=""
