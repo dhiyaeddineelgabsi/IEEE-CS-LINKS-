@@ -3,7 +3,6 @@ import Seo from '../components/Seo'
 import SectionTitle from '../components/SectionTitle'
 import Reveal from '../components/Reveal'
 import MemberRow from '../components/MemberRow'
-import RoundTable from '../components/RoundTable'
 import ProfileDialog from '../components/ProfileDialog'
 import { boards, type TeamMember } from '../data/team'
 import { useI18n } from '../i18n'
@@ -96,12 +95,8 @@ export default function Team() {
       <header className="flex flex-col items-center gap-6 text-center">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-brand">{t.team.eyebrow}</p>
-          <h1 className="sr-only">{t.team.title}</h1>
+          <h1 className="mt-3 font-display text-3xl font-extrabold text-fg sm:text-4xl">{t.team.title}</h1>
           <p className="mx-auto mt-3 max-w-xl text-sm text-muted sm:text-base">{t.team.lead}</p>
-        </div>
-        <div className="w-full">
-          <RoundTable members={board.members} mandate={board.mandate} onOpen={openProfile} />
-          <p className="mt-3 text-center text-xs text-subtle">{t.team.tableHint}</p>
         </div>
       </header>
 

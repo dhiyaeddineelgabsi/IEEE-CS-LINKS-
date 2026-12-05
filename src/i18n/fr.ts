@@ -68,6 +68,7 @@ const fr = {
     resources: 'Ressources partagées',
   },
   pillars: {
+    watermark: 'Piliers',
     learn: {
       title: 'Apprendre',
       text: 'Des workshops techniques, de Git au Competitive Programming, avec supports et replays disponibles en ligne.',
@@ -140,7 +141,7 @@ const fr = {
     title: 'Le bureau',
     intro: 'Les officiers du chapitre pour le mandat',
     eyebrow: '// Équipage',
-    lead: 'Les étudiants qui font vivre le chapitre. Cliquez sur un badge pour découvrir le profil et retrouver chaque membre sur GitHub et LinkedIn.',
+    lead: 'Les étudiants qui font vivre le chapitre. Retournez une carte pour découvrir le côté fun de chacun, et retrouvez-les sur GitHub et LinkedIn.',
     mandates: 'Mandats',
     mandateLabel: 'Mandat',
     officers: 'Bureau exécutif',

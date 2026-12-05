@@ -69,6 +69,7 @@ const en: Dictionary = {
     resources: 'Shared resources',
   },
   pillars: {
+    watermark: 'Pillars',
     learn: {
       title: 'Learn',
       text: 'Technical workshops, from Git to Competitive Programming, with slides and replays available online.',
@@ -141,7 +142,7 @@ const en: Dictionary = {
     title: 'The board',
     intro: 'The chapter officers for the mandate',
     eyebrow: '// Crew',
-    lead: 'The students who keep the chapter running. Click a badge to see the profile and find each member on GitHub and LinkedIn.',
+    lead: 'The students who keep the chapter running. Flip a card to see each member’s fun side, and find them on GitHub and LinkedIn.',
     mandates: 'Mandates',
     mandateLabel: 'Mandate',
     officers: 'Executive board',
