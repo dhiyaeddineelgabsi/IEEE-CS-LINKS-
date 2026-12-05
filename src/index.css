@@ -181,9 +181,6 @@ body {
 .lightbox-in { animation: lb-fade 0.2s ease both; }
 .lightbox-img { animation: lb-zoom 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
-@keyframes station-dash { to { stroke-dashoffset: -80; } }
-.station-dash { animation: station-dash 12s linear infinite; }
-
 /* ---- Team badges ---- */
 .badge-strap {
   background: repeating-linear-gradient(180deg, #00629b 0 10px, #faa41a 10px 14px);

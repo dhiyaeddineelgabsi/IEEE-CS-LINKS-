@@ -141,7 +141,7 @@ export default function Hero() {
       )}
 
       <a
-        href={`/${lang}#station-heading`}
+        href={`/${lang}#about-heading`}
         aria-label={t.hero.scroll}
         className="scroll-cue absolute bottom-24 left-1/2 z-10 flex h-8 w-5 -translate-x-1/2 justify-center rounded-full border border-white/50 pt-1.5 sm:bottom-28"
       >
