@@ -34,7 +34,17 @@ export default function Workshops() {
 
       {/* This mandate: one exhibition box per workshop or series */}
       <section aria-labelledby="mandate-workshops" className="flex flex-col gap-6">
-        <SectionTitle id="mandate-workshops" intro={t.workshops.mandateIntro}>
+        <SectionTitle
+          id="mandate-workshops"
+          intro={
+            <>
+              {t.workshops.mandateIntro}{' '}
+              <span className="font-bold text-[#ff8a00] [text-shadow:0_0_6px_rgba(255,138,0,0.55),0_0_16px_rgba(255,110,0,0.35)] dark:text-[#ffa31a] dark:[text-shadow:0_0_8px_rgba(255,150,30,0.8),0_0_22px_rgba(255,120,0,0.5)]">
+                {t.workshops.openHint}
+              </span>
+            </>
+          }
+        >
           {t.workshops.mandate.replace('{year}', String(mandate))}
         </SectionTitle>
         <ul className="grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
