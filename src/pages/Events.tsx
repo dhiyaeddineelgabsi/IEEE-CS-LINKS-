@@ -1,15 +1,16 @@
 import { useCallback, useDeferredValue, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import EventRow from "../components/EventRow";
+import ArchiveCard from "../components/ArchiveCard";
 import EventsArc from "../components/EventsArc";
 import EventBeam from "../components/EventBeam";
 import EventSpotlight from "../components/EventSpotlight";
 import UpcomingEvent from "../components/UpcomingEvent";
-import Reveal from "../components/Reveal";
 import Seo from '../components/Seo'
 import SectionTitle from "../components/SectionTitle";
 import Tesseract from "../components/Tesseract";
 import { eventYears, sortedEvents, type EventCategory } from "../data/events";
+import { mandateStart } from "../data/site";
+import { mandate } from "../data/team";
 import { useI18n } from "../i18n";
 
 const categories: EventCategory[] = [
@@ -22,15 +23,14 @@ const categories: EventCategory[] = [
   "external",
 ];
 
-const chip = (active: boolean) =>
-  `rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors duration-200 ${
-    active
-      ? "border-cs-orange bg-cs-orange text-slate-900"
-      : "border-line bg-surface text-muted hover:border-cs-orange hover:text-fg"
-  }`;
+const field =
+  "rounded-full border border-line bg-surface px-4 py-2.5 text-sm text-fg placeholder:text-subtle focus:border-cs-orange focus:outline-none";
 
-/** Events with a real photo (not a Meet capture), newest first: the arc's cards. */
-const photoEvents = sortedEvents.filter((ev) => ev.image && !ev.imageIsScreenshot);
+/** Archive cards shown at first, and added by each "show more". */
+const PAGE = 16;
+
+/** This mandate's events with a real photo (not a Meet capture), newest first: the arc's cards. */
+const photoEvents = sortedEvents.filter((ev) => ev.date >= mandateStart && ev.image && !ev.imageIsScreenshot);
 
 const yearsAsc = [...eventYears].reverse();
 const perYear = Object.fromEntries(
@@ -75,14 +75,10 @@ export default function Events() {
     [year, category, q],
   );
 
-  const byYear = useMemo(() => {
-    const groups = new Map<string, typeof filtered>();
-    for (const ev of filtered) {
-      const y = ev.date.slice(0, 4);
-      groups.set(y, [...(groups.get(y) ?? []), ev]);
-    }
-    return [...groups.entries()];
-  }, [filtered]);
+  // "Show more" resets whenever the filters change.
+  const filterKey = `${year}|${category}|${q}`;
+  const [shown, setShown] = useState({ key: filterKey, n: PAGE });
+  const visible = shown.key === filterKey ? shown.n : PAGE;
 
   return (
     <div className="flex flex-col gap-12 sm:gap-16">
@@ -94,10 +90,10 @@ export default function Events() {
 
       <UpcomingEvent />
 
-      {/* Past events: the curved wall, with light falling from the centred card onto its details */}
+      {/* This mandate's events: the curved wall, with light falling from the centred card onto its details */}
       <section aria-labelledby="past-heading" className="flex flex-col gap-6">
         <SectionTitle id="past-heading" intro={t.events.pastIntro}>
-          {t.events.past}
+          {t.events.past.replace("{year}", String(mandate))}
         </SectionTitle>
         <p className="-mt-2 font-mono text-[11px] uppercase tracking-[0.25em] text-subtle">{t.events.browse}</p>
         <EventBeam pick={photoEvents[pick].slug}>
@@ -113,7 +109,7 @@ export default function Events() {
         </div>
       </section>
 
-      {/* Archive: a tesseract where every beam is a year, doubling as the year filter */}
+      {/* Archive: tesseract year picker, filter toolbar, then a grid of event cards */}
       <section aria-labelledby="archive-heading" className="flex flex-col gap-6">
         <SectionTitle id="archive-heading" intro={t.events.archiveIntro}>
           {t.events.archive}
@@ -129,52 +125,73 @@ export default function Events() {
           hint={null}
         />
 
-        <div className="flex flex-col gap-3">
+        {/* Filters: search, type and year in one row, like a toolbar */}
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             aria-label={t.events.search}
             placeholder={t.events.searchPlaceholder}
-            className="w-full rounded-full border border-line bg-surface px-4 py-2.5 text-sm text-fg placeholder:text-subtle focus:border-cs-orange focus:outline-none"
+            className={`${field} min-w-0 flex-1`}
           />
-          <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t.events.category}>
-            <button type="button" aria-pressed={!category} onClick={() => set("category", "")} className={chip(!category)}>
-              {t.events.all}
-            </button>
-            {categories.map((c) => (
-              <button key={c} type="button" aria-pressed={category === c} onClick={() => set("category", c)} className={chip(category === c)}>
-                {t.events.categories[c]}
-              </button>
-            ))}
-          </div>
-          <p className="text-xs text-subtle" aria-live="polite">
-            {filtered.length} {t.events.count}
-            {year && ` · ${year}`}
-          </p>
-        </div>
-
-        {byYear.length === 0 && <p className="text-center text-sm text-muted">{t.events.noResults}</p>}
-
-        {byYear.map(([y, list]) => (
-          <Reveal key={y}>
-            <section aria-labelledby={`year-${y}`} className="grid gap-4 md:grid-cols-[8rem_1fr]">
-              <h3
-                id={`year-${y}`}
-                className="font-display text-4xl font-extrabold tracking-tight text-fg/15 md:sticky md:top-28 md:self-start md:text-5xl dark:text-white/20"
+          <div className="flex min-w-0 flex-wrap gap-3 sm:flex-nowrap">
+            <select value={category} onChange={(e) => set("category", e.target.value)} aria-label={t.events.category} className={`${field} min-w-0 flex-1 sm:w-auto sm:flex-none`}>
+              <option value="">{t.events.allTypes}</option>
+              {categories.map((c) => (
+                <option key={c} value={c}>
+                  {t.events.categories[c]}
+                </option>
+              ))}
+            </select>
+            <select value={year} onChange={(e) => pickYear(e.target.value)} aria-label={t.events.year} className={`${field} min-w-0 flex-1 sm:w-auto sm:flex-none`}>
+              <option value="">{t.events.allYears}</option>
+              {eventYears.map((y) => (
+                <option key={y} value={y}>
+                  {y}
+                </option>
+              ))}
+            </select>
+            {(year || category || query) && (
+              <button
+                type="button"
+                onClick={() => {
+                  setQuery("");
+                  setParams(new URLSearchParams(), { replace: true });
+                }}
+                className="shrink-0 rounded-full border border-cs-orange/70 px-4 py-2 text-sm font-semibold text-fg transition-colors hover:bg-cs-orange hover:text-slate-900"
               >
-                {y}
-              </h3>
-              <ul className="flex flex-col gap-2.5">
-                {list.map((ev) => (
-                  <li key={ev.slug}>
-                    <EventRow event={ev} />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          </Reveal>
-        ))}
+                {t.events.clear}
+              </button>
+            )}
+          </div>
+        </div>
+        <p className="-mt-2 text-xs text-subtle" aria-live="polite">
+          {filtered.length} {t.events.count}
+          {year && ` · ${year}`}
+        </p>
+
+        {filtered.length === 0 ? (
+          <p className="py-10 text-center text-sm text-muted">{t.events.noResults}</p>
+        ) : (
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
+            {filtered.slice(0, visible).map((ev) => (
+              <li key={ev.slug}>
+                <ArchiveCard event={ev} />
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {visible < filtered.length && (
+          <button
+            type="button"
+            onClick={() => setShown({ key: filterKey, n: visible + PAGE })}
+            className="mx-auto rounded-full border border-line px-6 py-2.5 font-display text-sm font-bold text-fg transition-colors hover:border-cs-orange hover:text-cs-orange"
+          >
+            {t.events.showMore} <span className="text-subtle">({filtered.length - visible})</span>
+          </button>
+        )}
       </section>
     </div>
   );
