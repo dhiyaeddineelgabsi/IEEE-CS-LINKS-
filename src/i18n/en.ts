@@ -283,6 +283,8 @@ const en: Dictionary = {
       text: 'Tell us about it: we help members turn their ideas into real projects, from the first sketch to the demo.',
       cta: 'Contact us',
       to: 'To',
+      stamp: 'Ready to send',
+      addressee: 'To: IEEE CS ENIT',
       copy: 'Copy the address',
       copied: 'Address copied',
       with: 'Write with',
