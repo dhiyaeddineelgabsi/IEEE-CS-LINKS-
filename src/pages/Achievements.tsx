@@ -91,7 +91,7 @@ export default function Achievements() {
                           </div>
                           <h2 className="font-display text-lg font-bold leading-snug text-fg">{a.title[lang]}</h2>
                           {a.recipient && <p className="text-xs font-semibold text-brand">{a.recipient[lang]}</p>}
-                          <p className="text-sm leading-relaxed text-muted">{a.description[lang]}</p>
+                          {a.description && <p className="text-sm leading-relaxed text-muted">{a.description[lang]}</p>}
                           <div className="flex flex-wrap gap-4 pt-1 text-xs font-semibold">
                             {event && hasDetail(event) && (
                               <Link to={path(`/events/${event.slug}`)} className="text-brand hover:underline">

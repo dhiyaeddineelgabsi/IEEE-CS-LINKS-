@@ -15,7 +15,8 @@ export interface Achievement {
   /** ISO date (or `YYYY-MM`) of the award. */
   date: string
   title: Localized
-  description: Localized
+  /** Optional one-liner, only when the title and recipient don't say enough. */
+  description?: Localized
   level: AchievementLevel
   /** Certificate card on the achievements page: the distinction ("1st place"), what won it, who awarded it, card colour. */
   award?: Localized
@@ -51,10 +52,6 @@ const all: Achievement[] = [
     id: 'cstam3-tunibot-global-award',
     date: '2026-11-15',
     title: L('Première place aux CSTAM Book Global Awards', 'First place in the CSTAM Book Global Awards'),
-    description: L(
-      'CSTAM-TUNIBOT, le robot serveur autonome de l’équipe ConnectENIT, remporte la première place des CSTAM Book Global Awards, décernés par le CSTAM 3.0 en collaboration avec ABBK à Yasmine Hammamet.',
-      'CSTAM-TUNIBOT, team ConnectENIT’s autonomous waiter robot, takes first place in the CSTAM Book Global Awards, presented by CSTAM 3.0 in collaboration with ABBK in Yasmine Hammamet.',
-    ),
     level: 'national',
     recipient: L('Équipe ConnectENIT · CSTAM-TUNIBOT', 'Team ConnectENIT · CSTAM-TUNIBOT'),
     image: '/achievements/cstam3-tunibot-pitch.webp',
@@ -89,10 +86,7 @@ const all: Achievement[] = [
     id: 'cstam3-olivesoft-top3',
     date: '2026-11',
     title: L('Top 3 · Défi OliveSoft, CSTAM 3.0', 'Top 3 · OliveSoft challenge, CSTAM 3.0'),
-    description: L(
-      'OliveBranch, la plateforme de veille d’appels d’offres de l’équipe Integrale IT, se classe parmi les trois meilleurs projets du défi OliveSoft.',
-      'OliveBranch, team Integrale IT’s tender intelligence platform, ranks among the top three projects of the OliveSoft challenge.',
-    ),
+    description: L('Plateforme de veille d’appels d’offres.', 'Tender intelligence platform.'),
     level: 'national',
     recipient: L('Équipe Integrale IT · OliveBranch', 'Team Integrale IT · OliveBranch'),
     image: '/achievements/cstam3-olivebranch-team.webp',
@@ -121,10 +115,6 @@ const all: Achievement[] = [
     id: 'cstam3-non-technical-top3',
     date: '2026-11',
     title: L('Top 3 · Défi non technique, CSTAM 3.0', 'Top 3 · Non-technical challenge, CSTAM 3.0'),
-    description: L(
-      'Le chapitre se classe dans le top 3 du défi non technique du CSTAM 3.0, l’assemblée annuelle de l’IEEE Computer Society Tunisie.',
-      'The chapter ranks in the top 3 of the CSTAM 3.0 non-technical challenge, the annual meeting of the IEEE Computer Society Tunisia.',
-    ),
     level: 'national',
     recipient: L('Le chapitre', 'The chapter'),
     image: '/achievements/cstam3-non-technical-stage.webp',
@@ -141,10 +131,7 @@ const all: Achievement[] = [
       'Chapitre du mois IEEE CS Région 8 · février 2025',
       'IEEE CS Region 8 Chapter of the Month · February 2025',
     ),
-    description: L(
-      'L’IEEE Computer Society Région 8 (Europe, Moyen-Orient et Afrique) désigne le chapitre « chapitre du mois » de février 2025, une distinction rappelée au TSYP 13 parmi les prix internationaux des unités de la section IEEE Tunisie.',
-      'The IEEE Computer Society Region 8 (Europe, Middle East & Africa) names the chapter its chapter of the month for February 2025, a recognition featured at TSYP 13 among the international awards of IEEE Tunisia Section units.',
-    ),
+    description: L('Distinction mise à l’honneur au TSYP 13.', 'Featured at TSYP 13.'),
     level: 'regional',
     recipient: L('Le chapitre', 'The chapter'),
     image: '/achievements/chapter-of-the-month-2025-02.webp',
@@ -177,10 +164,7 @@ const all: Achievement[] = [
     id: 'ieeextreme-20',
     date: '2026-10',
     title: L('Classements IEEEXtreme 20.0', 'IEEEXtreme 20.0 rankings'),
-    description: L(
-      'Les classements des équipes du chapitre seront ajoutés dès la publication des résultats officiels.',
-      'The chapter teams’ rankings will be added as soon as the official results are published.',
-    ),
+    description: L('Classements dès la publication des résultats.', 'Rankings coming with the official results.'),
     level: 'international',
     pending: true,
     award: L('Classement', 'Ranking'),
