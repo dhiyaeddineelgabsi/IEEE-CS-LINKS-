@@ -282,6 +282,8 @@ const fr = {
       text: 'Parlez-nous-en : nous aidons les membres à transformer leurs idées en vrais projets, de la première esquisse à la démo.',
       cta: 'Contactez-nous',
       to: 'À',
+      stamp: 'Prêt à envoyer',
+      addressee: 'À : IEEE CS ENIT',
       copy: 'Copier l’adresse',
       copied: 'Adresse copiée',
       with: 'Écrire avec',

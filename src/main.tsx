@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom'
 import '@fontsource-variable/inter'
 import '@fontsource-variable/montserrat'
 import '@fontsource/allura/latin-400.css'
+import '@fontsource-variable/caveat'
 import './index.css'
 import App from './App.tsx'
 
