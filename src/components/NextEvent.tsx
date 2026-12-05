@@ -14,7 +14,7 @@ function useRemaining(target: number) {
   return Math.max(0, target - now)
 }
 
-function Countdown({ ms }: { ms: number }) {
+export function Countdown({ ms }: { ms: number }) {
   const { t } = useI18n()
   const s = Math.floor(ms / 1000)
   const parts = [
