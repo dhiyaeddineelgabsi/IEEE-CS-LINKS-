@@ -5,25 +5,22 @@ import { useI18n } from '../i18n'
 import SectionTitle from './SectionTitle'
 
 /**
- * One logo tile. Every logo is a single-colour mark painted in the current text
- * colour, so the whole wall reads as one set in light and dark mode; it turns
- * IEEE blue on hover.
+ * One logo tile, in the logo's real colours. Every tile is the same light plate
+ * (white, or a soft grey in dark mode) so the colours stay true and readable.
  */
 function LogoCell({ sponsor }: { sponsor: Sponsor }) {
-  const cell = 'group flex h-28 items-center justify-center bg-surface p-6 text-subtle transition-colors duration-300 hover:bg-surface-2 hover:text-brand'
+  const cell = 'group flex h-28 items-center justify-center bg-white p-6 transition-colors duration-300 hover:bg-[#f1f7fc] dark:bg-[#e8edf3] dark:hover:bg-white'
   // Wide logos fill the width, tall ones the height, so they carry similar visual weight
   const wide = sponsor.width / sponsor.height > 2
   const mark = (
-    <span
-      role="img"
-      aria-label={sponsor.name}
-      style={{
-        aspectRatio: `${sponsor.width} / ${sponsor.height}`,
-        maskImage: `url(${sponsor.logo})`,
-        WebkitMaskImage: `url(${sponsor.logo})`,
-      }}
-      className={`block bg-current [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain] transition-transform duration-300 group-hover:scale-105 ${
-        wide ? 'w-full max-w-[9.5rem]' : 'h-full max-h-16'
+    <img
+      src={sponsor.logo}
+      alt={sponsor.name}
+      loading="lazy"
+      width={sponsor.width}
+      height={sponsor.height}
+      className={`object-contain transition-transform duration-300 group-hover:scale-105 ${
+        wide ? 'h-auto w-full max-w-[9.5rem]' : 'h-full max-h-16 w-auto'
       }`}
     />
   )
@@ -43,7 +40,7 @@ function LogoCell({ sponsor }: { sponsor: Sponsor }) {
 
 /**
  * Sponsors and IEEE support under a "Trusted by partners and the industry"
- * line, in one joined wall of single-colour logos closed by a "become a partner" cell.
+ * line, in one joined wall of logos on matching tiles, closed by a "become a partner" cell.
  */
 export default function Sponsors() {
   const { t } = useI18n()
@@ -72,10 +69,10 @@ export default function Sponsors() {
               href={linkedin.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex h-28 flex-col items-center justify-center gap-1 bg-surface p-5 text-center transition-colors hover:bg-brand-solid"
+              className="group flex h-28 flex-col items-center justify-center gap-1 bg-white p-5 text-center transition-colors hover:bg-brand-solid dark:bg-[#e8edf3]"
             >
-              <span className="font-display text-sm font-extrabold text-fg group-hover:text-white">{t.sponsors.become}</span>
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand group-hover:text-white">
+              <span className="font-display text-sm font-extrabold text-slate-900 group-hover:text-white">{t.sponsors.become}</span>
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-solid group-hover:text-white">
                 {t.sponsors.becomeCta}
                 <FaArrowRight aria-hidden="true" className="h-2.5 w-2.5 transition-transform group-hover:translate-x-0.5" />
               </span>

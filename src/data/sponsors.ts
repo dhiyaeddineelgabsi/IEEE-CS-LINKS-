@@ -1,8 +1,9 @@
 export interface Sponsor {
   name: string
   /**
-   * Single-colour mark under /public/partners: white artwork whose alpha is the
-   * logo, used as a CSS mask so every logo takes the same theme colour.
+   * Logo in its real colours under /public/partners, on a transparent
+   * background (white boxes removed; white-only IEEE logos drawn in IEEE blue)
+   * so every logo sits on the same light tile.
    */
   logo: string
   width: number
@@ -20,8 +21,8 @@ export const sponsors: Sponsor[] = [
   {
     name: 'Centre Culturel et Sportif de la Jeunesse de Ben Arous',
     logo: '/partners/ccsj-ben-arous.webp',
-    width: 212,
-    height: 85,
+    width: 240,
+    height: 240,
   },
 ]
 
@@ -32,5 +33,5 @@ export const ieeeSupporters: Sponsor[] = [
   { name: 'IEEE Young Professionals Tunisia', logo: '/partners/ieee-yp-tunisia.webp', width: 480, height: 104 },
   { name: 'IEEE ENIT Student Branch', logo: '/partners/enit-sb.webp', width: 571, height: 147 },
   { name: 'IEEE Computer Society Tunisia Chapter', logo: '/partners/cs-tunisia-chapter.webp', width: 600, height: 246 },
-  { name: 'IEEE Tunisia Section', logo: '/partners/ieee-tunisia-section.webp', width: 400, height: 211 },
+  { name: 'IEEE Tunisia Section', logo: '/partners/ieee-tunisia-section.webp', width: 401, height: 210 },
 ]
