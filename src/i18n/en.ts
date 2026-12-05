@@ -266,7 +266,7 @@ const en: Dictionary = {
   },
   projects: {
     title: 'Our projects',
-    intro: 'Projects built by chapter members around AI.',
+    intro: 'Projects built by chapter members, from AI to robotics.',
     impact: 'Impact',
     cta: 'See our projects',
     featured: '// Featured project',
@@ -275,6 +275,8 @@ const en: Dictionary = {
     status: { active: 'Ongoing', completed: 'Completed' },
     code: 'Code',
     demo: 'Demo',
+    slides: 'Presentation',
+    close: 'Close the project',
   },
   sponsors: {
     title: 'Our sponsors',

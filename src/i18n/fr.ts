@@ -265,7 +265,7 @@ const fr = {
   },
   projects: {
     title: 'Nos projets',
-    intro: 'Des projets menés par les membres du chapitre autour de l’IA.',
+    intro: 'Des projets menés par les membres du chapitre de l’IA à la robotique.',
     impact: 'Impact',
     cta: 'Voir nos projets',
     featured: '// Projet à la une',
@@ -274,6 +274,8 @@ const fr = {
     status: { active: 'En cours', completed: 'Terminé' },
     code: 'Code',
     demo: 'Démo',
+    slides: 'Présentation',
+    close: 'Fermer le projet',
   },
   sponsors: {
     title: 'Nos sponsors',
