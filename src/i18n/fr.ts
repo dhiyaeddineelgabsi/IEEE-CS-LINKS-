@@ -90,6 +90,11 @@ const fr = {
     details: 'Détails',
   },
   workshops: {
+    mandate: 'Workshops du mandat {year}',
+    mandateIntro: 'Tous les workshops et bootcamps organisés par le bureau actuel. Ouvrez une boîte pour les détails.',
+    sessions: 'sessions',
+    resourcesTitle: 'Supports et ressources',
+    resourcesIntro: 'Les supports de nos sessions, à revoir à votre rythme.',
     title: 'Nos workshops',
     back: 'Workshops',
     kind: 'Workshop',
