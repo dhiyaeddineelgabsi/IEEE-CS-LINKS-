@@ -291,7 +291,7 @@ const en: Dictionary = {
       'Beginners welcome. Our workshops are open to every ENIT student; as an IEEE and Computer Society member, you also get IEEE resources and a worldwide network.',
     cta: 'Join IEEE',
     contact: 'Message us',
-    card: { member: 'Member', holderLabel: 'Member name', holder: 'Your name here', perks: 'Member benefits' },
+    card: { member: 'Member', perks: 'Member benefits' },
     benefits: {
       workshops: { title: 'Workshops and bootcamps', text: 'Hands-on sessions all year round, with the material online.' },
       resources: { title: 'IEEE resources', text: 'Publications, webinars and discounts from IEEE and the Computer Society.' },

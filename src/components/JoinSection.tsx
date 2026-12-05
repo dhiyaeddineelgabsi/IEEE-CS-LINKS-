@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { FaArrowRight } from 'react-icons/fa'
+import { FaArrowRight, FaCheck } from 'react-icons/fa'
 import { socialLinks } from '../data/links'
 import { useInView } from '../hooks/useInView'
 import { useI18n } from '../i18n'
@@ -9,10 +9,9 @@ const EASE = 'ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none'
 
 /**
  * "Become a member": the vertical "Members" strip and the pitch on the left;
- * on the right the benefits as a member pass, a membership card with a
- * perforated stub listing the perks. When the section scrolls into view, the
- * strip grows, the pitch rises, the pass tilts up into place with a sheen
- * across the card, the tear line draws itself and the perks stamp in one by one.
+ * on the right a member badge (the same style as the board's on the Team page)
+ * listing the benefits. When the section scrolls into view, the strip grows,
+ * the pitch rises and the badge drops in on its lanyard and swings to rest.
  */
 export default function JoinSection() {
   const { t } = useI18n()
@@ -72,81 +71,46 @@ export default function JoinSection() {
         </div>
       </div>
 
-      {/* The member pass */}
-      <div className="[perspective:1100px]">
+      {/* The member badge, hanging from a lanyard */}
+      <div className="flex justify-center">
         <div
-          style={at(200)}
-          className={`mx-auto w-full max-w-lg origin-bottom overflow-hidden rounded-3xl border border-line bg-surface shadow-[0_24px_60px_rgba(0,30,55,0.22)] transition-[opacity,transform] duration-[1000ms] ${EASE} ${
-            seen ? 'opacity-100 [transform:none]' : 'opacity-0 [transform:rotateX(38deg)_translateY(40px)]'
-          }`}
+          style={{ transformOrigin: '50% 0' }}
+          className={`flex w-full max-w-sm flex-col items-center motion-reduce:animate-none ${seen ? 'badge-swing' : 'opacity-0'}`}
         >
-          {/* Card */}
-          <div className="relative overflow-hidden bg-gradient-to-br from-[#0a74b8] via-brand-solid to-[#002a45] p-5 text-white sm:p-6">
-            <span aria-hidden="true" className="absolute inset-0 opacity-15 [background-image:radial-gradient(circle,rgba(255,255,255,0.7)_1px,transparent_1px)] [background-size:14px_14px]" />
-            <span aria-hidden="true" className="absolute -right-10 -top-16 h-48 w-48 rounded-full bg-cs-orange/25 blur-3xl" />
-            {/* Sheen sweeping across once the pass lands */}
-            <span
-              aria-hidden="true"
-              style={at(1000)}
-              className={`pointer-events-none absolute inset-y-0 left-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-[1100ms] ease-out motion-reduce:hidden ${
-                seen ? 'translate-x-[400%]' : '-translate-x-[150%]'
-              }`}
-            />
-            <div className="relative flex items-start justify-between gap-4">
-              <img src="/cs-logo-white.png" alt="" width={820} height={307} loading="lazy" className="h-auto w-28 sm:w-32" />
-              <span className="rounded-full border border-white/30 bg-white/10 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.25em]">
+          <span aria-hidden="true" className="badge-strap h-14 w-7" />
+          <span aria-hidden="true" className="-mt-1 h-5 w-12 rounded-md bg-gradient-to-b from-slate-300 to-slate-500 shadow ring-1 ring-black/20" />
+          <div className="relative -mt-1 w-full overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_24px_60px_rgba(0,30,55,0.22)]">
+            <span aria-hidden="true" className="absolute left-1/2 top-2 z-10 h-1.5 w-10 -translate-x-1/2 rounded-full bg-black/25 ring-1 ring-white/30" />
+            <div className="relative flex items-center justify-between bg-gradient-to-r from-[#002a45] via-brand-solid to-[#00497a] px-5 pb-3.5 pt-7 text-white">
+              <img src="/cs-logo-white.png" alt="" width={820} height={307} loading="lazy" className="h-7 w-auto" />
+              <span className="rounded-full bg-cs-orange px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-slate-900">
                 {t.join.card.member}
               </span>
+              <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-0.5 bg-cs-orange" />
             </div>
-            <div className="relative mt-6 flex items-end justify-between gap-4">
-              <div>
-                <span aria-hidden="true" className="block h-7 w-10 rounded-md bg-gradient-to-br from-[#ffe08a] via-[#faa41a] to-[#c97a00] shadow-inner" />
-                <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.3em] text-white/60">{t.join.card.holderLabel}</p>
-                <p className="font-mono text-base font-bold uppercase tracking-[0.15em] sm:text-lg">{t.join.card.holder}</p>
-              </div>
-              <p className="text-right font-mono text-[10px] uppercase leading-relaxed tracking-[0.2em] text-white/60">
-                IEEE CS
-                <br />
-                ENIT SBC
-              </p>
-            </div>
-          </div>
 
-          {/* Tear line: notches on both sides, a dashed line drawn across */}
-          <div aria-hidden="true" className="relative h-5">
-            <span className="absolute -left-2.5 top-0 h-5 w-5 rounded-full border border-line bg-page" />
-            <span className="absolute -right-2.5 top-0 h-5 w-5 rounded-full border border-line bg-page" />
+            <div className="px-5 py-5">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-warn">{t.join.card.perks}</p>
+              <ul className="mt-3 flex flex-col gap-3">
+                {perks.map((perk) => (
+                  <li key={perk.title} className="flex gap-3">
+                    <FaCheck aria-hidden="true" className="mt-1 h-3.5 w-3.5 shrink-0 text-brand" />
+                    <span>
+                      <span className="block font-display text-sm font-bold text-fg">{perk.title}</span>
+                      <span className="block text-xs leading-relaxed text-muted">{perk.text}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <p className="border-t border-dashed border-line px-5 py-2.5 text-center font-mono text-[10px] tracking-wider text-subtle">
+              IEEE Computer Society · ENIT SBC
+            </p>
             <span
-              style={at(1100)}
-              className={`absolute left-4 top-1/2 h-0 border-t-2 border-dashed border-line transition-[width] duration-700 ease-out motion-reduce:transition-none ${seen ? 'w-[calc(100%-2rem)]' : 'w-0'}`}
+              aria-hidden="true"
+              className="block h-5 w-full opacity-60 [background:repeating-linear-gradient(90deg,var(--fg)_0_2px,transparent_2px_4px,var(--fg)_4px_5px,transparent_5px_8px)] [mask-image:linear-gradient(to_bottom,black,transparent)]"
             />
-          </div>
-
-          {/* Stub: the perks */}
-          <div className="px-5 pb-5 pt-1 sm:px-6 sm:pb-6">
-            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-warn">{t.join.card.perks}</p>
-            <ol className="mt-3 grid gap-x-5 gap-y-4 sm:grid-cols-2">
-              {perks.map((perk, i) => (
-                <li
-                  key={perk.title}
-                  style={at(1250 + i * 140)}
-                  className={`flex gap-3 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transition-none ${
-                    seen ? 'scale-100 opacity-100' : 'scale-125 opacity-0'
-                  }`}
-                >
-                  <span
-                    aria-hidden="true"
-                    className="font-display text-3xl font-extrabold leading-none text-transparent [-webkit-text-stroke:1.5px_var(--color-cs-orange)]"
-                  >
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <span>
-                    <span className="block font-display text-sm font-bold text-fg">{perk.title}</span>
-                    <span className="mt-0.5 block text-xs leading-relaxed text-muted">{perk.text}</span>
-                  </span>
-                </li>
-              ))}
-            </ol>
           </div>
         </div>
       </div>
