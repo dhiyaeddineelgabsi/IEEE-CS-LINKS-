@@ -7,12 +7,16 @@ export interface Project {
   description: Localized
   impact: Localized
   image: string
+  /** Spine colour of the slab in the home stack (taken from the cover). */
+  color: string
   tags: string[]
   /** Optional, only when confirmed by the project team. */
   status?: 'active' | 'completed'
   year?: number
   github?: string
   demo?: string
+  /** Slide deck served from public/. */
+  slides?: string
 }
 
 export const projects: Project[] = [
@@ -32,6 +36,7 @@ export const projects: Project[] = [
       en: 'Answers grounded in verified material to limit hallucinations, with respect for personal data, and usable even with low connectivity.',
     },
     image: '/projects/prj1.webp',
+    color: '#1f7a74',
     tags: ['RAG', 'Education', 'AI'],
   },
   {
@@ -50,6 +55,7 @@ export const projects: Project[] = [
       en: 'Answers that stay true to appreciative coaching principles: non-directivity, focus on strengths and benevolence.',
     },
     image: '/projects/rbot.webp',
+    color: '#2b3f68',
     tags: ['n8n', 'Supabase', 'Gemini'],
   },
   {
@@ -68,6 +74,7 @@ export const projects: Project[] = [
       en: 'Bid teams focus on the tenders they can win: nothing is sent without human approval and no qualification is ever invented.',
     },
     image: '/projects/olivebranch.webp',
+    color: '#13866f',
     tags: ['n8n', 'Next.js', 'RAG'],
     github: 'https://github.com/Firas-eng-hub/Olivesoft',
     demo: 'https://olivesoft-lime.vercel.app/',
@@ -88,7 +95,9 @@ export const projects: Project[] = [
       en: 'A complete chain from order to delivery, simulated end to end on two restaurant floors mapped with SLAM.',
     },
     image: '/projects/tunibot.webp',
+    color: '#8a5a2b',
     tags: ['ROS 2', 'Nav2', 'FastAPI'],
     github: 'https://github.com/ieee01/phase3',
+    slides: '/projects/tunibot-presentation.html',
   },
 ]
