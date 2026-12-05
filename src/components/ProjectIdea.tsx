@@ -71,12 +71,13 @@ export default function ProjectIdea() {
           {c.cta}
         </button>
 
+        {/* opens upwards, over the card: below it would run into the footer */}
         {open && (
           <div
             id={panelId}
             role="dialog"
             aria-label={c.cta}
-            className="pop-in absolute left-1/2 top-full z-20 mt-3 w-[min(20rem,calc(100vw-2rem))] -translate-x-1/2 frame p-3 text-left"
+            className="pop-in absolute bottom-full left-1/2 z-20 mb-3 w-[min(20rem,calc(100vw-2rem))] -translate-x-1/2 frame p-3 text-left"
           >
             <p className="px-2 font-mono text-[11px] uppercase tracking-widest text-subtle">{c.to}</p>
             <div className="mt-1 flex items-center gap-2 rounded-lg bg-surface-2 px-3 py-2">
