@@ -28,8 +28,8 @@ const orangeText = 'bg-gradient-to-r from-cs-orange via-[#f5862a] to-[#f05a1a] b
 /**
  * Top of the events page: the next event (`nextEvent` in data/site.ts) with a
  * live countdown, or "coming soon" when there is none. An event with a photo
- * gets a frosted glass card over a blurred wash of the photo's own colours,
- * with its date, place and countdown in a glass bar below; one without stands
+ * gets a frosted glass card, with its date, place and countdown in a glass bar
+ * below; one without stands
  * in a gold spotlight. Below it, an invitation to e-mail the chapter an idea.
  */
 export default function UpcomingEvent() {
@@ -117,30 +117,25 @@ function RegisterButton({ url }: { url: string }) {
 }
 
 /**
- * The event as a frosted glass card: the photo blurred into the backdrop, the
- * sharp photo and title on a glass card, and a glass bar with the date, place
- * and countdown. Its colours are fixed (white on the photo's wash), so it looks
- * the same in light and dark mode.
+ * The event as a frosted glass card (sharp photo, title, pitch) and a glass bar
+ * below it with the date, place and countdown, straight on the page. Theme
+ * tokens, so it follows light and dark mode.
  */
 function GlassEvent({ event, date, ms }: { event: NextEvent; date: string; ms: number | null }) {
   const { t, lang } = useI18n()
   const img = event.image!
-  const glass = 'border border-white/25 bg-white/10 backdrop-blur-xl'
+  // Frosted glass: a see-through gradient fill, a bright rim and top highlight,
+  // and a strong backdrop blur over the coloured glows behind.
+  const glass =
+    'border border-white/70 bg-gradient-to-br from-white/65 to-white/25 backdrop-blur-2xl backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_30px_70px_-35px_rgba(0,30,60,0.45)] dark:border-white/15 dark:from-white/[0.13] dark:to-white/[0.03] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_30px_70px_-35px_rgba(0,0,0,0.8)]'
 
   return (
-    <div className="relative isolate overflow-hidden rounded-[2rem] px-4 py-10 text-white sm:px-10 sm:py-14">
-      {/* ambient backdrop: the photo itself, blurred into a wash of its colours */}
-      <img
-        src={img.src}
-        alt=""
-        aria-hidden="true"
-        width={img.width}
-        height={img.height}
-        className="absolute inset-0 -z-10 h-full w-full scale-125 object-cover blur-3xl saturate-200"
-      />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-black/10 via-black/25 to-black/60" />
-
-      <figure className={`mx-auto w-full max-w-md rounded-[1.75rem] p-2.5 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.85)] ${glass}`}>
+    <div className="relative isolate px-1 py-4 text-fg">
+      {/* soft glows for the glass to frost: round and fading, no edges */}
+      <span aria-hidden="true" className="absolute left-1/2 top-[18%] -z-10 h-64 w-64 -translate-x-[85%] rounded-full bg-cs-orange/45 blur-[80px] sm:h-80 sm:w-80" />
+      <span aria-hidden="true" className="absolute left-1/2 top-[38%] -z-10 h-64 w-64 -translate-x-[10%] rounded-full bg-brand/40 blur-[80px] sm:h-80 sm:w-80" />
+      <span aria-hidden="true" className="absolute left-1/2 bottom-0 -z-10 h-40 w-[min(40rem,90%)] -translate-x-1/2 rounded-full bg-cs-orange/25 blur-[70px]" />
+      <figure className={`mx-auto w-full max-w-md rounded-[1.75rem] p-2.5 shadow-[0_30px_70px_-35px_rgba(0,0,0,0.6)] ${glass}`}>
         <img
           src={img.src}
           alt={img.alt[lang]}
@@ -152,7 +147,7 @@ function GlassEvent({ event, date, ms }: { event: NextEvent; date: string; ms: n
           <h3 className="font-display text-2xl font-bold leading-tight sm:text-3xl">
             <span className={orangeText}>{event.name}</span>
           </h3>
-          {event.description && <p className="mt-1 text-white/70">{event.description[lang]}</p>}
+          {event.description && <p className="mt-1 text-muted">{event.description[lang]}</p>}
         </figcaption>
       </figure>
 
@@ -163,7 +158,7 @@ function GlassEvent({ event, date, ms }: { event: NextEvent; date: string; ms: n
             {date.charAt(0).toUpperCase() + date.slice(1)}
           </span>
           {event.location && (
-            <span className="inline-flex items-center gap-2 text-white/70">
+            <span className="inline-flex items-center gap-2 text-muted">
               <IoLocationSharp aria-hidden="true" className="h-4 w-4 text-cs-orange" />
               {event.location}
             </span>
@@ -177,7 +172,7 @@ function GlassEvent({ event, date, ms }: { event: NextEvent; date: string; ms: n
   )
 }
 
-/** Compact countdown in a dark pill, like the "now playing" chip of a player bar. */
+/** Compact countdown in a pill, like the "now playing" chip of a player bar. */
 function GlassCountdown({ ms, label }: { ms: number; label: { label: string; days: string; hours: string; minutes: string; seconds: string } }) {
   const s = Math.floor(ms / 1000)
   const parts = [
@@ -187,13 +182,13 @@ function GlassCountdown({ ms, label }: { ms: number; label: { label: string; day
     { value: s % 60, unit: label.seconds },
   ]
   return (
-    <div role="timer" aria-label={label.label} className="flex items-center gap-1 rounded-full bg-black/45 px-3 py-2 sm:gap-2 sm:px-4">
+    <div role="timer" aria-label={label.label} className="flex items-center gap-1 rounded-full border border-white/50 bg-white/40 px-3 py-2 sm:gap-2 sm:px-4 dark:border-white/10 dark:bg-black/30">
       {parts.map(({ value, unit }, i) => (
         <div key={unit} className="flex items-center gap-1 sm:gap-2">
-          {i > 0 && <span aria-hidden="true" className="text-white/30">:</span>}
+          {i > 0 && <span aria-hidden="true" className="text-subtle">:</span>}
           <span className="flex w-12 flex-col items-center leading-none">
-            <span className="font-display text-xl font-bold tabular-nums">{String(value).padStart(2, '0')}</span>
-            <span className="mt-1 text-[9px] font-medium uppercase tracking-wider text-white/55">{unit}</span>
+            <span className="font-display text-xl font-bold tabular-nums text-fg">{String(value).padStart(2, '0')}</span>
+            <span className="mt-1 text-[9px] font-medium uppercase tracking-wider text-subtle">{unit}</span>
           </span>
         </div>
       ))}
