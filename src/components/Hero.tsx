@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
+import { useEffect, useRef, useSyncExternalStore, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { FaArrowRight } from 'react-icons/fa'
-import { IoLocationSharp } from 'react-icons/io5'
 import { stats } from '../data/site'
 import { useI18n } from '../i18n'
 import CountUp from './CountUp'
@@ -12,20 +11,6 @@ const subscribeMotion = (cb: () => void) => {
   const mq = matchMedia('(prefers-reduced-motion: reduce)')
   mq.addEventListener('change', cb)
   return () => mq.removeEventListener('change', cb)
-}
-
-function RotatingWord({ words }: { words: readonly string[] }) {
-  const [i, setI] = useState(0)
-  useEffect(() => {
-    if (reduceMotion()) return
-    const id = setInterval(() => setI((n) => (n + 1) % words.length), 2400)
-    return () => clearInterval(id)
-  }, [words.length])
-  return (
-    <span key={i} className="tag-swap inline-block font-bold text-cs-orange">
-      {words[i % words.length]}
-    </span>
-  )
 }
 
 export default function Hero() {
@@ -61,14 +46,6 @@ export default function Hero() {
       cancelAnimationFrame(raf)
     }
   }, [])
-
-  const tabs = [
-    { to: path('/events'), label: t.nav.events },
-    { to: path('/projects'), label: t.nav.projects },
-    { to: path('/about#history'), label: t.station.history },
-    { to: path('/achievements'), label: t.station.achievements },
-    { to: path('/team'), label: t.nav.team },
-  ]
 
   return (
     <section
@@ -113,30 +90,20 @@ export default function Hero() {
         ref={content}
         className="hero-content relative z-10 mx-auto flex h-full max-w-5xl flex-col items-center justify-center px-5 pb-28 pt-24 text-center [text-shadow:0_2px_18px_rgba(0,20,40,0.6)]"
       >
-        <img src="/cs-logo-white.png" alt="" width={820} height={307} className="hero-rise h-auto w-44 sm:w-56" />
-
-        <span style={{ '--d': '120ms' } as CSSProperties} className="hero-rise mt-7 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 font-display text-[11px] font-bold uppercase tracking-[0.2em] text-white/90 backdrop-blur">
-          <IoLocationSharp aria-hidden="true" className="h-3.5 w-3.5 text-cs-orange" />
-          {t.hero.eyebrow}
-        </span>
-
         <h1
           id="page-title"
-          style={{ '--d': '240ms' } as CSSProperties}
-          className="hero-rise mt-5 font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl"
+          style={{ '--d': '120ms' } as CSSProperties}
+          className="hero-rise font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl"
         >
           {t.chapter.name}
           <span className="block text-cs-orange">{t.chapter.chapter}</span>
         </h1>
 
-        <p style={{ '--d': '360ms' } as CSSProperties} className="hero-rise mt-5 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
+        <p style={{ '--d': '240ms' } as CSSProperties} className="hero-rise mt-5 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
           {t.hero.tagline}
         </p>
-        <p aria-hidden="true" style={{ '--d': '460ms' } as CSSProperties} className="hero-rise mt-3 h-7 font-display text-lg text-white/90">
-          <RotatingWord words={t.hero.words} />
-        </p>
 
-        <div style={{ '--d': '560ms' } as CSSProperties} className="hero-rise mt-6 flex flex-col items-center gap-3 sm:flex-row">
+        <div style={{ '--d': '360ms' } as CSSProperties} className="hero-rise mt-8 flex flex-col items-center gap-3 sm:flex-row">
           <Link
             to={path('/workshops')}
             className="group inline-flex items-center gap-2 rounded-full bg-cs-orange px-6 py-3 font-display text-sm font-bold text-slate-900 shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#ffb83d]"
@@ -151,18 +118,6 @@ export default function Hero() {
             {t.hero.ctaSecondary}
           </a>
         </div>
-
-        <nav aria-label={t.hero.quick} style={{ '--d': '660ms' } as CSSProperties} className="hero-rise mt-6 flex flex-wrap justify-center gap-2">
-          {tabs.map((tab) => (
-            <Link
-              key={tab.to}
-              to={tab.to}
-              className="rounded-full border border-white/20 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-white/85 backdrop-blur transition-all duration-200 hover:-translate-y-0.5 hover:border-cs-orange hover:bg-cs-orange/15 hover:text-white"
-            >
-              {tab.label}
-            </Link>
-          ))}
-        </nav>
       </div>
 
       {showStats && (

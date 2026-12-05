@@ -54,12 +54,9 @@ const fr = {
     pillars: 'Ce que nous faisons',
   },
   hero: {
-    eyebrow: 'Chapitre étudiant · ENIT · Tunis',
     tagline:
       'Apprendre, pratiquer et partager autour de l’informatique à l’ENIT.',
-    words: ['Apprendre', 'Pratiquer', 'Partager'],
     scroll: 'Défiler vers le contenu',
-    quick: 'Accès rapide',
     ctaPrimary: 'Découvrir nos workshops',
     ctaSecondary: 'Rejoindre le chapitre',
   },
