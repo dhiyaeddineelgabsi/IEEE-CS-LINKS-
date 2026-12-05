@@ -1,6 +1,6 @@
 import type { Localized } from '../i18n'
 
-export type RoleKey = 'chair' | 'vice-chair' | 'treasurer' | 'secretary' | 'webmaster' | 'advisor'
+export type RoleKey = 'chair' | 'vice-chair' | 'treasurer' | 'secretary' | 'webmaster' | 'advisor' | 'contributor'
 
 export interface TeamMember {
   name: string
@@ -79,6 +79,13 @@ export const boards: Board[] = [
         nickname: 'si l webmaster',
       },
       { name: 'Meriem Kassar', role: { fr: 'Conseillère', en: 'Advisor' }, roleKey: 'advisor', photo: '/team/advisor.webp', linkedin: 'https://www.linkedin.com/in/meriem-kassar-4b58202/' },
+      {
+        name: 'Mohamed Aziz Bedoui',
+        role: { fr: 'Contributeur distingué', en: 'Distinguished contributor' },
+        roleKey: 'contributor',
+        photo: '/team/contributor-aziz.webp',
+        linkedin: 'https://www.linkedin.com/in/mohamed-aziz-bedoui-484b7a382/',
+      },
     ],
   },
 ]

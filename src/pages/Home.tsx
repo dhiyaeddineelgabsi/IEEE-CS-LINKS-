@@ -5,6 +5,7 @@ import Pillars from "../components/Pillars";
 import Sponsors from "../components/Sponsors";
 import AboutPreview from "../components/AboutPreview";
 import JoinSection from "../components/JoinSection";
+import FeaturedMembers from "../components/FeaturedMembers";
 import KeywordBand from "../components/KeywordBand";
 import { socialLinks } from "../data/links";
 import { SITE_URL } from "../lib/siteUrl";
@@ -34,6 +35,9 @@ export default function Home() {
         <AboutPreview />
       </Reveal>
       <Pillars />
+      <Reveal>
+        <FeaturedMembers />
+      </Reveal>
       <JoinSection />
       <Reveal>
         <Sponsors />
