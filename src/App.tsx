@@ -12,6 +12,7 @@ import Footer from './components/Footer'
 import ScrollProgress from './components/ScrollProgress'
 import ScrollToTop from './components/ScrollToTop'
 import Starfield from './components/Starfield'
+import DaySky from './components/DaySky'
 const WorkshopDetail = lazy(() => import('./components/WorkshopDetail'))
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
@@ -52,6 +53,7 @@ function Shell() {
       </a>
 
       <Starfield />
+      <DaySky />
       <div aria-hidden="true" className="matrix-bg fixed inset-0" />
       <div
         aria-hidden="true"

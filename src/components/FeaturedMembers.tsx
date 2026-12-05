@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { featuredMembers } from '../data/members'
 import { useI18n } from '../i18n'
 import SectionTitle from './SectionTitle'
+import { play } from '../lib/sound'
 
 const mod = (a: number, n: number) => ((a % n) + n) % n
 
@@ -40,6 +41,7 @@ export default function FeaturedMembers() {
     if (e.key === 'ArrowRight') go(active + 1)
     else if (e.key === 'ArrowLeft') go(active - 1)
     else return
+    play('swipe')
     e.preventDefault()
   }
 
@@ -71,6 +73,7 @@ export default function FeaturedMembers() {
             drag.current = null
             if (Math.abs(dx) > 40) {
               setPlaying(false)
+              play('swipe')
               go(active + (dx < 0 ? 1 : -1))
             }
           }}
@@ -87,7 +90,7 @@ export default function FeaturedMembers() {
                 type="button"
                 tabIndex={-1}
                 aria-hidden={d !== 0 || undefined}
-                onClick={() => {
+                data-sound="swipe" onClick={() => {
                   if (d !== 0) {
                     setPlaying(false)
                     go(i)

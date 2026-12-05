@@ -4,6 +4,7 @@ import type { EventItem } from '../data/events'
 import { CARD_W, FOCUS_SCALE, STAGE_H } from '../lib/eventsArc'
 import { formatEventDate } from '../lib/format'
 import { useI18n } from '../i18n'
+import { play } from '../lib/sound'
 
 const VISIBLE = 4.6 // cards rendered on each side of the centre
 const AUTO_MS = 4200
@@ -153,7 +154,10 @@ export default function EventsArc({
     const d = drag.current
     drag.current = null
     dragged.current = Boolean(d?.moved)
-    if (d?.moved) go(Math.round(posRef.current))
+    if (d?.moved) {
+      play('swipe')
+      go(Math.round(posRef.current))
+    }
     else if (d && Math.abs(posRef.current - target.current) > 0.001) animate()
   }
 
@@ -174,6 +178,7 @@ export default function EventsArc({
         aria-label={t.events.browse}
         tabIndex={0}
         onKeyDown={(e) => {
+          if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') play('swipe')
           if (e.key === 'ArrowLeft') go(target.current - 1)
           if (e.key === 'ArrowRight') go(target.current + 1)
         }}
@@ -199,7 +204,7 @@ export default function EventsArc({
                 data-card
                 tabIndex={-1}
                 aria-label={ev.title}
-                onClick={() => {
+                data-sound="swipe" onClick={() => {
                   if (dragged.current) return
                   if (i === index && a < 0.05) onOpen()
                   else go(target.current + ringOffset(i, target.current, n))
@@ -261,7 +266,7 @@ export default function EventsArc({
         <div className="flex items-center gap-3">
           <button
             type="button"
-            onClick={() => go(target.current - 1)}
+            data-sound="swipe" onClick={() => go(target.current - 1)}
             aria-label={t.events.prev}
             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line bg-surface/80 text-fg backdrop-blur transition-colors hover:border-cs-orange hover:text-cs-orange"
           >
@@ -273,7 +278,7 @@ export default function EventsArc({
         </div>
         <button
           type="button"
-          onClick={() => go(target.current + 1)}
+          data-sound="swipe" onClick={() => go(target.current + 1)}
           aria-label={t.events.next}
           className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line bg-surface/80 text-fg backdrop-blur transition-colors hover:border-cs-orange hover:text-cs-orange"
         >

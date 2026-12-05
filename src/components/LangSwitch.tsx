@@ -32,7 +32,7 @@ export default function LangSwitch() {
             hrefLang={code}
             lang={code}
             aria-label={t.nav.switchTo}
-            onClick={() => {
+            data-sound="toggle" onClick={() => {
               try {
                 localStorage.setItem('lang', code)
               } catch {
