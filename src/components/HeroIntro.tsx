@@ -2,7 +2,6 @@ import { useEffect, useRef, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
 import { introPhotos } from '../data/intro'
 
-const SEEN = 'intro-seen'
 const noop = () => () => {}
 /** Where the intro mounts: straight on <body> (so no transformed ancestor traps the fixed cover), only when it should play. */
 const introHost = () => (document.documentElement.classList.contains('intro') ? document.body : null)
@@ -13,13 +12,13 @@ const DURATION = 3500
 const DIVE_AT = 2550 / DURATION
 
 /**
- * Launch intro (once per visit): on a dark screen, giant "CS" letters flicker
+ * Launch intro (every full load of the home page): on a dark screen, giant "CS" letters flicker
  * through the chapter's photos, flash solid orange, then turn into windows on
  * the home page and the camera dives through the "C" until the page fills the
  * screen.
  *
  * `index.html` adds `intro` to <html> before paint when the intro should play
- * (home page, first visit of the session, no reduced motion); without that class
+ * (home page, no reduced motion); without that class
  * this markup stays hidden, so prerendered pages and repeat visits are unaffected.
  * Until it mounts, a plain dark cover from CSS (`html.intro body::after`) hides
  * the page.
@@ -54,11 +53,6 @@ export default function HeroIntro() {
       if (done) return
       done = true
       window.clearInterval(ticker)
-      try {
-        sessionStorage.setItem(SEEN, '1')
-      } catch {
-        /* storage unavailable */
-      }
       const el = root.current
       const end = () => html.classList.remove('intro', 'intro-live')
       if (!el) return end()
