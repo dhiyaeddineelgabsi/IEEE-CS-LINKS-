@@ -278,6 +278,18 @@ const en: Dictionary = {
     demo: 'Demo',
     slides: 'Presentation',
     close: 'Close the project',
+    idea: {
+      title: 'Have an idea for a project?',
+      text: 'Tell us about it: we help members turn their ideas into real projects, from the first sketch to the demo.',
+      cta: 'Contact us',
+      to: 'To',
+      copy: 'Copy the address',
+      copied: 'Address copied',
+      with: 'Write with',
+      app: 'Mail app',
+      subject: 'Project idea',
+      body: 'Hello IEEE CS ENIT,\n\nI have an idea for a project:\n\n',
+    },
   },
   sponsors: {
     title: 'Our sponsors',

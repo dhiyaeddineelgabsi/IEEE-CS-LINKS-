@@ -1,5 +1,6 @@
 import Seo from '../components/Seo'
 import ProjectStack from '../components/ProjectStack'
+import ProjectIdea from '../components/ProjectIdea'
 import { useI18n } from '../i18n'
 
 export default function Projects() {
@@ -14,6 +15,8 @@ export default function Projects() {
       </header>
 
       <ProjectStack />
+
+      <ProjectIdea />
     </div>
   )
 }

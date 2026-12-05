@@ -277,6 +277,18 @@ const fr = {
     demo: 'Démo',
     slides: 'Présentation',
     close: 'Fermer le projet',
+    idea: {
+      title: 'Vous avez une idée de projet ?',
+      text: 'Parlez-nous-en : nous aidons les membres à transformer leurs idées en vrais projets, de la première esquisse à la démo.',
+      cta: 'Contactez-nous',
+      to: 'À',
+      copy: 'Copier l’adresse',
+      copied: 'Adresse copiée',
+      with: 'Écrire avec',
+      app: 'Application de messagerie',
+      subject: 'Idée de projet',
+      body: 'Bonjour IEEE CS ENIT,\n\nJ’ai une idée de projet :\n\n',
+    },
   },
   sponsors: {
     title: 'Nos sponsors',
