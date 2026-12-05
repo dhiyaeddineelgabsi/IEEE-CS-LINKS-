@@ -52,4 +52,43 @@ export const projects: Project[] = [
     image: '/projects/rbot.webp',
     tags: ['n8n', 'Supabase', 'Gemini'],
   },
+  {
+    id: 'olivebranch',
+    name: 'OliveBranch',
+    tagline: {
+      fr: 'Veille d’appels d’offres et propositions commerciales automatisées',
+      en: 'Tender intelligence and automated commercial proposals',
+    },
+    description: {
+      fr: 'Réalisé par l’équipe Integrale IT pour le défi OliveSoft du CSTAM 3.0, OliveBranch lit chaque matin les sources publiques d’appels d’offres (TED, BOAMP, Find a Tender, HAICOP), évalue chaque avis exigence par exigence au regard des CV et références de l’entreprise, documente l’acheteur avec des sources, puis rédige une proposition PPTX/PDF modifiable, en français ou en anglais.',
+      en: 'Built by team Integrale IT for the OliveSoft challenge of CSTAM 3.0, OliveBranch reads public tender sources every morning (TED, BOAMP, Find a Tender, HAICOP), scores each notice requirement by requirement against the company’s own CVs and references, researches the buyer with sources, then drafts an editable PPTX/PDF proposal in English or French.',
+    },
+    impact: {
+      fr: 'Les équipes commerciales se concentrent sur les appels qu’elles peuvent gagner : rien n’est envoyé sans validation humaine et aucune compétence n’est inventée.',
+      en: 'Bid teams focus on the tenders they can win: nothing is sent without human approval and no qualification is ever invented.',
+    },
+    image: '/projects/olivebranch.webp',
+    tags: ['n8n', 'Next.js', 'RAG'],
+    github: 'https://github.com/Firas-eng-hub/Olivesoft',
+    demo: 'https://olivesoft-lime.vercel.app/',
+  },
+  {
+    id: 'cstam-tunibot',
+    name: 'CSTAM-TUNIBOT',
+    tagline: {
+      fr: 'Robot serveur autonome pour la restauration',
+      en: 'Autonomous waiter robot for restaurants',
+    },
+    description: {
+      fr: 'Réalisé par l’équipe ConnectENIT pour le CSTAM 3.0, TUNIBOT livre les commandes en salle de manière autonome. Les clients commandent depuis leur téléphone, au toucher ou à la voix (français, anglais ou derja), et suivent leur commande en direct. Le robot s’appuie sur ROS 2, Nav2 et Gazebo, avec une gestion de batterie, l’évitement des piétons et un tableau de bord administrateur.',
+      en: 'Built by team ConnectENIT for CSTAM 3.0, TUNIBOT delivers orders inside a restaurant on its own. Guests order from their phone by tap or voice (French, English or Tunisian derja) and track their order live. The robot runs on ROS 2, Nav2 and Gazebo, with battery management, pedestrian avoidance and an admin dashboard.',
+    },
+    impact: {
+      fr: 'Une chaîne complète, de la commande à la livraison, simulée de bout en bout sur deux salles cartographiées par SLAM.',
+      en: 'A complete chain from order to delivery, simulated end to end on two restaurant floors mapped with SLAM.',
+    },
+    image: '/projects/tunibot.webp',
+    tags: ['ROS 2', 'Nav2', 'FastAPI'],
+    github: 'https://github.com/ieee01/phase3',
+  },
 ]
