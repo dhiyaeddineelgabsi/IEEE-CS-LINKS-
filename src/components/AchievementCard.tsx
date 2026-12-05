@@ -78,7 +78,7 @@ export default function AchievementCard({ achievement }: { achievement: Achievem
         </div>
         <h3 className="font-display font-bold leading-snug text-fg">{a.title[lang]}</h3>
         {a.recipient && <p className="text-xs font-semibold text-brand">{a.recipient[lang]}</p>}
-        <p className="text-sm leading-relaxed text-muted">{a.description[lang]}</p>
+        {a.description && <p className="text-sm leading-relaxed text-muted">{a.description[lang]}</p>}
         {a.url && (
           <a
             href={a.url}
