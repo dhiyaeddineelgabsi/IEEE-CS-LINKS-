@@ -9,7 +9,10 @@ import SectionTitle from './SectionTitle'
  * (white, or a soft grey in dark mode) so the colours stay true and readable.
  */
 function LogoCell({ sponsor }: { sponsor: Sponsor }) {
-  const cell = 'group flex h-28 items-center justify-center bg-white p-6 transition-colors duration-300 hover:bg-[#f1f7fc] dark:bg-[#e8edf3] dark:hover:bg-white'
+  // Only tiles that link somewhere react to the pointer
+  const cell = `group flex h-28 items-center justify-center bg-white p-6 dark:bg-[#e8edf3] ${
+    sponsor.url ? 'transition-colors duration-300 hover:bg-[#f1f7fc] dark:hover:bg-white' : ''
+  }`
   // Wide logos fill the width, tall ones the height, so they carry similar visual weight
   const wide = sponsor.width / sponsor.height > 2
   const mark = (
@@ -19,7 +22,7 @@ function LogoCell({ sponsor }: { sponsor: Sponsor }) {
       loading="lazy"
       width={sponsor.width}
       height={sponsor.height}
-      className={`object-contain transition-transform duration-300 group-hover:scale-105 ${
+      className={`object-contain ${sponsor.url ? 'transition-transform duration-300 group-hover:scale-105' : ''} ${
         wide ? 'h-auto w-full max-w-[9.5rem]' : 'h-full max-h-16 w-auto'
       }`}
     />
