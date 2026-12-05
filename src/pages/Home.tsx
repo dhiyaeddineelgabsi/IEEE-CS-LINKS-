@@ -38,9 +38,7 @@ export default function Home() {
       <Reveal>
         <NextEvent />
       </Reveal>
-      <Reveal>
-        <JoinSection />
-      </Reveal>
+      <JoinSection />
       <Reveal>
         <Sponsors />
       </Reveal>
