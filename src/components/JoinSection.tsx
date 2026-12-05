@@ -1,23 +1,25 @@
 import type { CSSProperties } from 'react'
-import { FaArrowRight, FaCheck } from 'react-icons/fa'
+import { FaArrowRight, FaCheck, FaExternalLinkAlt } from 'react-icons/fa'
 import { socialLinks } from '../data/links'
 import { useInView } from '../hooks/useInView'
 import { useI18n } from '../i18n'
 
 const IEEE_JOIN = 'https://www.ieee.org/membership/join/'
+const IEEE_XPLORE = 'https://ieeexplore.ieee.org/'
 const EASE = 'ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none'
 
 /**
  * "Become a member": the vertical "Members" strip and the pitch on the left;
  * on the right a member badge (the same style as the board's on the Team page)
- * listing the benefits. When the section scrolls into view, the strip grows,
+ * listing the benefits; each one's description opens on hover or focus (tap
+ * on touch screens), and IEEE Xplore has a link out. When the section scrolls into view, the strip grows,
  * the pitch rises and the badge drops in on its lanyard and swings to rest.
  */
 export default function JoinSection() {
   const { t } = useI18n()
   const { ref, seen } = useInView<HTMLElement>()
   const b = t.join.benefits
-  const perks = [b.workshops, b.resources, b.contests, b.network]
+  const perks = [{ ...b.library, url: IEEE_XPLORE }, b.workshops, b.contests, b.network, b.mentorship, b.projects]
   const instagram = socialLinks.find((l) => l.platform === 'instagram')
 
   /** Transition timing for one step of the entrance. */
@@ -91,13 +93,36 @@ export default function JoinSection() {
 
             <div className="px-5 py-5">
               <p className="font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-warn">{t.join.card.perks}</p>
-              <ul className="mt-3 flex flex-col gap-3">
+              <ul className="mt-3 flex flex-col gap-1">
                 {perks.map((perk) => (
-                  <li key={perk.title} className="flex gap-3">
+                  // Focusable so keyboard and touch users can open the description too
+                  <li
+                    key={perk.title}
+                    tabIndex={0}
+                    className="group -mx-2 flex cursor-default gap-3 rounded-lg px-2 py-1.5 outline-none transition-colors hover:bg-brand/5 focus-visible:ring-2 focus-visible:ring-cs-orange focus-within:bg-brand/5"
+                  >
                     <FaCheck aria-hidden="true" className="mt-1 h-3.5 w-3.5 shrink-0 text-brand" />
-                    <span>
-                      <span className="block font-display text-sm font-bold text-fg">{perk.title}</span>
-                      <span className="block text-xs leading-relaxed text-muted">{perk.text}</span>
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-center gap-2 font-display text-sm font-bold text-fg">
+                        {perk.title}
+                        {'url' in perk && (
+                          <a
+                            href={perk.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={t.join.card.open.replace('{name}', 'IEEE Xplore')}
+                            title="IEEE Xplore"
+                            className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-cs-orange/15 text-warn transition-colors hover:bg-cs-orange hover:text-slate-900"
+                          >
+                            <FaExternalLinkAlt aria-hidden="true" className="h-2.5 w-2.5" />
+                          </a>
+                        )}
+                      </span>
+                      <span className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out group-hover:grid-rows-[1fr] group-focus-within:grid-rows-[1fr] motion-reduce:transition-none">
+                        <span className="overflow-hidden">
+                          <span className="block pt-0.5 text-xs leading-relaxed text-muted">{perk.text}</span>
+                        </span>
+                      </span>
                     </span>
                   </li>
                 ))}
