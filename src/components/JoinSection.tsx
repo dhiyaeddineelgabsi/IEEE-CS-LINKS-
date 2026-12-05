@@ -17,7 +17,7 @@ export default function JoinSection() {
   const { t } = useI18n()
   const { ref, seen } = useInView<HTMLElement>()
   const b = t.join.benefits
-  const perks = [b.workshops, b.resources, b.contests, b.network]
+  const perks = [b.library, b.workshops, b.contests, b.network, b.mentorship, b.projects]
   const instagram = socialLinks.find((l) => l.platform === 'instagram')
 
   /** Transition timing for one step of the entrance. */

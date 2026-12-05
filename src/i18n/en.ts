@@ -293,10 +293,12 @@ const en: Dictionary = {
     contact: 'Message us',
     card: { member: 'Member', perks: 'Member benefits' },
     benefits: {
-      workshops: { title: 'Workshops and bootcamps', text: 'Hands-on sessions all year round, with the material online.' },
-      resources: { title: 'IEEE resources', text: 'Publications, webinars and discounts from IEEE and the Computer Society.' },
-      contests: { title: 'Competitions', text: 'IEEEXtreme, hackathons and challenges, as a team with the chapter.' },
-      network: { title: 'Network and leadership', text: 'Run events, join the board, meet professionals.' },
+      library: { title: 'IEEE Xplore and digital libraries', text: 'Papers, journals, standards and learning resources from IEEE and the Computer Society.' },
+      workshops: { title: 'Workshops and training', text: 'Hands-on technical sessions all year round, with the material online.' },
+      contests: { title: 'Hackathons and competitions', text: 'IEEEXtreme, hackathons and coding challenges, as a team with the chapter.' },
+      network: { title: 'Industry network', text: 'Meet professionals and recruiters at our events and IEEE gatherings.' },
+      mentorship: { title: 'Mentorship', text: 'Guidance from senior students and professionals.' },
+      projects: { title: 'Real projects and leadership', text: 'Build projects with the chapter, run events, join the board.' },
     },
   },
   achievements: {
