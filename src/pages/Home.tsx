@@ -4,7 +4,7 @@ import Hero from "../components/Hero";
 import Pillars from "../components/Pillars";
 import NextEvent from "../components/NextEvent";
 import Sponsors from "../components/Sponsors";
-import StationRing from "../components/StationRing";
+import AboutPreview from "../components/AboutPreview";
 import JoinSection from "../components/JoinSection";
 import KeywordBand from "../components/KeywordBand";
 import { socialLinks } from "../data/links";
@@ -32,7 +32,7 @@ export default function Home() {
       <Hero />
       <KeywordBand />
       <Reveal>
-        <StationRing />
+        <AboutPreview />
       </Reveal>
       <Pillars />
       <Reveal>
