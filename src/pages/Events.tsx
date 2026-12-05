@@ -26,6 +26,9 @@ const categories: EventCategory[] = [
 const field =
   "rounded-full border border-line bg-surface px-4 py-2.5 text-sm text-fg placeholder:text-subtle focus:border-cs-orange focus:outline-none";
 
+/** Year the archive opens on; `?year=` (empty) shows every year. */
+const DEFAULT_YEAR = "2018";
+
 /** Archive cards shown at first, and added by each "show more". */
 const PAGE = 16;
 
@@ -40,7 +43,7 @@ const perYear = Object.fromEntries(
 export default function Events() {
   const { t } = useI18n();
   const [params, setParams] = useSearchParams();
-  const year = params.get("year") ?? "";
+  const year = params.get("year") ?? DEFAULT_YEAR;
   const category = params.get("category") ?? "";
   const [query, setQuery] = useState("");
   const q = useDeferredValue(query.trim().toLowerCase());
@@ -53,12 +56,12 @@ export default function Events() {
     setParams(next, { replace: true });
   };
 
-  // Picking the selected year again clears the filter.
+  // Picking the selected year again shows every year.
   const pickYear = useCallback(
     (y: string) => {
       const next = new URLSearchParams(params);
-      if (y && y !== year) next.set("year", y);
-      else next.delete("year");
+      if (y === DEFAULT_YEAR && y !== year) next.delete("year");
+      else next.set("year", y && y !== year ? y : "");
       setParams(next, { replace: true });
     },
     [params, year, setParams],
@@ -157,7 +160,7 @@ export default function Events() {
                 type="button"
                 onClick={() => {
                   setQuery("");
-                  setParams(new URLSearchParams(), { replace: true });
+                  setParams(new URLSearchParams({ year: "" }), { replace: true });
                 }}
                 className="shrink-0 rounded-full border border-cs-orange/70 px-4 py-2 text-sm font-semibold text-fg transition-colors hover:bg-cs-orange hover:text-slate-900"
               >
