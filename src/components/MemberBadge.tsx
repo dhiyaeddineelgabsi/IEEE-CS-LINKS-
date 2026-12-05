@@ -9,7 +9,7 @@ const canTilt = () =>
 export function BadgeFace({ member, mandate, large = false }: { member: TeamMember; mandate: number; large?: boolean }) {
   const { lang, t } = useI18n()
   return (
-    <span className="relative flex h-full w-full flex-col overflow-hidden rounded-2xl border border-line bg-surface text-left shadow-lg">
+    <span className="relative flex h-full w-full flex-col overflow-hidden frame text-left">
       {/* Lanyard slot */}
       <span aria-hidden="true" className="absolute left-1/2 top-2 z-10 h-1.5 w-10 -translate-x-1/2 rounded-full bg-black/25 ring-1 ring-white/30" />
       <span className="relative flex items-center justify-between bg-gradient-to-r from-[#002a45] via-brand-solid to-[#00497a] px-4 pb-3 pt-6 text-white">

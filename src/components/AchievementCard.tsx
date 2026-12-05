@@ -39,7 +39,7 @@ export default function AchievementCard({ achievement }: { achievement: Achievem
   const a = achievement
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-cs-orange/60 hover:shadow-xl">
+    <article className="group relative flex h-full flex-col overflow-hidden frame frame-hover">
       <div className="relative aspect-[16/9] overflow-hidden bg-gradient-to-br from-[#04070e] via-[#0b1d33] to-[#00497a]">
         {a.image ? (
           <img

@@ -8,7 +8,7 @@ export default function WorkshopCard({ workshop }: { workshop: Workshop }) {
   return (
     <Link
       to={path(`/workshop/${workshop.id}`)}
-      className="group flex h-full flex-col gap-4 rounded-2xl border border-line bg-surface p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-[0_12px_28px_rgba(0,98,155,0.14)]"
+      className="group flex h-full flex-col gap-4 frame frame-hover p-5"
     >
       <span className="block h-28 w-full overflow-hidden rounded-xl bg-surface-2">
         <img

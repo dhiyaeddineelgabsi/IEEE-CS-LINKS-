@@ -59,7 +59,7 @@ function NextEventSection({ event }: { event: NextEventData }) {
     <section aria-labelledby="next-event-heading" className="flex flex-col gap-4 lg:gap-5">
       <SectionTitle id="next-event-heading">{t.home.nextEvent}</SectionTitle>
 
-      <div className="grid gap-6 rounded-2xl border border-line bg-surface p-6 shadow-sm md:grid-cols-2 md:items-center md:p-8">
+      <div className="grid gap-6 frame p-6 md:grid-cols-2 md:items-center md:p-8">
         <div>
           <h3 className="font-display text-xl font-extrabold text-fg sm:text-2xl">
             {event.name}

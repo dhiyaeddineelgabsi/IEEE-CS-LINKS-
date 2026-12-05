@@ -12,7 +12,7 @@ export default function EventRow({ event }: { event: EventItem }) {
   return (
     <EventLinkWrapper
       event={event}
-      className="group flex items-center gap-4 rounded-xl border border-line bg-surface p-3 transition-colors duration-200 hover:border-brand sm:p-4"
+      className="group flex items-center gap-4 frame frame-hover p-3 sm:p-4"
     >
       {event.image && (
         <img

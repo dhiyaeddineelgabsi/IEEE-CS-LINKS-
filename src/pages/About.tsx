@@ -51,7 +51,7 @@ export default function About() {
           </div>
           <dl className="grid grid-cols-2 gap-3 md:col-span-2">
             {stats.map((stat) => (
-              <div key={stat.label.en} className="flex flex-col rounded-2xl border border-line bg-surface p-4 shadow-sm">
+              <div key={stat.label.en} className="flex flex-col frame p-4">
                 <dd className="order-1 font-display text-2xl font-extrabold tabular-nums text-brand">
                   <CountUp to={stat.value} suffix={stat.suffix} />
                 </dd>
@@ -67,7 +67,7 @@ export default function About() {
         <ul className="grid gap-4 md:grid-cols-3 lg:gap-5">
           {values.map(({ Icon, title, text }, i) => (
             <Reveal as="li" key={title} delay={i * 120}>
-              <div className="h-full rounded-2xl border border-line bg-surface p-6 shadow-sm">
+              <div className="h-full frame p-6">
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-cs-orange/15 text-warn">
                   <Icon aria-hidden="true" className="h-5 w-5" />
                 </span>

@@ -37,7 +37,7 @@ export default function WorkshopDetail({ workshop }: { workshop: Workshop }) {
         {t.workshops.back}
       </Link>
 
-      <div className="rounded-3xl border border-line/80 bg-surface p-7 shadow-[0_10px_35px_rgba(0,98,155,0.12)] sm:p-9">
+      <div className="frame p-6 sm:p-8">
         <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
           <span className="block h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-surface-2">
             <img src={workshop.image} alt="" className="h-full w-full object-cover" />
@@ -72,7 +72,7 @@ export default function WorkshopDetail({ workshop }: { workshop: Workshop }) {
                   target={isPlaceholder ? undefined : '_blank'}
                   rel={isPlaceholder ? undefined : 'noopener noreferrer'}
                   aria-label={isPlaceholder ? `${title} (${t.workshops.soon})` : title}
-                  className="group flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 shadow-sm transition-all duration-300 hover:border-brand hover:shadow-[0_12px_28px_rgba(0,98,155,0.14)]"
+                  className="group flex items-center gap-4 frame frame-hover p-4"
                 >
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand">
                     <ResourceIcon aria-hidden="true" className="h-5 w-5" />

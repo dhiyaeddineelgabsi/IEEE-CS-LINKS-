@@ -189,7 +189,7 @@ export default function Tesseract({ years, counts, selected, onSelect, labelledB
     <div
       className={
         framed
-          ? 'relative overflow-hidden rounded-3xl border border-[#1e2c46] bg-[#04070e] shadow-[0_20px_60px_rgba(0,20,40,0.45)]'
+          ? 'relative overflow-hidden rounded-2xl border border-[#1e2c46] bg-[#04070e] shadow-[0_20px_60px_rgba(0,20,40,0.45)]'
           : 'relative [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]'
       }
     >

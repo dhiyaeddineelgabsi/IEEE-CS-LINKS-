@@ -55,7 +55,7 @@ export default function EventDetail() {
           alt=""
           width={1600}
           height={900}
-          className="aspect-video w-full rounded-3xl border border-line object-cover shadow-[0_10px_35px_rgba(0,98,155,0.12)]"
+          className="aspect-video w-full rounded-2xl border border-line object-cover shadow-frame"
         />
       )}
 
@@ -90,7 +90,7 @@ export default function EventDetail() {
         </ul>
       </header>
 
-      <div className="rounded-3xl border border-line bg-surface p-6 shadow-sm sm:p-8">
+      <div className="frame p-6 sm:p-8">
         <p className="text-base leading-relaxed text-muted">{event.summary?.[lang]}</p>
         {event.impact && (
           <>

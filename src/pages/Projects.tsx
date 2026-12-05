@@ -21,7 +21,7 @@ export default function Projects() {
             as="li"
             key={project.id}
             id={project.id}
-            className="group scroll-mt-28 grid gap-6 overflow-hidden rounded-3xl border border-line bg-surface p-5 shadow-sm transition-colors duration-300 hover:border-brand/60 md:grid-cols-2 md:items-center md:p-7"
+            className="group scroll-mt-28 grid gap-6 overflow-hidden frame frame-hover p-5 md:grid-cols-2 md:items-center md:p-7"
           >
             <div className={`overflow-hidden rounded-2xl border border-line ${i % 2 === 1 ? 'md:order-2' : ''}`}>
               <img

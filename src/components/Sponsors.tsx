@@ -42,7 +42,7 @@ export default function Sponsors() {
       <SectionTitle id="sponsors-heading" intro={t.sponsors.intro}>
         {t.sponsors.title}
       </SectionTitle>
-      <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line shadow-sm sm:grid-cols-3 lg:grid-cols-4">
+      <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line shadow-frame sm:grid-cols-3 lg:grid-cols-4">
         {sponsors.map((s) => (
           <LogoCell key={s.name} sponsor={s} />
         ))}

@@ -19,7 +19,7 @@ export default function ProjectsPreview() {
         <li className="md:col-span-2 md:row-span-2">
           <Link
             to={path(`/projects#${featured.id}`)}
-            className="group relative flex h-full min-h-72 flex-col justify-end overflow-hidden rounded-3xl border border-line bg-[#04070e] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-cs-orange/60 hover:shadow-xl"
+            className="group relative flex h-full min-h-72 flex-col justify-end overflow-hidden rounded-2xl border border-line bg-[#04070e] shadow-frame frame-hover"
           >
             <img
               src={featured.image}
@@ -49,7 +49,7 @@ export default function ProjectsPreview() {
           <li key={project.id}>
             <Link
               to={path(`/projects#${project.id}`)}
-              className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-xl"
+              className="group flex h-full flex-col overflow-hidden frame frame-hover"
             >
               <img src={project.image} alt="" loading="lazy" width={1000} height={470} className="aspect-[2/1] w-full object-cover" />
               <span className="flex flex-1 flex-col gap-1 p-4">
@@ -63,7 +63,7 @@ export default function ProjectsPreview() {
         <li>
           <Link
             to={path('/projects')}
-            className="group relative flex h-full flex-col justify-between gap-4 overflow-hidden rounded-3xl border border-dashed border-cs-orange/50 bg-cs-orange/[0.06] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-cs-orange"
+            className="group relative flex h-full flex-col justify-between gap-4 overflow-hidden frame-hover rounded-2xl border border-dashed border-cs-orange/50 bg-cs-orange/[0.06] p-5"
           >
             <span aria-hidden="true" className="beacon flex h-11 w-11 items-center justify-center rounded-full bg-cs-orange/15 text-warn">
               <FaRocket className="h-5 w-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
