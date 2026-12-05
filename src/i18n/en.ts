@@ -288,7 +288,7 @@ const en: Dictionary = {
     label: 'Members',
     title: 'Become a member',
     text:
-      'Never written a line of code, or already shipping your own projects? There’s a place for you either way. Sign up with IEEE and the Computer Society and you’re one of us: come to a session, bring an idea, find your team.',
+      'Membership is open to every ENIT student, whatever their level. Registering with IEEE and the Computer Society is all it takes to join the chapter and take a full part in its work.',
     cta: 'Join IEEE',
     contact: 'Message us',
     card: { member: 'Member', perks: 'Member benefits', open: 'Open {name}', visit: 'Open' },
