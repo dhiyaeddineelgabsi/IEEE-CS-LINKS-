@@ -1,11 +1,9 @@
 import Seo from '../components/Seo'
 import SectionTitle from '../components/SectionTitle'
-import WorkshopCard from '../components/WorkshopCard'
 import WorkshopCube, { type WorkshopGroup } from '../components/WorkshopCube'
 import { seriesTitles, sortedEvents } from '../data/events'
 import { mandateStart } from '../data/site'
 import { mandate } from '../data/team'
-import { workshops } from '../data/workshops'
 import { useI18n } from '../i18n'
 
 /** This mandate's workshops and bootcamps, newest first; sessions of a series share one box. */
@@ -41,22 +39,8 @@ export default function Workshops() {
         </SectionTitle>
         <ul className="grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
           {mandateWorkshops.map((group) => (
-            <li key={group.key}>
+            <li key={group.key} className="sm:has-[[aria-expanded=true]]:col-span-2">
               <WorkshopCube group={group} />
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* Slides and recordings */}
-      <section aria-labelledby="workshop-resources" className="flex flex-col gap-6">
-        <SectionTitle id="workshop-resources" intro={t.workshops.resourcesIntro}>
-          {t.workshops.resourcesTitle}
-        </SectionTitle>
-        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-          {workshops.map((workshop) => (
-            <li key={workshop.id} className="h-full">
-              <WorkshopCard workshop={workshop} />
             </li>
           ))}
         </ul>

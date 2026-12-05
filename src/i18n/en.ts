@@ -91,11 +91,11 @@ const en: Dictionary = {
     details: 'Details',
   },
   workshops: {
+    noResources: 'Slides and recordings will be shared here soon.',
+    close: 'Close',
     mandate: '{year} mandate workshops',
     mandateIntro: 'Every workshop and bootcamp the current board has run. Open a box for the details.',
     sessions: 'sessions',
-    resourcesTitle: 'Slides & resources',
-    resourcesIntro: 'The material from our sessions, to go over at your own pace.',
     title: 'Our workshops',
     back: 'Workshops',
     kind: 'Workshop',
