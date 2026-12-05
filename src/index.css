@@ -281,7 +281,7 @@ header {
   .spotlight-in, .spotlight-marquee, .beam-sway { animation: none; }
 }
 
-/* Events: the pendant lamp flickers back on whenever another event is picked */
+/* Events: the light under the centred card flickers back on whenever another event is picked */
 @keyframes lamp-flicker {
   0% { opacity: 0.15; }
   12% { opacity: 0.9; }
@@ -290,8 +290,7 @@ header {
   38% { opacity: 0.6; }
   100% { opacity: 1; }
 }
-.lamp-cone > div:first-child > div:first-child { animation: lamp-flicker 0.9s ease-out both; }
-.lamp-bulb { animation: lamp-flicker 0.9s ease-out both; }
+.beam-flicker { animation: lamp-flicker 0.9s ease-out both; }
 @media (prefers-reduced-motion: reduce) {
-  .lamp-cone > div:first-child > div:first-child, .lamp-bulb { animation: none; }
+  .beam-flicker { animation: none; }
 }
