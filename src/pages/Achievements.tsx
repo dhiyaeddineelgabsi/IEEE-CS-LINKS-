@@ -119,6 +119,9 @@ export default function Achievements() {
               )
             })}
           </ol>
+          <p className="relative mx-auto mt-12 w-fit rounded-full border border-dashed border-line bg-page px-4 py-2 text-center text-sm italic text-muted">
+            {t.achievements.more}
+          </p>
         </div>
       )}
     </div>

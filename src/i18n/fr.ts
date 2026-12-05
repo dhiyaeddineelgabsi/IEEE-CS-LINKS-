@@ -308,6 +308,7 @@ const fr = {
     pending: 'Résultats à venir',
     kicker: 'Les jalons du chapitre',
     headline: ['Prix', '& Distinctions'],
+    more: 'Les distinctions manquantes seront ajoutées bientôt.',
     seeProject: 'Voir le projet',
     prevPhoto: 'Photo précédente',
     nextPhoto: 'Photo suivante',

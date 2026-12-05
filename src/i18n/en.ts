@@ -310,6 +310,7 @@ const en: Dictionary = {
     pending: 'Results coming soon',
     kicker: 'Milestones of the chapter',
     headline: ['Awards', '& Honors'],
+    more: 'Missing awards will be added soon.',
     seeProject: 'See the project',
     prevPhoto: 'Previous photo',
     nextPhoto: 'Next photo',

@@ -38,6 +38,7 @@ export const boards: Board[] = [
         role: { fr: 'Chair', en: 'Chair' },
         roleKey: 'chair',
         photo: '/team/chair.webp',
+        funPhoto: '/team/chair-fun.webp',
         github: 'https://github.com/dhiyaeddineelgabsi',
         linkedin: 'https://www.linkedin.com/in/dhiya-eddine-el-gabsi-251003389/',
         nickname: 'el houkouma',
