@@ -6,9 +6,9 @@ const noop = () => () => {}
 /** Where the intro mounts: straight on <body> (so no transformed ancestor traps the fixed cover), only when it should play. */
 const introHost = () => (document.documentElement.classList.contains('intro') ? document.body : null)
 /** When the letters turn orange and dive. */
-const FILL_AT = 1900
-const DURATION = 3500
-const DIVE_AT = 2550 / DURATION
+const FILL_AT = 1050
+const DURATION = 2200
+const DIVE_AT = 1500 / DURATION
 
 /** The "CS" is cut into a grid of frames (over the letters' measured extent), one photo per frame. */
 const COLS = 6
@@ -81,7 +81,7 @@ export default function HeroIntro() {
 
       // Every frame of the letters fills with its photo, in one quick burst, then slowly drifts
       tiles.current?.querySelectorAll('image').forEach((img, n) => {
-        const delay = 120 + ((n * 7) % frames.length) * 22 // scattered order, all in within ~0.5 s
+        const delay = 60 + ((n * 7) % frames.length) * 14 // scattered order, all in within ~0.3 s
         anims.push(
           img.animate(
             [
@@ -97,7 +97,7 @@ export default function HeroIntro() {
       // Then the letters flash orange
       if (orange.current) {
         anims.push(
-          orange.current.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: FILL_AT, easing: 'ease-out', fill: 'forwards' }),
+          orange.current.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: FILL_AT, easing: 'ease-out', fill: 'forwards' }),
         )
       }
 
@@ -125,7 +125,7 @@ export default function HeroIntro() {
       // The orange letters melt away as the dive starts, opening onto the page
       anims.push(
         filled.current!.animate([{ opacity: 1 }, { opacity: 0 }], {
-          duration: 350,
+          duration: 250,
           delay: DURATION * DIVE_AT,
           easing: 'ease-in',
           fill: 'forwards',
