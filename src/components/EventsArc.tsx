@@ -167,12 +167,6 @@ export default function EventsArc({
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      {/* Glow under the centre card */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[70%] w-[min(60rem,90vw)] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgba(250,164,26,0.35),rgba(240,90,26,0.12)_55%,transparent)] blur-2xl"
-      />
-
       <div
         ref={stage}
         role="group"

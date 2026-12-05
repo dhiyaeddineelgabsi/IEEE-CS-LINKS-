@@ -272,13 +272,8 @@ header {
 .spotlight-in { animation: spotlight-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
 @keyframes spotlight-marquee { to { transform: translateX(calc(-50% - 0.25em)); } }
 .spotlight-marquee { animation: spotlight-marquee 26s linear infinite; }
-@keyframes beam-sway {
-  0%, 100% { transform: translateX(-50%) rotate(-7deg); }
-  50% { transform: translateX(-50%) rotate(7deg); }
-}
-.beam-sway { animation: beam-sway 9s ease-in-out infinite; transform-origin: 50% 0; }
 @media (prefers-reduced-motion: reduce) {
-  .spotlight-in, .spotlight-marquee, .beam-sway { animation: none; }
+  .spotlight-in, .spotlight-marquee { animation: none; }
 }
 
 /* Events: the light under the centred card flickers back on whenever another event is picked */
@@ -293,4 +288,22 @@ header {
 .beam-flicker { animation: lamp-flicker 0.9s ease-out both; }
 @media (prefers-reduced-motion: reduce) {
   .beam-flicker { animation: none; }
+}
+
+/* Gold stage spotlight (GoldBeam): warm amber on light pages, soft gold on dark */
+.gold-beam {
+  --beam-hi: rgba(240, 168, 40, 0.42);
+  --beam-mid: rgba(240, 168, 40, 0.16);
+  --beam-lo: rgba(240, 168, 40, 0.05);
+  --beam-core: rgba(250, 190, 70, 0.45);
+  --pool: rgba(240, 160, 30, 0.45);
+  --spark: 214, 140, 20;
+}
+.dark .gold-beam, .gold-beam.on-dark {
+  --beam-hi: rgba(255, 236, 190, 0.55);
+  --beam-mid: rgba(214, 170, 90, 0.2);
+  --beam-lo: rgba(214, 170, 90, 0.06);
+  --beam-core: rgba(255, 244, 214, 0.6);
+  --pool: rgba(255, 196, 90, 0.55);
+  --spark: 255, 214, 130;
 }
