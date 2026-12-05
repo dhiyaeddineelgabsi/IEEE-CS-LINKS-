@@ -227,6 +227,14 @@ html.intro .intro-cover {
 html.intro body {
   overflow: hidden;
 }
+/* Dark cover painted before React mounts the intro (it then takes over). */
+html.intro:not(.intro-live) body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: #020d18;
+}
 /* Hold the hero entrance until the intro is over. */
 html.intro .hero-rise {
   animation-play-state: paused;

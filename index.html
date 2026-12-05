@@ -20,6 +20,11 @@
           !matchMedia('(prefers-reduced-motion: reduce)').matches
         ) {
           document.documentElement.classList.add('intro');
+          // Safety net: if the app never takes over, drop the cover.
+          setTimeout(function () {
+            var h = document.documentElement;
+            if (!h.classList.contains('intro-live')) h.classList.remove('intro');
+          }, 5000);
         }
       } catch (e) {}
     </script>
