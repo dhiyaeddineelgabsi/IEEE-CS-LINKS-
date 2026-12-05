@@ -280,6 +280,7 @@ const fr = {
     intro:
       'Merci à celles et ceux qui soutiennent nos événements et font vivre la communauté tech de l’ENIT.',
     ieee: 'Soutiens IEEE',
+    trusted: 'Ils nous font confiance, partenaires et industrie',
     become: 'Votre logo ici ?',
     becomeCta: 'Devenir partenaire',
   },

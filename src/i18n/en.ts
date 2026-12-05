@@ -281,6 +281,7 @@ const en: Dictionary = {
     intro:
       'Thank you to everyone who supports our events and helps the ENIT tech community thrive.',
     ieee: 'IEEE support',
+    trusted: 'Trusted by partners and the industry',
     become: 'Your logo here?',
     becomeCta: 'Become a partner',
   },
