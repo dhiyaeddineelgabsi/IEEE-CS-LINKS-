@@ -1,13 +1,14 @@
 import { useEffect, useSyncExternalStore } from 'react'
 import { FaVolumeMute, FaVolumeUp } from 'react-icons/fa'
-import { installClickSounds, setSound, soundStore } from '../lib/sound'
+import { installClickSounds, installMusic, setSound, soundStore } from '../lib/sound'
 import { useI18n } from '../i18n'
 
-/** Navbar speaker button: turns the interface sounds on or off (off by default). */
+/** Navbar speaker button: turns the interface sounds and the background music on or off (off by default). */
 export default function SoundToggle() {
   const { t } = useI18n()
   const on = useSyncExternalStore(soundStore.subscribe, soundStore.get, soundStore.server)
   useEffect(() => installClickSounds(), [])
+  useEffect(() => installMusic(), [])
   const Icon = on ? FaVolumeUp : FaVolumeMute
 
   return (

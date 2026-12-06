@@ -1,6 +1,7 @@
 /**
- * Interface sounds, synthesised with the Web Audio API (no audio files).
- * Off by default; the visitor turns them on with the navbar's speaker button
+ * Interface sounds, synthesised with the Web Audio API, plus a background music loop
+ * (`public/audio/background.mp3`, a one-minute excerpt whose end crossfades into its start).
+ * Off by default; the visitor turns both on with the navbar's speaker button
  * (remembered in localStorage). Any clickable element plays "tap" unless it,
  * or an ancestor, names another sound in `data-sound` ("none" for silence);
  * carousels moved by drag or keyboard call `play('swipe')` themselves.
@@ -31,7 +32,12 @@ export function setSound(on: boolean) {
     // storage unavailable: the choice lasts for this visit
   }
   listeners.forEach((fn) => fn())
-  if (on) play('toggle')
+  if (on) {
+    play('toggle')
+    void startMusic()
+  } else {
+    stopMusic()
+  }
 }
 
 function audio(): AudioContext | null {
@@ -120,6 +126,84 @@ export function play(name: SoundName) {
       tone(c, 880, { dur: 0.1, gain: 0.05 })
       tone(c, 1320, { dur: 0.22, gain: 0.05, delay: 0.08 })
       break
+  }
+}
+
+/* ---------------------------------------------------------------- music -- */
+
+const MUSIC_URL = '/audio/background.mp3'
+const MUSIC_VOLUME = 0.22
+const FADE_IN = 2
+const FADE_OUT = 0.8
+
+/** Downloaded and decoded once, only when the music is first turned on. */
+let musicBuffer: Promise<AudioBuffer | null> | null = null
+let music: { src: AudioBufferSourceNode; gain: GainNode } | null = null
+/** The latest intent: loading is async, so a quick on → off must not start the music late. */
+let musicWanted = false
+
+function loadMusic(c: AudioContext) {
+  musicBuffer ??= fetch(MUSIC_URL)
+    .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
+    .then((data) => c.decodeAudioData(data))
+    .catch(() => {
+      musicBuffer = null // try again next time
+      return null
+    })
+  return musicBuffer
+}
+
+async function startMusic() {
+  musicWanted = true
+  const c = audio()
+  if (!c || music) return
+  const buffer = await loadMusic(c)
+  if (!buffer || !musicWanted || music) return
+  // a buffer source loops without the gap an <audio loop> element leaves at each restart
+  const src = c.createBufferSource()
+  src.buffer = buffer
+  src.loop = true
+  const gain = c.createGain()
+  const t = c.currentTime
+  gain.gain.setValueAtTime(0.0001, t)
+  gain.gain.exponentialRampToValueAtTime(MUSIC_VOLUME, t + FADE_IN)
+  src.connect(gain).connect(c.destination)
+  src.start()
+  music = { src, gain }
+}
+
+function stopMusic() {
+  musicWanted = false
+  if (!music || !ctx) return
+  const { src, gain } = music
+  music = null
+  const t = ctx.currentTime
+  gain.gain.cancelScheduledValues(t)
+  gain.gain.setValueAtTime(gain.gain.value, t)
+  gain.gain.linearRampToValueAtTime(0, t + FADE_OUT)
+  src.stop(t + FADE_OUT + 0.05)
+}
+
+/**
+ * Starts the music for visitors who left the sound on last time: browsers only allow audio
+ * after a gesture, so it waits for the first click or key press. Pauses while the tab is hidden.
+ */
+export function installMusic() {
+  const kick = () => {
+    if (enabled) void startMusic()
+  }
+  const onVisibility = () => {
+    if (!ctx) return
+    if (document.hidden) void ctx.suspend()
+    else if (enabled) void ctx.resume()
+  }
+  window.addEventListener('pointerdown', kick, { once: true, capture: true })
+  window.addEventListener('keydown', kick, { once: true, capture: true })
+  document.addEventListener('visibilitychange', onVisibility)
+  return () => {
+    window.removeEventListener('pointerdown', kick, { capture: true })
+    window.removeEventListener('keydown', kick, { capture: true })
+    document.removeEventListener('visibilitychange', onVisibility)
   }
 }
 
