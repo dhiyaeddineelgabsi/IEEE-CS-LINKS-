@@ -14,15 +14,15 @@ The git repo root is this directory (`ieee-cs-enit-links`). The parent folder (`
 npm install
 npm run dev       # vite dev server
 npm run build     # tsc -b, vite build, SSR build, then scripts/prerender.mjs (static HTML for every FR/EN page + sitemap.xml)
-npm run lint      # oxlint (config: .oxlintrc.json)
+npm run lint      # oxlint (config: .oxlintrc.json; rules-of-hooks is an error)
 npm run preview   # serve built dist
 ```
 
-There is no test suite.
+There is no test suite; `npm run build` (which type-checks and prerenders every route) is the check that CI runs after lint. The dev server ignores `dist/` and `dist-ssr/` on purpose: watching them crashes it with EBUSY on Windows during a build.
 
 ## Architecture
 
-- `src/App.tsx` — routes are language-prefixed: `/:lang` (`fr` | `en`) → `LangLayout` validates the segment and wraps the shell (`Navbar`, `Footer`, skip-link, background) in `I18nProvider`; children are `index` (Home), `events`, `events/:slug`, `workshops`, `workshop/:id`, `projects`, `team`. Un-prefixed legacy URLs (`/workshops`) are redirected to `/<detected-lang>/...`; `/` redirects to the detected language (localStorage `lang`, then `navigator.language`, default `en`). SPA fallback is in both `vercel.json` and `public/_redirects`.
+- `src/App.tsx` — routes are language-prefixed: `/:lang` (`fr` | `en`) → `LangLayout` validates the segment and wraps the shell (`Navbar`, `Footer`, skip-link, background) in `I18nProvider`; children are `index` (Home), `events`, `events/archive`, `events/:slug`, `workshops`, `workshop/:id`, `projects`, `team`, `achievements` (the old `about` route redirects to it). Pages are `lazy()`-loaded behind `Suspense`. A new indexable page must also be added to `pages` in `src/routes.ts`, or it won't be prerendered or listed in the sitemap. Un-prefixed legacy URLs (`/workshops`) are redirected to `/<detected-lang>/...`; `/` redirects to the detected language (localStorage `lang`, then `navigator.language`, default `en`). SPA fallback is in both `vercel.json` and `public/_redirects`.
 - **i18n** (`src/i18n/`): `fr.ts` is the source dictionary (its type is `Dictionary`), `en.ts` must match it. Use `const { t, lang, path } = useI18n()`; always build internal links with `path('/workshops')` so the language prefix is kept. Content data uses `Localized` (`{ fr, en }`) fields.
 - **Theming**: light/dark via a `.dark` class on `<html>` (set before paint by an inline script in `index.html`, toggled by `hooks/useTheme`). Components use semantic Tailwind tokens defined in `src/index.css` (`bg-surface`, `bg-surface-2`, `border-line`, `text-fg`, `text-muted`, `text-subtle`, `text-brand`, `text-warn`) instead of `slate-*`/`white`; use `bg-brand-solid` for fixed-colour solid backgrounds. Logos swap with `ThemedImage` (`*-white.png` variants in `public/`).
 - **Content is data-driven** (all in `src/data/`):
@@ -30,7 +30,11 @@ There is no test suite.
   - `site.ts` — home hero stats (derived from `events.ts` + CS member count from the activity report) and `nextEvent` (set it to show the countdown section; `null` hides it).
   - `team.ts`, `projects.ts` — board (public data only: never add phone numbers, IEEE IDs or personal e-mails) and projects.
   - `workshops.ts` — resources (PDF/video/link) per workshop; `WorkshopDetail` renders every workshop generically.
+  - `achievements.ts` — awards shown on `/achievements` (certificate cards; `project` / `eventSlug` link to `projects.ts` / `events.ts`; `pending` shows a "coming soon" badge).
+  - `sponsors.ts` — sponsor/partner logos (transparent WebP in `public/partners/`; only set `url` when confirmed by the chapter).
+  - `intro.ts` — photos for the `HeroIntro` launch animation (`public/intro/`, ≤900 px).
   - `links.ts` — social links.
+- **Drafts**: `__SHOW_DRAFTS__` (compile-time constant from `vite.config.ts`, declared in `src/globals.d.ts`) is `true` everywhere except Vercel production (`VERCEL_ENV=production`). Placeholder content (`draft: true` achievements, team "fun side" placeholders) is gated on it, so it shows in dev and previews but never on the live site.
 - Images: optimised WebP under `public/events/` (+ `events/techx/`), `public/team/`, `public/projects/`, `public/partners/` (≤1600 px wide; originals are not committed). Keep that format and give `<img>` explicit `width`/`height`.
 - Workshop images/PDFs are served from `public/workshops/` and referenced by absolute path (`/workshops/...`).
 - `dist/` is committed/present locally but is build output; don't edit it.
