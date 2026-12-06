@@ -52,7 +52,9 @@ export default function Footer() {
           <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#3a9ad8]/60 to-transparent" />
           <span className="absolute right-[14%] top-[12%] h-[clamp(1.5rem,4vw,3.25rem)] w-[clamp(1.5rem,4vw,3.25rem)] rounded-full bg-[#f4f1e6] shadow-[0_0_30px_8px_rgba(244,241,230,0.25)] [mask-image:radial-gradient(circle_at_70%_35%,transparent_42%,#000_43%)]" />
         </div>
-        <div className="relative h-[clamp(5rem,19.4vw,17rem)] bg-[#001a2c] dark:[filter:drop-shadow(0_-1px_0_rgba(160,215,255,0.55))] [mask-image:url(/footer-skyline.webp)] [mask-position:center_bottom] [mask-repeat:no-repeat] [mask-size:cover]" />
+        {/* Keeps the drawing's own ratio (3200×620) at every width: capping the height made wide
+            screens (> ~1400 px) crop the domes and flag off the top. Phones keep a 5rem floor. */}
+        <div className="relative aspect-[3200/620] min-h-20 w-full bg-[#001a2c] dark:[filter:drop-shadow(0_-1px_0_rgba(160,215,255,0.55))] [mask-image:url(/footer-skyline.webp)] [mask-position:center_bottom] [mask-repeat:no-repeat] [mask-size:cover]" />
       </div>
 
       <div className="relative -mt-px overflow-hidden bg-[#001a2c]">
