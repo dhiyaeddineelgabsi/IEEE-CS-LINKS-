@@ -1,5 +1,3 @@
-import { Link } from 'react-router-dom'
-import { FaArrowRight } from 'react-icons/fa'
 import { sortedEvents, type EventItem } from '../data/events'
 import { useI18n } from '../i18n'
 import EventCard from './EventCard'
@@ -24,7 +22,9 @@ function Showcase({
 
   return (
     <section aria-labelledby={id} className="flex flex-col gap-4 lg:gap-5">
-      <SectionTitle id={id}>{title}</SectionTitle>
+      <SectionTitle id={id} action={cta ? { to: path('/events'), label: t.events.allEvents } : undefined}>
+        {title}
+      </SectionTitle>
       {carousel ? (
         <Carousel label={title}>
           {list.map((event) => (
@@ -39,15 +39,6 @@ function Showcase({
             </li>
           ))}
         </ul>
-      )}
-      {cta && (
-        <Link
-          to={path('/events')}
-          className="group mx-auto inline-flex items-center gap-2 rounded-full border border-line bg-surface px-5 py-2.5 font-display text-sm font-bold text-brand shadow-sm transition-all duration-200 hover:border-brand"
-        >
-          {t.events.allEvents}
-          <FaArrowRight aria-hidden="true" className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
-        </Link>
       )}
     </section>
   )

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { FaChevronLeft, FaChevronRight, FaTimes } from 'react-icons/fa'
 import { useI18n } from '../i18n'
+import { play } from '../lib/sound'
 
 type Props = { images: string[]; label: string }
 
@@ -26,9 +27,17 @@ export default function Lightbox({ images, label }: Props) {
     if (current === null) return
     closeBtn.current?.focus()
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') close()
-      else if (e.key === 'ArrowRight') step(1)
-      else if (e.key === 'ArrowLeft') step(-1)
+      if (e.key === 'Escape') {
+        play('close')
+        close()
+      }
+      else if (e.key === 'ArrowRight') {
+        play('swipe')
+        step(1)
+      } else if (e.key === 'ArrowLeft') {
+        play('swipe')
+        step(-1)
+      }
       else if (e.key === 'Tab') {
         e.preventDefault()
         closeBtn.current?.focus()
@@ -51,7 +60,7 @@ export default function Lightbox({ images, label }: Props) {
             <button
               type="button"
               aria-label={`${label} — ${i + 1} / ${images.length}`}
-              onClick={(e) => {
+              data-sound="open" onClick={(e) => {
                 opener.current = e.currentTarget
                 setCurrent(i)
               }}
@@ -97,7 +106,7 @@ export default function Lightbox({ images, label }: Props) {
               ref={closeBtn}
               type="button"
               aria-label={t.nav.closeMenu}
-              onClick={(e) => {
+              data-sound="close" onClick={(e) => {
                 e.stopPropagation()
                 close()
               }}
@@ -110,7 +119,7 @@ export default function Lightbox({ images, label }: Props) {
                 <button
                   type="button"
                   aria-label="←"
-                  onClick={(e) => {
+                  data-sound="swipe" onClick={(e) => {
                     e.stopPropagation()
                     step(-1)
                   }}
@@ -121,7 +130,7 @@ export default function Lightbox({ images, label }: Props) {
                 <button
                   type="button"
                   aria-label="→"
-                  onClick={(e) => {
+                  data-sound="swipe" onClick={(e) => {
                     e.stopPropagation()
                     step(1)
                   }}

@@ -27,7 +27,7 @@ export default function SocialCard({ link }: { link: SocialLink }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${link.label} — ${link.handle}`}
-      className="group flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-[0_14px_32px_rgba(0,98,155,0.15)] sm:p-5 lg:flex-col lg:gap-4 lg:p-7 lg:text-center"
+      className="group flex items-center gap-4 frame frame-hover p-4 sm:p-5 lg:flex-col lg:gap-4 lg:p-7 lg:text-center"
     >
       <span
         className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-xl text-white lg:h-14 lg:w-14 lg:text-2xl ${chip}`}

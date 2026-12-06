@@ -7,9 +7,11 @@ export const langs = ['fr', 'en'] as const
 export const pages: string[] = [
   '/',
   '/events',
+  '/events/archive',
   '/workshops',
   '/projects',
   '/team',
+  '/achievements',
   ...events.filter(hasDetail).map((ev) => `/events/${ev.slug}`),
   ...workshops.map((w) => `/workshop/${w.id}`),
 ]

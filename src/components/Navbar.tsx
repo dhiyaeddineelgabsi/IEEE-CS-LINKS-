@@ -5,6 +5,7 @@ import { useI18n } from '../i18n'
 import ThemedImage from './ThemedImage'
 import ThemeToggle from './ThemeToggle'
 import LangSwitch from './LangSwitch'
+import SoundToggle from './SoundToggle'
 
 const desktopLink = ({ isActive }: { isActive: boolean }) =>
   `relative z-10 rounded-full px-3 py-1.5 text-sm font-medium transition-colors duration-200 ${
@@ -54,12 +55,20 @@ export default function Navbar() {
     { to: '/workshops', label: t.nav.workshops },
     { to: '/projects', label: t.nav.projects },
     { to: '/team', label: t.nav.team },
+    { to: '/achievements', label: t.nav.achievements },
   ]
+
+  // On the home page, the bar floats transparently over the full-screen video until you scroll.
+  const overHero = !scrolled && !open && /^\/(fr|en)\/?$/.test(pathname)
 
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled ? 'px-3 pt-2' : 'border-b border-line/80 bg-surface/90 backdrop-blur'
+        scrolled
+          ? 'px-3 pt-2'
+          : overHero
+            ? 'dark bg-gradient-to-b from-[#001a2c]/60 to-transparent'
+            : 'border-b border-line/80 bg-surface/90 backdrop-blur'
       }`}
     >
       <nav
@@ -106,6 +115,7 @@ export default function Navbar() {
         <div className="flex items-center gap-0.5 sm:gap-1">
           <LangSwitch />
           <ThemeToggle />
+          <SoundToggle />
           <button
             type="button"
             aria-expanded={open}

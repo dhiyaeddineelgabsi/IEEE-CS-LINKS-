@@ -1,72 +1,88 @@
+import { FaArrowRight } from 'react-icons/fa'
+import { socialLinks } from '../data/links'
 import { ieeeSupporters, sponsors, type Sponsor } from '../data/sponsors'
 import { useI18n } from '../i18n'
-import Reveal from './Reveal'
 import SectionTitle from './SectionTitle'
 
-function LogoCard({ sponsor, size }: { sponsor: Sponsor; size: 'lg' | 'sm' }) {
-  const card = `flex items-center justify-center rounded-2xl border p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${
-    sponsor.onDark ? 'border-white/10 bg-[#00497a]' : 'border-line bg-white'
-  } ${size === 'lg' ? 'h-28' : 'h-20'}`
-  const img = (
+/**
+ * One logo tile, in the logo's real colours. Every tile is the same light plate
+ * (white, or a soft grey in dark mode) so the colours stay true and readable.
+ */
+function LogoCell({ sponsor }: { sponsor: Sponsor }) {
+  // Only tiles that link somewhere react to the pointer
+  const cell = `group flex h-28 items-center justify-center bg-white p-6 dark:bg-[#e8edf3] ${
+    sponsor.url ? 'transition-colors duration-300 hover:bg-[#f1f7fc] dark:hover:bg-white' : ''
+  }`
+  // Wide logos fill the width, tall ones the height, so they carry similar visual weight
+  const wide = sponsor.width / sponsor.height > 2
+  const mark = (
     <img
       src={sponsor.logo}
-      alt={sponsor.url ? '' : sponsor.name}
+      alt={sponsor.name}
       loading="lazy"
       width={sponsor.width}
       height={sponsor.height}
-      className={`w-auto max-w-full rounded-md object-contain ${size === 'lg' ? 'max-h-20' : 'max-h-12'}`}
+      className={`object-contain ${sponsor.url ? 'transition-transform duration-300 group-hover:scale-105' : ''} ${
+        wide ? 'h-auto w-full max-w-[9.5rem]' : 'h-full max-h-16 w-auto'
+      }`}
     />
   )
 
-  return sponsor.url ? (
-    <a
-      href={sponsor.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={sponsor.name}
-      className={card}
-    >
-      {img}
-    </a>
-  ) : (
-    <div className={card}>{img}</div>
+  return (
+    <li className="contents">
+      {sponsor.url ? (
+        <a href={sponsor.url} target="_blank" rel="noopener noreferrer" className={cell}>
+          {mark}
+        </a>
+      ) : (
+        <div className={cell}>{mark}</div>
+      )}
+    </li>
   )
 }
 
+/**
+ * Sponsors and IEEE support under a "Trusted by partners and the industry"
+ * line, in one joined wall of logos on matching tiles, closed by a "become a partner" cell.
+ */
 export default function Sponsors() {
   const { t } = useI18n()
+  const linkedin = socialLinks.find((l) => l.platform === 'linkedin')
 
   return (
-    <section aria-labelledby="sponsors-heading" className="flex flex-col gap-8">
-      <div className="flex flex-col gap-4 lg:gap-5">
-        <SectionTitle id="sponsors-heading">{t.sponsors.title}</SectionTitle>
-        <p className="mx-auto max-w-xl text-center text-sm text-muted">{t.sponsors.intro}</p>
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 lg:gap-4">
-          {sponsors.map((s, i) => (
-            <Reveal
-              as="li"
-              key={s.name}
-              delay={i * 80}
-              className="[&>*]:w-full max-sm:last:odd:col-span-2 max-sm:last:odd:mx-auto max-sm:last:odd:w-[calc(50%-0.375rem)]"
+    <section id="sponsors" aria-labelledby="sponsors-heading" className="flex scroll-mt-24 flex-col gap-6">
+      <SectionTitle id="sponsors-heading" intro={t.sponsors.intro}>
+        {t.sponsors.title}
+      </SectionTitle>
+      <p className="flex items-center gap-4 text-center font-mono text-xs font-bold uppercase tracking-[0.25em] text-muted">
+        <span aria-hidden="true" className="h-px flex-1 bg-line" />
+        {t.sponsors.trusted}
+        <span aria-hidden="true" className="h-px flex-1 bg-line" />
+      </p>
+      <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line shadow-frame sm:grid-cols-3 lg:grid-cols-4">
+        {sponsors.map((s) => (
+          <LogoCell key={s.name} sponsor={s} />
+        ))}
+        {ieeeSupporters.map((s) => (
+          <LogoCell key={s.name} sponsor={s} />
+        ))}
+        {linkedin && (
+          <li className="contents">
+            <a
+              href={linkedin.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex h-28 flex-col items-center justify-center gap-1 bg-white p-5 text-center transition-colors hover:bg-brand-solid dark:bg-[#e8edf3]"
             >
-              <LogoCard sponsor={s} size="lg" />
-            </Reveal>
-          ))}
-        </ul>
-      </div>
-
-      <div className="flex flex-col gap-4">
-        <h3 className="text-center font-display text-sm font-bold uppercase tracking-[0.2em] text-subtle">
-          {t.sponsors.ieee}
-        </h3>
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:gap-4">
-          {ieeeSupporters.map((s, i) => (
-            <Reveal as="li" key={s.name} delay={i * 60} className="[&>*]:w-full">
-              <LogoCard sponsor={s} size="sm" />
-            </Reveal>
-          ))}
-        </ul>
-      </div>
+              <span className="font-display text-sm font-extrabold text-slate-900 group-hover:text-white">{t.sponsors.become}</span>
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-solid group-hover:text-white">
+                {t.sponsors.becomeCta}
+                <FaArrowRight aria-hidden="true" className="h-2.5 w-2.5 transition-transform group-hover:translate-x-0.5" />
+              </span>
+            </a>
+          </li>
+        )}
+      </ul>
     </section>
   )
 }

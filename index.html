@@ -12,6 +12,20 @@
           document.documentElement.classList.add('dark');
         }
       } catch (e) {}
+      // Launch intro: every full load of the home page, motion allowed.
+      try {
+        if (
+          /^\/((fr|en)\/?)?$/.test(location.pathname) &&
+          !matchMedia('(prefers-reduced-motion: reduce)').matches
+        ) {
+          document.documentElement.classList.add('intro');
+          // Safety net: if the app never takes over, drop the cover.
+          setTimeout(function () {
+            var h = document.documentElement;
+            if (!h.classList.contains('intro-live')) h.classList.remove('intro');
+          }, 5000);
+        }
+      } catch (e) {}
     </script>
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

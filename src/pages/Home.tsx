@@ -1,23 +1,36 @@
+import { useMemo } from "react";
 import Reveal from "../components/Reveal";
 import Seo from '../components/Seo'
 import Hero from "../components/Hero";
 import Pillars from "../components/Pillars";
-import NextEvent from "../components/NextEvent";
-import { Highlights, LatestEvents } from "../components/EventsShowcase";
-import ProjectsPreview from "../components/ProjectsPreview";
 import Sponsors from "../components/Sponsors";
-import WorkshopsPreview from "../components/WorkshopsPreview";
-import SectionTitle from "../components/SectionTitle";
-import SocialCard from "../components/SocialCard";
+import AboutPreview from "../components/AboutPreview";
+import JoinSection from "../components/JoinSection";
+import FeaturedMembers from "../components/FeaturedMembers";
+import KeywordBand from "../components/KeywordBand";
 import { socialLinks } from "../data/links";
-import { useI18n } from "../i18n";
 import { SITE_URL } from "../lib/siteUrl";
+import SectionDots from "../components/SectionDots";
+import { useI18n } from "../i18n";
 
+/**
+ * Highlights, latest events, achievements, workshops and projects live on
+ * their own pages; the social links / contacts are in the footer.
+ */
 export default function Home() {
   const { t } = useI18n();
+  const sections = useMemo(() => [
+    { id: "home-top", label: t.nav.home },
+    { id: "home-about", label: t.home.aboutTitle },
+    { id: "home-pillars", label: t.home.pillars },
+    { id: "home-members", label: t.featuredMembers.title },
+    { id: "home-join", label: t.join.title },
+    { id: "home-sponsors", label: t.sponsors.title },
+  ], [t]);
 
   return (
     <>
+      <SectionDots sections={sections} />
       <Seo
         jsonLd={{
           '@context': 'https://schema.org',
@@ -30,48 +43,31 @@ export default function Home() {
           address: { '@type': 'PostalAddress', addressLocality: 'Tunis', addressCountry: 'TN' },
         }}
       />
-      <Hero />
-      <Reveal>
+      <div id="home-top">
+        <Hero />
+      </div>
+      <KeywordBand />
+      <div id="home-about" className="scroll-mt-24">
+        <Reveal>
+          <AboutPreview />
+        </Reveal>
+      </div>
+      <div id="home-pillars" className="scroll-mt-24">
         <Pillars />
-      </Reveal>
-      <Reveal>
-        <NextEvent />
-      </Reveal>
-      <Reveal as="div" className="scroll-mt-24">
-        <div id="highlights" />
-        <Highlights />
-      </Reveal>
-      <Reveal>
-        <LatestEvents />
-      </Reveal>
-      <Reveal>
-        <WorkshopsPreview />
-      </Reveal>
-      <Reveal>
-        <ProjectsPreview />
-      </Reveal>
-      <Reveal>
-        <Sponsors />
-      </Reveal>
-
-      <Reveal>
-        <section
-          id="follow"
-          aria-labelledby="follow-heading"
-          className="flex scroll-mt-24 flex-col gap-4 lg:gap-5"
-        >
-          <SectionTitle id="follow-heading">{t.home.follow}</SectionTitle>
-          <p className="mx-auto max-w-md text-center text-sm text-muted">
-            {t.home.followText}
-          </p>
-
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-5">
-            {socialLinks.map((link) => (
-              <SocialCard key={link.platform} link={link} />
-            ))}
-          </div>
-        </section>
-      </Reveal>
+      </div>
+      <div id="home-members" className="scroll-mt-24">
+        <Reveal>
+          <FeaturedMembers />
+        </Reveal>
+      </div>
+      <div id="home-join" className="scroll-mt-24">
+        <JoinSection />
+      </div>
+      <div id="home-sponsors" className="scroll-mt-24">
+        <Reveal>
+          <Sponsors />
+        </Reveal>
+      </div>
     </>
   );
 }

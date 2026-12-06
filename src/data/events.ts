@@ -50,6 +50,22 @@ export const seriesTitles: Record<string, string> = {
   n8n: 'Introduction to n8n',
 }
 
+/** Short description of a series as a whole (falls back to its first session's summary). */
+export const seriesSummaries: Record<string, Localized> = {
+  'from-theory-to-victory': {
+    fr: 'Bootcamp de programmation compétitive en cinq sessions pour préparer IEEEXtreme : des bases du CP aux structures de données, à la STL et aux algorithmes de recherche et de tri.',
+    en: 'A five-session competitive programming bootcamp to prepare for IEEEXtreme: from CP basics to data structures, the STL, and searching and sorting.',
+  },
+  'aws-ai-essentials': {
+    fr: 'Trois sessions en ligne avec Orange Digital Center : fondamentaux du cloud, services AWS, puis IA et Machine Learning sur AWS.',
+    en: 'Three online sessions with Orange Digital Center: cloud fundamentals, AWS services, then AI and machine learning on AWS.',
+  },
+  n8n: {
+    fr: 'Deux ateliers d’automatisation avec n8n : premiers workflows et bot Telegram, puis intégrations de services et projet de gestion de tâches.',
+    en: 'Two automation workshops with n8n: first workflows and a Telegram bot, then service integrations and a task-management project.',
+  },
+}
+
 const e = (
   slug: string,
   date: string,

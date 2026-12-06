@@ -11,7 +11,7 @@ export default function ThemeToggle() {
   return (
     <button
       type="button"
-      onClick={toggle}
+      data-sound="toggle" onClick={toggle}
       aria-label={isDark ? t.nav.themeToLight : t.nav.themeToDark}
       className="flex h-9 w-9 items-center justify-center rounded-full text-muted transition-colors duration-200 hover:bg-brand/10 hover:text-brand"
     >

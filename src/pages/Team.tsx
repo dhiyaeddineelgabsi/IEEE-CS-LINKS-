@@ -1,50 +1,138 @@
-import TiltCard from "../components/TiltCard";
+import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
 import Seo from '../components/Seo'
-import SectionTitle from "../components/SectionTitle";
-import { mandate, team } from "../data/team";
-import { useI18n } from "../i18n";
+import SectionTitle from '../components/SectionTitle'
+import Reveal from '../components/Reveal'
+import MemberRow from '../components/MemberRow'
+import { boards } from '../data/team'
+import { useI18n } from '../i18n'
 
-export default function Team() {
-  const { lang, t } = useI18n();
+/** Mandate tabs with a sliding indicator (arrow keys move between tabs). */
+function MandateTabs({ value, onChange }: { value: number; onChange: (m: number) => void }) {
+  const { t } = useI18n()
+  const list = useRef<HTMLDivElement>(null)
+  const [pill, setPill] = useState<{ left: number; width: number } | null>(null)
+
+  useLayoutEffect(() => {
+    const el = list.current?.querySelector<HTMLElement>('[aria-selected="true"]')
+    if (el) setPill({ left: el.offsetLeft, width: el.offsetWidth })
+  }, [value])
+
+  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    const i = boards.findIndex((b) => b.mandate === value)
+    const next = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : -2
+    if (next === -2) return
+    const b = boards[(next + boards.length) % boards.length]
+    onChange(b.mandate)
+    list.current?.querySelector<HTMLElement>(`#tab-${b.mandate}`)?.focus()
+  }
 
   return (
-    <div className="flex flex-col gap-8">
+    <div
+      ref={list}
+      role="tablist"
+      aria-label={t.team.mandates}
+      onKeyDown={onKey}
+      className="relative mx-auto flex w-fit items-center gap-1 rounded-full border border-line bg-surface p-1 shadow-sm"
+    >
+      {pill && (
+        <span
+          aria-hidden="true"
+          className="absolute inset-y-1 rounded-full bg-brand-solid transition-all duration-300 ease-out"
+          style={{ left: pill.left, width: pill.width }}
+        />
+      )}
+      {boards.map((b) => {
+        const on = b.mandate === value
+        return (
+          <button
+            key={b.mandate}
+            id={`tab-${b.mandate}`}
+            type="button"
+            role="tab"
+            aria-selected={on}
+            aria-controls="board-panel"
+            tabIndex={on ? 0 : -1}
+            onClick={() => onChange(b.mandate)}
+            className={`relative z-10 rounded-full px-5 py-2 font-display text-sm font-bold transition-colors ${
+              on ? 'text-white' : 'text-muted hover:text-brand'
+            }`}
+          >
+            {t.team.mandateLabel} {b.mandate}
+          </button>
+        )
+      })}
+      {/* the next mandate, announced but not elected yet */}
+      <span className="relative z-10 rounded-full px-4 py-2 font-display text-sm font-bold text-subtle/70" title={t.team.nextSoon}>
+        {boards[0].mandate + 1} · {t.team.soon}
+      </span>
+    </div>
+  )
+}
+
+export default function Team() {
+  const { t } = useI18n()
+  const [mandate, setMandate] = useState(boards[0].mandate)
+  const board = boards.find((b) => b.mandate === mandate) ?? boards[0]
+  const officers = board.members.filter((m) => m.roleKey !== 'advisor' && m.roleKey !== 'contributor')
+  const advisors = board.members.filter((m) => m.roleKey === 'advisor')
+  const contributors = board.members.filter((m) => m.roleKey === 'contributor')
+
+  return (
+    <div className="flex flex-col gap-10">
       <Seo title={t.team.title} description={t.meta.pages.team} path="/team" />
-      <header className="flex flex-col items-center text-center">
-        <h1 className="font-display text-3xl font-extrabold text-fg sm:text-4xl">
-          {t.team.title}
-        </h1>
-        <p className="mt-3 text-sm text-muted sm:text-base">
-          {t.team.intro} {mandate}
-        </p>
+      <header className="flex flex-col items-center gap-6 text-center">
+        <div>
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-brand">{t.team.eyebrow}</p>
+          <h1 className="mt-3 font-display text-3xl font-extrabold text-fg sm:text-4xl">{t.team.title}</h1>
+          <p className="mx-auto mt-3 max-w-xl text-sm text-muted sm:text-base">{t.team.lead}</p>
+        </div>
       </header>
 
-      <section aria-labelledby="board-heading" className="flex flex-col gap-5">
-        <SectionTitle id="board-heading">{mandate}</SectionTitle>
-        <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:gap-6">
-          {team.map((member) => (
-            <TiltCard
-              key={member.name}
-              className="flex flex-col items-center rounded-2xl border border-line bg-surface p-4 text-center shadow-sm hover:border-brand hover:shadow-xl"
-            >
-              <img
-                src={member.photo}
-                alt={member.name}
-                loading="lazy"
-                width={320}
-                height={320}
-                className="aspect-square w-full max-w-[11rem] rounded-full border-4 border-surface object-cover object-top shadow-md ring-2 ring-brand/30"
-              />
-              <h2 className="mt-4 font-display text-base font-bold text-fg">
-                {member.name}
-              </h2>
-              <p className="mt-0.5 text-sm font-medium text-brand">
-                {member.role[lang]}
-              </p>
-            </TiltCard>
-          ))}
-        </ul>
-      </section>
+      <MandateTabs value={mandate} onChange={setMandate} />
+
+      <div id="board-panel" role="tabpanel" aria-labelledby={`tab-${board.mandate}`} className="flex flex-col gap-12">
+        <section aria-labelledby="officers-heading" className="flex flex-col gap-8">
+          <SectionTitle id="officers-heading">
+            {t.team.officers}
+          </SectionTitle>
+
+          <ul key={board.mandate} className="flex flex-col gap-10 sm:gap-12">
+            {officers.map((m, i) => (
+              <Reveal as="li" key={m.name}>
+                <MemberRow member={m} index={i} />
+              </Reveal>
+            ))}
+          </ul>
+        </section>
+
+        {advisors.length > 0 && (
+          <section aria-labelledby="advisor-heading" className="flex flex-col gap-8">
+            <SectionTitle id="advisor-heading">
+              {t.team.advisor}
+            </SectionTitle>
+            <ul className="flex flex-col gap-10">
+              {advisors.map((m, i) => (
+                <Reveal as="li" key={m.name}>
+                  <MemberRow member={m} index={officers.length + i} />
+                </Reveal>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {contributors.length > 0 && (
+          <section aria-labelledby="contributors-heading" className="flex flex-col gap-8">
+            <SectionTitle id="contributors-heading">{t.team.contributors}</SectionTitle>
+            <ul className="flex flex-col gap-10">
+              {contributors.map((m, i) => (
+                <Reveal as="li" key={m.name}>
+                  <MemberRow member={m} index={officers.length + advisors.length + i} />
+                </Reveal>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
     </div>
-  );
+  )
 }

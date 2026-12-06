@@ -12,7 +12,7 @@ export default function EventCard({ event, priority = false }: { event: EventIte
   return (
     <EventLinkWrapper
       event={event}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-[0_12px_28px_rgba(0,98,155,0.14)]"
+      className="group flex h-full flex-col overflow-hidden frame frame-hover"
     >
       <span className="relative block aspect-video w-full overflow-hidden bg-surface-2">
         {event.image ? (
