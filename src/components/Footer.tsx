@@ -13,7 +13,8 @@ const icons: Record<SocialPlatform, typeof FaInstagram> = {
 const MAP_URL = 'https://www.google.com/maps/search/?api=1&query=Ecole+Nationale+d%27Ing%C3%A9nieurs+de+Tunis'
 
 const heading = 'font-mono text-[11px] font-semibold uppercase tracking-[0.3em] text-cs-orange'
-const navLink = 'text-sm text-white/70 transition-colors hover:text-white'
+// py-2 on phones gives each link a ~36 px tap target; desktop keeps the compact list
+const navLink = 'inline-block py-2 text-sm text-white/70 transition-colors hover:text-white lg:py-0'
 
 /**
  * Site footer: the ENIT entrance (portico, flag and pines, traced from a photo)
@@ -101,7 +102,7 @@ export default function Footer() {
                 href={MAP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-start gap-2 text-sm text-white/80 transition-colors hover:text-white"
+                className="group inline-flex items-start gap-2 py-1 text-sm text-white/80 transition-colors hover:text-white lg:py-0"
               >
                 <IoLocationSharp aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-cs-orange" />
                 <span>
@@ -111,7 +112,7 @@ export default function Footer() {
               </a>
               <a
                 href={`mailto:${contactEmail}`}
-                className="inline-flex items-center gap-2 text-sm text-white/80 transition-colors hover:text-white"
+                className="inline-flex items-center gap-2 py-2 text-sm text-white/80 transition-colors hover:text-white lg:py-0"
               >
                 <FaEnvelope aria-hidden="true" className="h-4 w-4 shrink-0 text-cs-orange" />
                 {contactEmail}
@@ -122,7 +123,7 @@ export default function Footer() {
           {/* Pages */}
           <nav aria-label={t.footer.explore} className="flex flex-col items-center gap-3 lg:items-start">
             <p className={heading}>{t.footer.explore}</p>
-            <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 lg:flex-col lg:gap-2">
+            <ul className="flex flex-wrap justify-center gap-x-5 lg:flex-col lg:gap-2">
               {pages.map((p) => (
                 <li key={p.to}>
                   <Link to={p.to} className={navLink}>
@@ -134,15 +135,16 @@ export default function Footer() {
           </nav>
         </div>
 
-        <div className="relative mx-auto flex max-w-xl flex-col items-center gap-4 border-t border-white/10 px-5 py-6 text-center lg:max-w-5xl lg:flex-row lg:justify-between lg:text-left">
+        <div className="relative mx-auto flex max-w-xl flex-col items-center gap-4 border-t border-white/10 px-5 pb-20 pt-6 text-center lg:max-w-5xl lg:pb-6 lg:flex-row lg:justify-between lg:text-left">
           <img src="/enit-branch-white.png" alt={t.footer.branchAlt} width={2481} height={688} loading="lazy" className="h-auto w-36 opacity-80" />
           <p className="text-xs text-white/50">{t.chapter.affiliation}</p>
           <div className="flex flex-col items-center gap-1 text-xs text-white/50 lg:items-end">
-            <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-semibold uppercase tracking-wider lg:justify-end">
+            <nav className="flex flex-wrap items-center justify-center gap-x-5 font-semibold uppercase tracking-wider lg:justify-end lg:gap-x-4">
               {ieeeLinks.map((l, i) => (
                 <span key={l.url} className="flex items-center gap-4">
-                  {i > 0 && <span aria-hidden="true" className="h-1 w-1 rounded-full bg-white/30" />}
-                  <a href={l.url} target="_blank" rel="noopener noreferrer" className="text-white/70 hover:text-white">
+                  {/* separators only on one line (desktop): on phones the links wrap and a dot would start a line */}
+                  {i > 0 && <span aria-hidden="true" className="hidden h-1 w-1 rounded-full bg-white/30 lg:block" />}
+                  <a href={l.url} target="_blank" rel="noopener noreferrer" className="py-2 text-white/70 hover:text-white lg:py-0">
                     {l.label}
                   </a>
                 </span>

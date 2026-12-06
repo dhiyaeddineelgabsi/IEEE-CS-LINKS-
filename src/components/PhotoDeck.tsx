@@ -116,7 +116,7 @@ export default function PhotoDeck({ photos, children }: { photos: DeckPhoto[]; c
             data-sound="swipe" onClick={() => go(i)}
             aria-label={t.home.deckPhoto.replace('{n}', String(i + 1)).replace('{total}', String(n))}
             aria-current={i === front}
-            className={`h-2 rounded-full transition-all duration-300 ${i === front ? 'w-6 bg-cs-orange' : 'w-2 bg-line hover:bg-subtle'}`}
+            className={`relative after:absolute after:-inset-x-1 after:-inset-y-4 h-2 rounded-full transition-all duration-300 ${i === front ? 'w-6 bg-cs-orange' : 'w-2 bg-line hover:bg-subtle'}`}
           />
         ))}
       </div>

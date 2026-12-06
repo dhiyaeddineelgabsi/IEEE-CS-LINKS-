@@ -44,7 +44,9 @@ function Shell() {
   }, [lang])
 
   return (
-    <div className="relative flex min-h-screen flex-col">
+    // overflow-x-clip: full-bleed bands and glows may spill past the screen edge; `html { overflow-x: clip }`
+    // alone is not honoured by mobile browsers, which then widen the layout viewport (and the fixed header).
+    <div className="relative flex min-h-screen flex-col overflow-x-clip">
       <a
         href="#main"
         className="sr-only z-[60] rounded-full bg-brand-solid px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
