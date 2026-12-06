@@ -41,8 +41,8 @@ const fr = {
     language: 'Langue',
     themeToLight: 'Activer le thème clair',
     themeToDark: 'Activer le thème sombre',
-    soundOn: 'Activer les sons',
-    soundOff: 'Couper les sons',
+    soundOn: 'Activer le son et la musique',
+    soundOff: 'Couper le son et la musique',
   },
   home: {
     badge: 'Site officiel',

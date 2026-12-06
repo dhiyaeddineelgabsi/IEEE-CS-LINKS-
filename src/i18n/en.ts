@@ -43,8 +43,8 @@ const en: Dictionary = {
     language: 'Language',
     themeToLight: 'Switch to light theme',
     themeToDark: 'Switch to dark theme',
-    soundOn: 'Turn sounds on',
-    soundOff: 'Turn sounds off',
+    soundOn: 'Turn sound and music on',
+    soundOff: 'Turn sound and music off',
   },
   home: {
     badge: 'Official Website',
