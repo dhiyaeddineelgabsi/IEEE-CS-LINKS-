@@ -88,9 +88,10 @@ export const events: EventItem[] = [
     location: 'Ben Arous Youth Cultural and Sports Center, Ben Arous',
     attendees: 180,
     attendeesApprox: true,
-    image: '/events/techx/audience.webp',
+    image: '/events/techx/group.webp',
     gallery: [
       '/events/techx/speaker.webp',
+      '/events/techx/audience.webp',
       '/events/techx/9465.webp',
       '/events/techx/9441.webp',
       '/events/techx/9489.webp',
