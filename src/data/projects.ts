@@ -43,7 +43,7 @@ export const projects: Project[] = [
     tags: ['n8n', 'Next.js', 'RAG'],
     github: 'https://github.com/Firas-eng-hub/Olivesoft',
     website: 'https://olivesoft-lime.vercel.app/',
-    demo: 'https://we.tl/t-8tOAxsJ4kEOQj4bj',
+    demo: 'https://drive.google.com/drive/folders/1mkd8RQvVdarnyToIE1iqPvGw5BQsZJ0J?usp=sharing',
   },
   {
     id: 'cstam-tunibot',
