@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { FaArrowRight } from "react-icons/fa";
+import { FaArrowDown, FaArrowRight } from "react-icons/fa";
 import EventsArc from "../components/EventsArc";
 import EventBeam from "../components/EventBeam";
 import EventSpotlight from "../components/EventSpotlight";
@@ -12,8 +12,13 @@ import { mandateStart } from "../data/site";
 import { mandate } from "../data/team";
 import { useI18n } from "../i18n";
 
+/** Events kept off the wall (they stay in the archive and the stats). */
+const hiddenFromWall = new Set(["code-it-up-6", "ains-4-pre", "wiempower-2"]);
+
 /** This mandate's events with a real photo (not a Meet capture), newest first: the arc's cards. */
-const photoEvents = sortedEvents.filter((ev) => ev.date >= mandateStart && ev.image && !ev.imageIsScreenshot);
+const photoEvents = sortedEvents.filter(
+  (ev) => ev.date >= mandateStart && ev.image && !ev.imageIsScreenshot && !hiddenFromWall.has(ev.slug),
+);
 
 /** Events page: the upcoming event, this mandate's events, then a way into the archive page. */
 export default function Events() {
@@ -36,7 +41,21 @@ export default function Events() {
           {t.events.past.replace("{year}", String(mandate))}
         </SectionTitle>
         <p className="-mt-2 font-mono text-[11px] uppercase tracking-[0.25em] text-subtle">{t.events.browse}</p>
-        <EventBeam pick={photoEvents[pick].slug}>
+        <EventBeam
+          pick={photoEvents[pick].slug}
+          cue={
+            <button
+              type="button"
+              onClick={() => document.getElementById("event-spotlight")?.scrollIntoView({ behavior: "smooth", block: "start" })}
+              className="group flex flex-col items-center gap-2 font-mono text-[11px] uppercase tracking-[0.25em] text-fg/80 transition-colors hover:text-cs-orange"
+            >
+              {t.events.toDetails}
+              <span className="flex h-11 w-11 items-center justify-center rounded-full border border-cs-orange/60 bg-surface/60 text-cs-orange backdrop-blur motion-safe:animate-bounce group-hover:bg-cs-orange group-hover:text-slate-900">
+                <FaArrowDown aria-hidden="true" className="h-3.5 w-3.5" />
+              </span>
+            </button>
+          }
+        >
           <EventsArc
             items={photoEvents}
             index={pick}

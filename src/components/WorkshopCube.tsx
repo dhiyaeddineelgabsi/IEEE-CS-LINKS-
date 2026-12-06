@@ -5,6 +5,8 @@ import { hasDetail, seriesSummaries, type EventItem } from '../data/events'
 import { workshops, type ResourceKind } from '../data/workshops'
 import { formatEventDate } from '../lib/format'
 import { useI18n } from '../i18n'
+import ClickCursor from './ClickCursor'
+import HoverLabel from './HoverLabel'
 import EventLinkWrapper from './EventLinkWrapper'
 
 export interface WorkshopGroup {
@@ -90,7 +92,7 @@ function Chain({
  * above it. Pure CSS 3D in an orthographic view, so it renders the same on the
  * server.
  */
-export default function WorkshopCube({ group }: { group: WorkshopGroup }) {
+export default function WorkshopCube({ group, hint = false, onOpened }: { group: WorkshopGroup; hint?: boolean; onOpened?: () => void }) {
   const { t, lang } = useI18n()
   const [open, setOpen] = useState(false)
   const [picked, setPicked] = useState<number | null>(null) // session clicked on the box
@@ -141,6 +143,7 @@ export default function WorkshopCube({ group }: { group: WorkshopGroup }) {
   const toggle = () => {
     if (open) return close()
     setOpen(true)
+    onOpened?.()
     // bring the whole opened box (contents included) into view once it has grown
     {
       const still = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -240,7 +243,7 @@ export default function WorkshopCube({ group }: { group: WorkshopGroup }) {
       {/* Closed, the whole box is the button that opens it */}
       <button
         type="button"
-        onClick={toggle}
+        data-sound={open ? 'close' : 'open'} onClick={toggle}
         aria-expanded={open}
         aria-controls={panelId}
         className={`absolute inset-0 z-20 block cursor-pointer focus-visible:outline-none ${open ? 'pointer-events-none' : ''}`}
@@ -249,7 +252,11 @@ export default function WorkshopCube({ group }: { group: WorkshopGroup }) {
           {group.title}, {kind}, {date}
           {where && `, ${where}`}
         </span>
+        <HoverLabel label={t.hints.clickToOpen} disabled={open} />
       </button>
+
+      {/* "click me": a cursor clicking on the closed box's lid, in a loop */}
+      {hint && !open && <ClickCursor className="left-[42%] top-[30%] z-30" />}
 
       {/* Scene origin: box centre; it sinks when open so the contents can rise above it */}
       <div
@@ -365,7 +372,7 @@ export default function WorkshopCube({ group }: { group: WorkshopGroup }) {
           </div>
           <button
             type="button"
-            onClick={close}
+            data-sound="close" onClick={close}
             aria-label={t.workshops.close}
             className="shrink-0 rounded-full border border-line p-2 text-muted transition-colors hover:border-cs-orange hover:text-fg"
           >
@@ -432,15 +439,6 @@ export default function WorkshopCube({ group }: { group: WorkshopGroup }) {
           )}
         </div>
 
-        {n === 1 && (
-          <EventLinkWrapper
-            event={first}
-            className="inline-flex w-fit items-center gap-2 rounded-full bg-cs-orange px-4 py-2 font-display text-xs font-bold text-slate-900 transition-transform hover:-translate-y-0.5"
-          >
-            {hasDetail(first) ? t.events.view : t.events.vtools}
-            {hasDetail(first) ? <FaArrowRight aria-hidden="true" className="h-2.5 w-2.5" /> : <FaExternalLinkAlt aria-hidden="true" className="h-2.5 w-2.5" />}
-          </EventLinkWrapper>
-        )}
       </div>
     </div>
   )

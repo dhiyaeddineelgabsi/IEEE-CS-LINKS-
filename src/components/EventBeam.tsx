@@ -8,7 +8,7 @@ import GoldBeam from './GoldBeam'
  * on the event's detail spread, which the page renders just after this. No text
  * sits in the light. It flickers back on whenever another event is picked.
  */
-export default function EventBeam({ pick, children }: { pick: string; children: ReactNode }) {
+export default function EventBeam({ pick, cue, children }: { pick: string; cue?: ReactNode; children: ReactNode }) {
   // Card centre is the stage centre; the enlarged card reaches 4/3 × scale / 2 of its width below it.
   const top = `calc(${STAGE_H} / 2 + ${CARD_W} * ${(4 / 3) * FOCUS_SCALE * 0.5} - 8px)`
   const width = `calc(${CARD_W} * ${FOCUS_SCALE} - 12px)`
@@ -20,8 +20,8 @@ export default function EventBeam({ pick, children }: { pick: string; children: 
       </div>
 
       <div className="relative z-10">{children}</div>
-      {/* room for the light to open up before the spread */}
-      <div aria-hidden="true" className="h-[clamp(5rem,10vw,8rem)]" />
+      {/* room for the light to open up before the spread (with an optional cue in the light, e.g. a scroll arrow) */}
+      <div className="relative z-10 flex h-[clamp(5rem,10vw,8rem)] items-center justify-center">{cue}</div>
     </div>
   )
 }

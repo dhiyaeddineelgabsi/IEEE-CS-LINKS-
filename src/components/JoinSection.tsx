@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
-import { FaArrowRight, FaCheck, FaExternalLinkAlt } from 'react-icons/fa'
-import { socialLinks } from '../data/links'
+import { FaArrowRight, FaCheck, FaEnvelope, FaExternalLinkAlt } from 'react-icons/fa'
+import { contactEmail } from '../data/links'
 import { useInView } from '../hooks/useInView'
 import { useI18n } from '../i18n'
 
@@ -22,7 +22,8 @@ export default function JoinSection() {
     { title: b.library, url: IEEE_XPLORE },
     ...[b.workshops, b.contests, b.network, b.mentorship, b.projects].map((title) => ({ title })),
   ]
-  const instagram = socialLinks.find((l) => l.platform === 'instagram')
+  // Gmail's web compose page, addressed to the chapter (same as the project-idea card)
+  const mailCompose = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contactEmail)}&su=${encodeURIComponent(t.join.contactSubject)}`
 
   /** Transition timing for one step of the entrance. */
   const at = (ms: number): CSSProperties => ({ transitionDelay: `${ms}ms` })
@@ -61,16 +62,15 @@ export default function JoinSection() {
               {t.join.cta}
               <FaArrowRight aria-hidden="true" className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
             </a>
-            {instagram && (
-              <a
-                href={instagram.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-5 py-2.5 font-display text-sm font-bold text-brand transition-colors hover:border-brand"
-              >
-                {t.join.contact}
-              </a>
-            )}
+            <a
+              href={mailCompose}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-5 py-2.5 font-display text-sm font-bold text-brand transition-colors hover:border-brand"
+            >
+              <FaEnvelope aria-hidden="true" className="h-3.5 w-3.5" />
+              {t.join.contact}
+            </a>
           </div>
         </div>
       </div>

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
-import { FaFacebookF, FaInstagram, FaLinkedinIn } from 'react-icons/fa'
+import { FaEnvelope, FaFacebookF, FaInstagram, FaLinkedinIn } from 'react-icons/fa'
 import { IoLocationSharp } from 'react-icons/io5'
-import { socialLinks, type SocialPlatform } from '../data/links'
+import { contactEmail, socialLinks, type SocialPlatform } from '../data/links'
 import { useI18n } from '../i18n'
 
 const icons: Record<SocialPlatform, typeof FaInstagram> = {
@@ -19,7 +19,7 @@ const navLink = 'text-sm text-white/70 transition-colors hover:text-white'
  * Site footer: the ENIT entrance (portico, flag and pines, traced from a photo)
  * above a wide front staircase with handrails, as a skyline rising out of the page, then contacts,
  * socials and links on a night-blue ground with the school's lettering faintly
- * behind. The colours are fixed, so it looks the same in light and dark mode.
+ * behind. The block keeps its colours in both themes; dark mode adds a night horizon.
  */
 export default function Footer() {
   const { t, path } = useI18n()
@@ -32,12 +32,26 @@ export default function Footer() {
     { to: path('/achievements'), label: t.nav.achievements },
   ]
 
+  /** The IEEE units the chapter belongs to, from the section up to IEEE itself. */
+  const ieeeLinks = [
+    { url: 'https://computer.ieee.tn/', label: t.footer.tunisiaSection },
+    { url: 'https://www.ieeer8.org/', label: t.footer.region8 },
+    { url: 'https://www.computer.org/', label: t.footer.ieeeCs },
+    { url: 'https://www.ieee.org/', label: 'IEEE.org' },
+  ]
+
   return (
     <footer id="contact" className="relative mt-6 scroll-mt-24 text-white">
-      {/* ENIT skyline: a mask in the footer's colour, so it melts into the block below */}
-      {/* (in dark mode a faint rim light keeps the outline readable against the night page) */}
-      <div aria-hidden="true" className="dark:[filter:drop-shadow(0_-1px_0_rgba(140,200,255,0.35))_drop-shadow(0_-8px_18px_rgba(0,98,155,0.35))]">
-        <div className="h-[clamp(5rem,19.4vw,17rem)] bg-[#001a2c] [mask-image:url(/footer-skyline.webp)] [mask-position:center_bottom] [mask-repeat:no-repeat] [mask-size:cover]" />
+      {/* ENIT skyline: a mask in the footer's colour, so it melts into the block below.
+          In dark mode a glowing night horizon sits behind it (a moon too), so the
+          silhouette stands out like it does against the day sky. */}
+      <div aria-hidden="true" className="relative">
+        <div className="pointer-events-none absolute inset-0 hidden overflow-hidden dark:block">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_100%_at_50%_100%,rgba(80,180,240,0.85),rgba(20,120,190,0.45)_40%,rgba(0,98,155,0.15)_65%,transparent_80%)]" />
+          <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#3a9ad8]/60 to-transparent" />
+          <span className="absolute right-[14%] top-[12%] h-[clamp(1.5rem,4vw,3.25rem)] w-[clamp(1.5rem,4vw,3.25rem)] rounded-full bg-[#f4f1e6] shadow-[0_0_30px_8px_rgba(244,241,230,0.25)] [mask-image:radial-gradient(circle_at_70%_35%,transparent_42%,#000_43%)]" />
+        </div>
+        <div className="relative h-[clamp(5rem,19.4vw,17rem)] bg-[#001a2c] dark:[filter:drop-shadow(0_-1px_0_rgba(160,215,255,0.55))] [mask-image:url(/footer-skyline.webp)] [mask-position:center_bottom] [mask-repeat:no-repeat] [mask-size:cover]" />
       </div>
 
       <div className="relative -mt-px overflow-hidden bg-[#001a2c]">
@@ -57,7 +71,6 @@ export default function Footer() {
           <div className="flex flex-col items-center gap-4 lg:items-start">
             <img src="/cs-logo-white.png" alt="IEEE Computer Society" width={820} height={307} loading="lazy" className="h-auto w-40" />
             <p className="-mt-1 font-script text-4xl leading-tight text-white">{t.chapter.slogan}</p>
-            <p className="max-w-xs text-sm leading-relaxed text-white/70">{t.footer.tagline}</p>
             <p className={`${heading} mt-2`}>{t.footer.follow}</p>
             <ul className="flex gap-3">
               {socialLinks.map((link) => {
@@ -96,12 +109,13 @@ export default function Footer() {
                   <span className="block text-xs text-white/50 group-hover:text-cs-orange">{t.footer.map} ↗</span>
                 </span>
               </a>
-              {socialLinks.map((link) => (
-                <a key={link.platform} href={link.url} target="_blank" rel="noopener noreferrer" className={navLink}>
-                  <span className="text-white/40">{link.label} · </span>
-                  {link.handle}
-                </a>
-              ))}
+              <a
+                href={`mailto:${contactEmail}`}
+                className="inline-flex items-center gap-2 text-sm text-white/80 transition-colors hover:text-white"
+              >
+                <FaEnvelope aria-hidden="true" className="h-4 w-4 shrink-0 text-cs-orange" />
+                {contactEmail}
+              </a>
             </address>
           </div>
 
@@ -124,14 +138,15 @@ export default function Footer() {
           <img src="/enit-branch-white.png" alt={t.footer.branchAlt} width={2481} height={688} loading="lazy" className="h-auto w-36 opacity-80" />
           <p className="text-xs text-white/50">{t.chapter.affiliation}</p>
           <div className="flex flex-col items-center gap-1 text-xs text-white/50 lg:items-end">
-            <nav className="flex items-center gap-4 font-semibold uppercase tracking-wider">
-              <a href="https://www.computer.org/" target="_blank" rel="noopener noreferrer" className="text-white/70 hover:text-white">
-                {t.footer.ieeeCs}
-              </a>
-              <span aria-hidden="true" className="h-1 w-1 rounded-full bg-white/30" />
-              <a href="https://www.ieee.org/" target="_blank" rel="noopener noreferrer" className="text-white/70 hover:text-white">
-                IEEE.org
-              </a>
+            <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-semibold uppercase tracking-wider lg:justify-end">
+              {ieeeLinks.map((l, i) => (
+                <span key={l.url} className="flex items-center gap-4">
+                  {i > 0 && <span aria-hidden="true" className="h-1 w-1 rounded-full bg-white/30" />}
+                  <a href={l.url} target="_blank" rel="noopener noreferrer" className="text-white/70 hover:text-white">
+                    {l.label}
+                  </a>
+                </span>
+              ))}
             </nav>
             <p>
               © {new Date().getFullYear()} IEEE CS ENIT · {t.footer.rights}

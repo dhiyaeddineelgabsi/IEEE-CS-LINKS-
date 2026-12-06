@@ -3,11 +3,6 @@ import { FaCheck, FaEnvelope, FaGoogle, FaMicrosoft, FaRegCopy } from 'react-ico
 import { contactEmail } from '../data/links'
 import { useI18n } from '../i18n'
 
-/** Folder greys tinted IEEE blue, built like the project folders (see ProjectFolder). */
-const tint = (share: number, base: string) => `color-mix(in srgb, #00629b ${share}%, ${base})`
-const BACK = tint(55, '#2a2c31')
-const FRONT = tint(32, '#1f2125')
-
 /**
  * "Got a project idea?" call to action. The button opens a panel beside the card that
  * starts a new e-mail to the chapter (address already in the To field, subject
@@ -66,80 +61,58 @@ export default function ProjectIdea() {
           : 'grid-rows-[auto_0fr] gap-0 md:grid-cols-[minmax(0,32rem)_0rem]'
       }`}
     >
-      {/* the same folder as the projects': back sheet + tab, a sheet sticking out, front pocket + tab */}
-      <section aria-labelledby="idea-heading" className="relative mx-auto w-full max-w-lg pt-8 text-left text-white">
+      {/* a glass folder: a muted back sheet, the idea sheet peeking out and a frosted front pocket */}
+      <section aria-labelledby="idea-heading" className="relative mx-auto w-full max-w-lg pt-10 text-left text-white">
+        {/* back sheet + its tab */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 top-8 rounded-2xl rounded-tr-none shadow-[inset_0_1.5px_0_rgba(255,255,255,0.4),0_30px_60px_-30px_rgba(0,0,0,0.8)]"
-          style={{ background: `linear-gradient(to bottom, ${BACK}, ${tint(30, '#141518')} 55%)` }}
+          className="absolute inset-x-[3%] bottom-3 top-10 rounded-[1.75rem] bg-gradient-to-b from-[#3d5a73] to-[#233a4f] shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_24px_48px_-28px_rgba(0,0,0,0.6)]"
         />
         <div
           aria-hidden="true"
-          className="absolute right-0 top-0 h-8 w-[34%] rounded-t-2xl shadow-[inset_0_1.5px_0_rgba(255,255,255,0.4)]"
-          style={{ background: BACK }}
+          className="absolute left-[3%] top-4 h-10 w-[46%] rounded-t-[1.5rem] bg-[#3d5a73] shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]"
+        />
+
+        {/* the idea sheet, blurred by the glass where it goes behind the pocket */}
+        <div
+          aria-hidden="true"
+          className="absolute left-[30%] top-6 flex h-36 w-[34%] -rotate-3 items-start justify-center overflow-hidden rounded-xl bg-[#fbfaf5] pt-3 shadow-[0_10px_30px_rgba(0,0,0,0.35)]"
+          style={{ backgroundImage: 'repeating-linear-gradient(to bottom, transparent 0 15px, rgba(0,98,155,0.18) 15px 16px)', backgroundPosition: '0 22px' }}
         >
-          <span className="absolute right-4 top-2.5 h-0 w-0 border-x-[6px] border-b-[10px] border-x-transparent border-b-[#f7c948]" />
+          <img src="/projects/idea-lamp.webp" alt="" width={427} height={480} loading="lazy" className="w-14 drop-shadow-[0_0_18px_rgba(247,201,72,0.5)]" />
         </div>
-        <span
-          aria-hidden="true"
-          className="absolute right-[34%] top-4 h-4 w-4"
-          style={{ background: `radial-gradient(circle at 0 0, transparent 1rem, ${BACK} 1rem)` }}
-        />
-        <span aria-hidden="true" className="absolute left-4 top-10 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-white/55">
-          {c.subject}
-        </span>
 
-        {/* the idea, a ruled sheet waiting in the folder */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-[5%] top-[3.75rem] h-20 rounded-lg bg-[#fbfaf5] shadow-[0_-8px_30px_rgba(0,0,0,0.45)]"
-          style={{ backgroundImage: 'repeating-linear-gradient(to bottom, transparent 0 15px, rgba(0,98,155,0.2) 15px 16px)', backgroundPosition: '0 20px' }}
-        />
-
-        <div
-          className="relative mx-[1.2%] mt-[5rem] rounded-b-2xl rounded-tl-2xl shadow-[inset_0_1.5px_0_rgba(255,255,255,0.22),0_-12px_40px_-10px_rgba(0,0,0,0.6)]"
-          style={{ background: `linear-gradient(to bottom, ${FRONT}, ${tint(16, '#111214')})` }}
-        >
+        {/* frosted front pocket: a slanted tab on the left, the body under it */}
+        <div className="relative mt-[4.5rem]">
           <div
             aria-hidden="true"
-            className="absolute bottom-full right-0 h-7 w-[68%] rounded-t-2xl shadow-[inset_0_1.5px_0_rgba(255,255,255,0.22)]"
-            style={{ background: FRONT }}
-          />
-          <span
-            aria-hidden="true"
-            className="absolute -top-4 right-[68%] h-4 w-4"
-            style={{ background: `radial-gradient(circle at 0 0, transparent 1rem, ${FRONT} 1rem)` }}
-          />
-          {/* postmark, on the pocket's tab */}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-11 right-4 flex h-16 w-16 rotate-12 items-center justify-center rounded-full border-2 border-dashed border-[#f7c948]/70 p-2 text-center font-mono text-[8px] font-bold uppercase leading-tight tracking-wider text-[#f7c948]/90"
+            className="absolute bottom-full left-0 h-8 w-[52%] rounded-tl-[1.5rem] bg-white/[0.14] backdrop-blur-xl [clip-path:polygon(0_0,88%_0,100%_100%,0_100%)]"
           >
-            {c.stamp}
-          </span>
-
-          <div className="relative grid grid-cols-[auto_1fr] items-center gap-4 p-5 sm:gap-5 sm:p-6">
-            <img src="/projects/idea-lamp.webp" alt="" width={427} height={480} loading="lazy" className="w-16 -rotate-6 drop-shadow-[0_0_24px_rgba(247,201,72,0.35)] sm:w-20" />
-            <div>
+            <span className="absolute inset-x-6 top-0 h-px bg-white/60" />
+          </div>
+          <div className="relative rounded-b-[1.75rem] rounded-tr-[1.75rem] border-x border-b border-white/25 bg-gradient-to-b from-white/[0.14] to-white/[0.06] shadow-[0_24px_48px_-28px_rgba(0,0,0,0.6)] backdrop-blur-xl backdrop-saturate-150">
+            <span aria-hidden="true" className="absolute left-[52%] right-6 top-0 h-px bg-white/60" />
+            <div className="relative p-6 sm:p-7">
               <h2 id="idea-heading" className="font-hand text-3xl font-bold leading-none text-[#f7c948] sm:text-4xl">
                 {c.title}
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-white/70">{c.text}</p>
-              <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+              <p className="mt-2 max-w-sm text-sm leading-relaxed text-white/80">{c.text}</p>
+              <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
                 <button
                   type="button"
                   aria-expanded={open}
                   aria-controls={panelId}
-                  onClick={() => setOpen((v) => !v)}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#f7c948] px-4 py-2 font-display text-sm font-bold text-[#1a1404] shadow-[0_6px_18px_-6px_rgba(247,201,72,0.6)] transition hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  data-sound={open ? 'close' : 'open'} onClick={() => setOpen((v) => !v)}
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#f7c948] px-4 py-2 font-display text-sm font-bold text-[#1a1404] transition hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   <FaEnvelope aria-hidden="true" className="h-3.5 w-3.5" />
                   {c.cta}
                 </button>
-                <span className="font-mono text-xs text-white/50">{c.addressee}</span>
+                <span className="font-mono text-xs text-white/55">{c.addressee}</span>
               </div>
             </div>
           </div>
+
         </div>
       </section>
 
@@ -158,7 +131,7 @@ export default function ProjectIdea() {
             <span className="flex-1 truncate font-mono text-sm text-fg">{contactEmail}</span>
             <button
               type="button"
-              onClick={copy}
+              data-sound="success" onClick={copy}
               aria-label={copied ? c.copied : c.copy}
               title={copied ? c.copied : c.copy}
               className="flex h-7 w-7 items-center justify-center rounded-md text-muted transition hover:bg-surface hover:text-brand"

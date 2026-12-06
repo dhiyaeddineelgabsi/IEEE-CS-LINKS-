@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { projects } from '../data/projects'
 import { useI18n } from '../i18n'
+import ClickCursor from './ClickCursor'
+import HoverLabel from './HoverLabel'
 import ProjectFolder from './ProjectFolder'
 
 const face =
@@ -15,9 +17,11 @@ const face =
  * faces; the browser only draws the one turned towards the viewer.
  */
 export default function ProjectStack() {
-  const { lang } = useI18n()
+  const { t, lang } = useI18n()
   const listRef = useRef<HTMLUListElement>(null)
   const [open, setOpen] = useState<{ index: number; origin: HTMLElement } | null>(null)
+  // the clicking cursor on the first slab stays until a project has been opened once
+  const [opened, setOpened] = useState(false)
 
   useEffect(() => {
     const list = listRef.current
@@ -60,7 +64,10 @@ export default function ProjectStack() {
             <button
               type="button"
               aria-haspopup="dialog"
-              onClick={(e) => setOpen({ index, origin: e.currentTarget })}
+              data-sound="open" onClick={(e) => {
+                setOpen({ index, origin: e.currentTarget })
+                setOpened(true)
+              }}
               className="group relative block w-full cursor-pointer rounded-sm text-left [transform-style:preserve-3d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
             >
               {/* top face: seen when the slab is below eye level */}
@@ -82,6 +89,11 @@ export default function ProjectStack() {
                 <span className="font-display font-bold">{project.name}</span>
                 <span className="truncate opacity-85">{project.tagline[lang]}</span>
               </span>
+              <HoverLabel label={t.hints.clickToOpen} />
+              {/* "click me": a cursor gliding onto the first slab and clicking, in a loop */}
+              {index === 0 && !opened && (
+                <ClickCursor className="right-[14%] top-1/2 [transform:translateZ(2px)]" />
+              )}
             </button>
           </li>
         ))}

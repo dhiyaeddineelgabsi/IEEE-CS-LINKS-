@@ -1,13 +1,13 @@
 import { useState } from 'react'
-import { FaGithub, FaIdBadge, FaLinkedinIn, FaSyncAlt } from 'react-icons/fa'
+import { FaGithub, FaLinkedinIn, FaSyncAlt } from 'react-icons/fa'
 import type { TeamMember } from '../data/team'
 import { useI18n } from '../i18n'
 import { StarDoodle } from './Doodles'
 
-/** True when the member has a fun side to show (drafts show a placeholder outside production). */
-export const hasFunSide = (m: TeamMember) => Boolean(m.nickname || m.fun) || __SHOW_DRAFTS__
+/** True when the member has a fun side to show (drafts show a placeholder outside production; never the advisor). */
+export const hasFunSide = (m: TeamMember) => !['advisor', 'contributor'].includes(m.roleKey) && (Boolean(m.nickname) || __SHOW_DRAFTS__)
 
-/** Double-sided card: professional front (photo + role), fun back (nickname + fun fact). */
+/** Double-sided card: professional front (photo + role), fun back (nickname). */
 export function FlipCard({ member, className = '' }: { member: TeamMember; className?: string }) {
   const { t, lang } = useI18n()
   const [flipped, setFlipped] = useState(false)
@@ -32,7 +32,7 @@ export function FlipCard({ member, className = '' }: { member: TeamMember; class
   return (
     <button
       type="button"
-      onClick={() => setFlipped((f) => !f)}
+      data-sound="flip" onClick={() => setFlipped((f) => !f)}
       aria-pressed={flipped}
       aria-label={`${t.team.funFlip} ${member.name}`}
       className={`flip-hover relative block aspect-[4/5] [perspective:1000px] ${className}`}
@@ -42,13 +42,22 @@ export function FlipCard({ member, className = '' }: { member: TeamMember; class
         className="badge-flip absolute inset-0 block"
       >
         {front}
+        {member.funPhoto ? (
+          <span className="badge-face badge-back absolute inset-0 overflow-hidden rounded-2xl border-4 border-cs-orange bg-surface shadow-xl">
+            <img src={member.funPhoto} alt="" loading="lazy" width={640} height={640} className="h-full w-full object-cover object-top" />
+            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-3 pb-3 pt-12 text-left">
+              <span className="block font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-cs-orange">{t.team.aka}</span>
+              <span className="block font-display text-lg font-extrabold leading-tight text-white">{member.nickname ?? t.team.nicknameSoon}</span>
+            </span>
+          </span>
+        ) : (
         <span className="badge-face badge-back absolute inset-0 flex flex-col items-center justify-center gap-2 overflow-hidden rounded-2xl border-4 border-surface bg-gradient-to-br from-cs-orange to-[#e07b00] p-4 text-center text-slate-900 shadow-xl">
           <StarDoodle className="absolute -left-4 -top-4 h-16 w-16 -rotate-12 text-white/50" />
           <img src={member.photo} alt="" loading="lazy" width={320} height={320} className="h-14 w-14 rounded-full border-2 border-white object-cover object-top" />
           <span className="font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-slate-900/70">{t.team.aka}</span>
           <span className="font-display text-2xl font-extrabold leading-tight">{member.nickname ?? t.team.nicknameSoon}</span>
-          <span className="text-xs leading-snug text-slate-900/80">{member.fun ? member.fun[lang] : t.team.funSoon}</span>
         </span>
+        )}
       </span>
     </button>
   )
@@ -81,15 +90,7 @@ function Social({ href, label, Icon }: { href?: string; label: string; Icon: typ
  * double-sided card overlapping the band, and a mini profile card with links.
  * Rows alternate sides.
  */
-export default function MemberRow({
-  member,
-  index,
-  onBadge,
-}: {
-  member: TeamMember
-  index: number
-  onBadge: () => void
-}) {
+export default function MemberRow({ member, index }: { member: TeamMember; index: number }) {
   const { t, lang } = useI18n()
   const right = index % 2 === 1
   const [first, ...rest] = member.name.split(' ')
@@ -133,17 +134,8 @@ export default function MemberRow({
               {member.bio ? member.bio[lang] : t.team.roles[member.roleKey]}
             </p>
             <div className="mt-3 flex items-center gap-2">
-              <Social href={member.github} label="GitHub" Icon={FaGithub} />
+              {(member.github || !['advisor', 'contributor'].includes(member.roleKey)) && <Social href={member.github} label="GitHub" Icon={FaGithub} />}
               <Social href={member.linkedin} label="LinkedIn" Icon={FaLinkedinIn} />
-              <button
-                type="button"
-                onClick={onBadge}
-                aria-haspopup="dialog"
-                className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-xs font-bold text-brand transition-colors hover:border-brand"
-              >
-                <FaIdBadge aria-hidden="true" className="h-3.5 w-3.5" />
-                {t.team.badge}
-              </button>
             </div>
           </div>
         </div>

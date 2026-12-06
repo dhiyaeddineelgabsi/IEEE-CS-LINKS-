@@ -13,14 +13,37 @@ export interface NextEvent {
   date: string
   location?: string
   url?: string
-  /** Optional poster/cover under /public, shown on the events page. */
-  image?: string
+  /** Optional photo/poster under /public (WebP, ≤1600 px), shown beside the details on the events page. */
+  image?: { src: string; width: number; height: number; alt: Localized }
   /** Optional one-line pitch, shown on the events page. */
   description?: Localized
 }
 
-/** Set to an event to display the "Next event" countdown; `null` hides the section. */
-export const nextEvent: NextEvent | null = null
+/**
+ * End of the event's day (23:59:59 in the event's own UTC offset): the event
+ * stays on the site until then, after which the "coming soon" text comes back.
+ */
+export function eventDayEnd(ev: NextEvent): number {
+  const offset = ev.date.slice(19) // e.g. "+01:00" ("" for a local time)
+  return new Date(`${ev.date.slice(0, 10)}T23:59:59${offset}`).getTime()
+}
+
+/**
+ * Set to an event to display the "Next event" countdown; `null` hides the section.
+ * It disappears by itself the day after the event, so it can be left in place.
+ */
+export const nextEvent: NextEvent | null = {
+  name: 'Visite du data center Dataxion',
+  date: '2026-12-09T14:00:00+01:00',
+  location: 'Dataxion',
+  description: { fr: 'Participation gratuite.', en: 'Free to attend.' },
+  image: {
+    src: '/events/upcoming/dataxion.webp',
+    width: 1401,
+    height: 793,
+    alt: { fr: 'Le bâtiment du data center Dataxion', en: 'The Dataxion data center building' },
+  },
+}
 
 /** IEEE Computer Society members of the branch, from the 2025-26 activity report. */
 const csMembers = 101

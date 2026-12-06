@@ -5,6 +5,7 @@ import { useI18n } from '../i18n'
 import ThemedImage from './ThemedImage'
 import ThemeToggle from './ThemeToggle'
 import LangSwitch from './LangSwitch'
+import SoundToggle from './SoundToggle'
 
 const desktopLink = ({ isActive }: { isActive: boolean }) =>
   `relative z-10 rounded-full px-3 py-1.5 text-sm font-medium transition-colors duration-200 ${
@@ -114,6 +115,7 @@ export default function Navbar() {
         <div className="flex items-center gap-0.5 sm:gap-1">
           <LangSwitch />
           <ThemeToggle />
+          <SoundToggle />
           <button
             type="button"
             aria-expanded={open}

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import Seo from '../components/Seo'
 import SectionTitle from '../components/SectionTitle'
 import WorkshopCube, { type WorkshopGroup } from '../components/WorkshopCube'
@@ -23,6 +24,7 @@ const mandateWorkshops: WorkshopGroup[] = (() => {
 
 export default function Workshops() {
   const { t } = useI18n()
+  const [opened, setOpened] = useState(false)
 
   return (
     <div className="flex flex-col gap-12 sm:gap-16">
@@ -36,21 +38,15 @@ export default function Workshops() {
       <section aria-labelledby="mandate-workshops" className="flex flex-col gap-6">
         <SectionTitle
           id="mandate-workshops"
-          intro={
-            <>
-              {t.workshops.mandateIntro}{' '}
-              <span className="font-bold text-[#ff8a00] [text-shadow:0_0_6px_rgba(255,138,0,0.55),0_0_16px_rgba(255,110,0,0.35)] dark:text-[#ffa31a] dark:[text-shadow:0_0_8px_rgba(255,150,30,0.8),0_0_22px_rgba(255,120,0,0.5)]">
-                {t.workshops.openHint}
-              </span>
-            </>
-          }
+          intro={t.workshops.mandateIntro}
         >
           {t.workshops.mandate.replace('{year}', String(mandate))}
         </SectionTitle>
         <ul className="grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
-          {mandateWorkshops.map((group) => (
+          {mandateWorkshops.map((group, i) => (
             <li key={group.key} className="sm:has-[[aria-expanded=true]]:col-span-2">
-              <WorkshopCube group={group} />
+              {/* the first box shows a clicking cursor until any box has been opened */}
+              <WorkshopCube group={group} hint={i === 0 && !opened} onOpened={() => setOpened(true)} />
             </li>
           ))}
         </ul>

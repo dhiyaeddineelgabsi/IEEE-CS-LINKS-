@@ -98,7 +98,7 @@ export default function PhotoDeck({ photos, children }: { photos: DeckPhoto[]; c
         })}
         <button
           type="button"
-          onClick={next}
+          data-sound="swipe" onClick={next}
           aria-label={t.home.deckNext}
           className="absolute inset-x-[5%] top-[14%] z-50 aspect-[3/2] cursor-pointer rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cs-orange"
         />
@@ -113,7 +113,7 @@ export default function PhotoDeck({ photos, children }: { photos: DeckPhoto[]; c
           <button
             key={p.src}
             type="button"
-            onClick={() => go(i)}
+            data-sound="swipe" onClick={() => go(i)}
             aria-label={t.home.deckPhoto.replace('{n}', String(i + 1)).replace('{total}', String(n))}
             aria-current={i === front}
             className={`h-2 rounded-full transition-all duration-300 ${i === front ? 'w-6 bg-cs-orange' : 'w-2 bg-line hover:bg-subtle'}`}
