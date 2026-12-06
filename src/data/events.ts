@@ -90,6 +90,7 @@ export const events: EventItem[] = [
     attendeesApprox: true,
     image: '/events/techx/group.webp',
     gallery: [
+      '/events/techx/workshop.webp',
       '/events/techx/speaker.webp',
       '/events/techx/audience.webp',
       '/events/techx/9465.webp',
