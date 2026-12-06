@@ -99,15 +99,17 @@ export default function Hero() {
             className="h-full w-full object-cover"
           />
         )}
-        <div className="absolute inset-0 bg-[#002a45]/45" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,34,56,0.35)_0%,rgba(0,20,36,0.85)_100%)]" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#001a2c]/70 via-transparent to-[#001a2c]/80" />
-        <div className="absolute inset-0 opacity-20 [background-image:radial-gradient(circle,rgba(255,255,255,0.35)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]" />
+        {/* Light overlays: the video stays clear; just enough tint, vignette and top/bottom shade
+            for the navbar, the title and the stats to read (the text also has its own shadow). */}
+        <div className="absolute inset-0 bg-[#002a45]/15" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,34,56,0.05)_0%,rgba(0,20,36,0.5)_100%)]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#001a2c]/55 via-transparent to-[#001a2c]/60" />
+        <div className="absolute inset-0 opacity-10 [background-image:radial-gradient(circle,rgba(255,255,255,0.35)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]" />
       </div>
 
       <div
         ref={content}
-        className="hero-content relative z-10 mx-auto flex h-full max-w-5xl flex-col items-center justify-center px-5 pb-28 pt-24 text-center [text-shadow:0_2px_18px_rgba(0,20,40,0.6)]"
+        className="hero-content relative z-10 mx-auto flex h-full max-w-5xl flex-col items-center justify-center px-5 pb-28 pt-24 text-center [text-shadow:0_1px_3px_rgba(0,15,30,0.55),0_2px_18px_rgba(0,20,40,0.6)]"
       >
         <h1
           id="page-title"
