@@ -165,7 +165,7 @@ export default function WorkshopCube({ group, hint = false, onOpened }: { group:
     if (box && lit) box.scrollTo({ top: lit.offsetTop - 80, behavior: 'smooth' })
   }, [light])
 
-  const detail = 'flex items-center gap-1.5 text-[calc(var(--b)*0.065)] font-medium leading-tight text-muted'
+  const detail = 'flex items-center gap-1.5 text-[calc(var(--b)*0.072)] font-medium leading-tight text-muted'
 
   /** What a leaf (or a side of the closed box) shows. */
   const render = (leaf: Leaf) => {
@@ -232,13 +232,14 @@ export default function WorkshopCube({ group, hint = false, onOpened }: { group:
   }
 
   const turn = open
-    ? '[transform:scale(1.06)_rotateX(-28deg)_rotateY(-45deg)] sm:[transform:scale(1.15)_rotateX(-28deg)_rotateY(-45deg)]' // a little bigger once unfolded
+    ? // phones: the cube is already large (40vw), so the unfolded faces are scaled down to stay on screen
+      '[transform:scale(0.86)_rotateX(-28deg)_rotateY(-45deg)] sm:[transform:scale(1.15)_rotateX(-28deg)_rotateY(-45deg)]'
     : '[transform:rotateX(-32deg)_rotateY(-45deg)] group-hover:[transform:rotateX(-32deg)_rotateY(-37deg)] group-has-[:focus-visible]:[transform:rotateX(-32deg)_rotateY(-37deg)]'
 
   return (
     <div
       ref={root}
-      className={`group relative w-full overflow-hidden transition-[height] duration-700 ${ease} [--b:clamp(7.5rem,24vw,11.5rem)] [--h:calc(var(--b)*0.82)] sm:[--b:clamp(7.5rem,15vw,11.5rem)] ${open ? 'h-[max(calc(var(--b)*4),32rem)] sm:h-[max(calc(var(--b)*3.3),30rem)]' : 'h-[calc(var(--b)*2.15)]'}`}
+      className={`group relative w-full overflow-hidden transition-[height] duration-700 ${ease} [--b:clamp(7.5rem,40vw,11.5rem)] [--h:calc(var(--b)*0.82)] sm:[--b:clamp(7.5rem,15vw,11.5rem)] ${open ? 'h-[max(calc(var(--b)*4),32rem)] sm:h-[max(calc(var(--b)*3.3),30rem)]' : 'h-[calc(var(--b)*2.15)]'}`}
     >
       {/* Closed, the whole box is the button that opens it */}
       <button

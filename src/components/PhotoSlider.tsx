@@ -61,7 +61,7 @@ export default function PhotoSlider({ photos, className = 'aspect-[3/2]' }: { ph
                 data-sound="swipe" onClick={() => go(i)}
                 aria-label={`${i + 1} / ${photos.length}`}
                 aria-current={i === index}
-                className={`h-1.5 rounded-full transition-all ${i === index ? 'w-5 bg-white' : 'w-1.5 bg-white/50 hover:bg-white/80'}`}
+                className={`relative after:absolute after:-inset-x-1 after:-inset-y-4 h-1.5 rounded-full transition-all ${i === index ? 'w-5 bg-white' : 'w-1.5 bg-white/50 hover:bg-white/80'}`}
               />
             ))}
           </div>

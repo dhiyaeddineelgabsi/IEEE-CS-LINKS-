@@ -209,7 +209,7 @@ export default function Tesseract({ years, counts, selected, onSelect, labelledB
               aria-pressed={on}
               onClick={() => onSelect(year)}
               style={{ left: `${beamX(i, years.length) * 100}%` }}
-              className={`absolute bottom-2 -translate-x-1/2 rounded-md px-1 py-0.5 font-mono text-[11px] transition-all sm:px-1.5 sm:text-sm ${
+              className={`absolute bottom-2 -translate-x-1/2 rounded-md px-1 py-0.5 font-mono after:absolute after:-inset-x-0.5 after:-inset-y-2.5 text-[11px] transition-all sm:px-1.5 sm:text-sm ${
                 on
                   ? 'scale-110 font-bold text-[#faa41a]'
                   : framed
