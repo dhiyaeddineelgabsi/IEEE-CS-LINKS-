@@ -1,16 +1,15 @@
 /**
  * Interface sounds, synthesised with the Web Audio API, plus a background music loop
  * (`public/audio/background.mp3`, a one-minute excerpt whose end crossfades into its start).
- * Off by default; the visitor turns both on with the navbar's speaker button
- * (remembered in localStorage). Any clickable element plays "tap" unless it,
+ * Every visit starts muted: only the navbar's speaker button turns both on (the choice is
+ * not remembered, so nothing plays until the visitor asks). Any clickable element plays "tap" unless it,
  * or an ancestor, names another sound in `data-sound` ("none" for silence);
  * carousels moved by drag or keyboard call `play('swipe')` themselves.
  */
 export type SoundName = 'tap' | 'swipe' | 'flip' | 'open' | 'close' | 'toggle' | 'success'
 
-const KEY = 'sound'
 const listeners = new Set<() => void>()
-let enabled = typeof localStorage !== 'undefined' && localStorage.getItem(KEY) === 'on'
+let enabled = false
 let ctx: AudioContext | null = null
 
 export const soundStore = {
@@ -26,11 +25,6 @@ export const soundStore = {
 
 export function setSound(on: boolean) {
   enabled = on
-  try {
-    localStorage.setItem(KEY, on ? 'on' : 'off')
-  } catch {
-    // storage unavailable: the choice lasts for this visit
-  }
   listeners.forEach((fn) => fn())
   if (on) {
     play('toggle')
@@ -184,25 +178,15 @@ function stopMusic() {
   src.stop(t + FADE_OUT + 0.05)
 }
 
-/**
- * Starts the music for visitors who left the sound on last time: browsers only allow audio
- * after a gesture, so it waits for the first click or key press. Pauses while the tab is hidden.
- */
+/** Pauses the music (and every sound) while the tab is hidden, and resumes it on return. */
 export function installMusic() {
-  const kick = () => {
-    if (enabled) void startMusic()
-  }
   const onVisibility = () => {
     if (!ctx) return
     if (document.hidden) void ctx.suspend()
     else if (enabled) void ctx.resume()
   }
-  window.addEventListener('pointerdown', kick, { once: true, capture: true })
-  window.addEventListener('keydown', kick, { once: true, capture: true })
   document.addEventListener('visibilitychange', onVisibility)
   return () => {
-    window.removeEventListener('pointerdown', kick, { capture: true })
-    window.removeEventListener('keydown', kick, { capture: true })
     document.removeEventListener('visibilitychange', onVisibility)
   }
 }
