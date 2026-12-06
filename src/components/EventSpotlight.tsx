@@ -38,7 +38,7 @@ export default function EventSpotlight({ event }: { event: EventItem }) {
     <article key={event.slug} aria-labelledby="spotlight-title" className="spotlight-in relative overflow-hidden rounded-2xl text-white shadow-[0_30px_80px_rgba(0,0,0,0.35)]">
       <div className="grid md:grid-cols-[1.15fr_0.75fr_1fr]">
         {/* Pitch */}
-        <div className="relative flex min-h-[20rem] flex-col items-end justify-end gap-4 bg-[linear-gradient(135deg,#ffb36b_0%,#faa41a_30%,#f05a1a_100%)] p-8 text-right sm:p-10">
+        <div className="relative flex min-h-[20rem] flex-col items-start justify-end gap-4 bg-[linear-gradient(135deg,#ffb36b_0%,#faa41a_30%,#f05a1a_100%)] p-6 text-left sm:items-end sm:p-10 sm:text-right">
           <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.3em] text-white/80">
             {t.events.spotlight} · {t.events.categories[event.category]}
           </p>

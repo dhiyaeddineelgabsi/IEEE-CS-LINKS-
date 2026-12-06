@@ -105,7 +105,7 @@ export default function EventsArchive() {
         hint={null}
       />
 
-      {/* Filters: search, type and year in one row, like a toolbar */}
+      {/* Filters: search, type and year in one row, like a toolbar (phones: two selects per line, "clear" below) */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <input
           type="search"
@@ -116,7 +116,7 @@ export default function EventsArchive() {
           className={`${field} min-w-0 flex-1`}
         />
         <div className="flex min-w-0 flex-wrap gap-3 sm:flex-nowrap">
-          <select value={category} onChange={(e) => set("category", e.target.value)} aria-label={t.events.category} className={`${field} min-w-0 flex-1 sm:w-auto sm:flex-none`}>
+          <select value={category} onChange={(e) => set("category", e.target.value)} aria-label={t.events.category} className={`${field} min-w-0 flex-1 basis-[40%] sm:w-auto sm:flex-none sm:basis-auto`}>
             <option value="">{t.events.allTypes}</option>
             {categories.map((c) => (
               <option key={c} value={c}>
@@ -124,7 +124,7 @@ export default function EventsArchive() {
               </option>
             ))}
           </select>
-          <select value={year} onChange={(e) => pickYear(e.target.value)} aria-label={t.events.year} className={`${field} min-w-0 flex-1 sm:w-auto sm:flex-none`}>
+          <select value={year} onChange={(e) => pickYear(e.target.value)} aria-label={t.events.year} className={`${field} min-w-0 flex-1 basis-[40%] sm:w-auto sm:flex-none sm:basis-auto`}>
             <option value="">{t.events.allYears}</option>
             {eventYears.map((y) => (
               <option key={y} value={y}>
@@ -139,7 +139,7 @@ export default function EventsArchive() {
                 setQuery("");
                 setParams(new URLSearchParams({ year: "" }), { replace: true });
               }}
-              className="shrink-0 rounded-full border border-cs-orange/70 px-4 py-2 text-sm font-semibold text-fg transition-colors hover:bg-cs-orange hover:text-slate-900"
+              className="shrink-0 basis-full rounded-full border border-cs-orange/70 px-4 py-2 text-sm sm:basis-auto font-semibold text-fg transition-colors hover:bg-cs-orange hover:text-slate-900"
             >
               {t.events.clear}
             </button>

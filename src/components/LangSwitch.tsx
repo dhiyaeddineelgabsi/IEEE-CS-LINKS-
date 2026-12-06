@@ -39,7 +39,7 @@ export default function LangSwitch() {
                 /* storage unavailable */
               }
             }}
-            className="rounded-full px-2.5 py-1 text-muted transition-colors duration-200 hover:text-brand"
+            className="relative rounded-full px-2.5 py-1 text-muted after:absolute after:-inset-y-2 after:inset-x-0 transition-colors duration-200 hover:text-brand"
           >
             {code}
           </Link>

@@ -49,7 +49,7 @@ export default function Carousel({ children, label }: { children: ReactNode; lab
             aria-label={`${i + 1} / ${items.length}`}
             aria-current={i === index}
             onClick={() => goTo(i)}
-            className={`h-2 rounded-full transition-all duration-300 ${
+            className={`relative after:absolute after:-inset-x-1 after:-inset-y-4 h-2 rounded-full transition-all duration-300 ${
               i === index ? 'w-6 bg-brand' : 'w-2 bg-line'
             }`}
           />

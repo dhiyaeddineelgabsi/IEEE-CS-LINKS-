@@ -99,13 +99,13 @@ export default function Achievements() {
                               </Link>
                             )}
                             {a.url && (
-                              <a href={a.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-brand hover:underline">
+                              <a href={a.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 py-1.5 text-brand hover:underline">
                                 {t.achievements.proof}
                                 <FaExternalLinkAlt aria-hidden="true" className="h-3 w-3" />
                               </a>
                             )}
                             {a.project && (
-                              <Link to={path('/projects')} className="inline-flex items-center gap-1.5 text-brand hover:underline">
+                              <Link to={path('/projects')} className="inline-flex items-center gap-1.5 py-1.5 text-brand hover:underline">
                                 {t.achievements.seeProject}
                                 <FaArrowRight aria-hidden="true" className="h-3 w-3" />
                               </Link>

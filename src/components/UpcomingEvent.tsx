@@ -188,7 +188,7 @@ function GlassCountdown({ ms, label }: { ms: number; label: { label: string; day
           {i > 0 && <span aria-hidden="true" className="text-subtle">:</span>}
           <span className="flex w-12 flex-col items-center leading-none">
             <span className="font-display text-xl font-bold tabular-nums text-fg">{String(value).padStart(2, '0')}</span>
-            <span className="mt-1 text-[9px] font-medium uppercase tracking-wider text-subtle">{unit}</span>
+            <span className="mt-1 text-[10px] font-medium uppercase tracking-wider text-subtle">{unit}</span>
           </span>
         </div>
       ))}
