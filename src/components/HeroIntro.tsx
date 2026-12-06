@@ -172,7 +172,9 @@ export default function HeroIntro() {
   if (!host) return null
 
   const letters = {
-    x: 500,
+    // 488, not 500: text-anchor centres the advance, which includes the trailing -18 letter
+    // spacing after the S; measured, the ink of "CS" sits 12 units right of 500 otherwise.
+    x: 488,
     y: 300,
     textAnchor: 'middle',
     dominantBaseline: 'central',
@@ -227,7 +229,7 @@ export default function HeroIntro() {
           </linearGradient>
         </g>
       </svg>
-      <p className="intro-caption absolute inset-x-0 bottom-[14%] text-center font-mono text-[11px] uppercase tracking-[0.35em] text-white/60">
+      <p className="intro-caption absolute inset-x-0 bottom-[14%] pl-[calc(1.5rem+0.35em)] pr-6 text-center font-mono text-[11px] uppercase tracking-[0.35em] text-balance text-white/60">
         IEEE Computer Society · ENIT Student Chapter
       </p>
     </div>,
