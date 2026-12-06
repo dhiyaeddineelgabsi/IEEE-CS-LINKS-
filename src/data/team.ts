@@ -67,6 +67,7 @@ export const boards: Board[] = [
         role: { fr: 'Secrétaire générale', en: 'General Secretary' },
         roleKey: 'secretary',
         photo: '/team/secretary.webp',
+        funPhoto: '/team/secretary-fun.webp',
         linkedin: 'https://www.linkedin.com/in/nour-zouari-062113287/',
         nickname: 'madame l secretaire',
       },
