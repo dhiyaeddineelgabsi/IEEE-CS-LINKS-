@@ -264,6 +264,7 @@ const fr = {
     demo: 'Démo',
     slides: 'Présentation',
     close: 'Fermer le projet',
+    seeAward: 'Voir la distinction',
     idea: {
       title: 'Vous avez une idée de projet ?',
       text: 'Parlez-nous-en : nous aidons les membres à transformer leurs idées en vrais projets, de la première esquisse à la démo.',
