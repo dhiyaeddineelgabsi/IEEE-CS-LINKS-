@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
+import { projectAward } from '../data/achievements'
 import { projects } from '../data/projects'
+import AwardPill from './AwardPill'
 import { useI18n } from '../i18n'
 import ClickCursor from './ClickCursor'
 import HoverLabel from './HoverLabel'
@@ -59,7 +61,9 @@ export default function ProjectStack() {
   return (
     <div className="@container mx-auto w-full max-w-2xl">
       <ul ref={listRef} className="[perspective:80cqw]">
-        {projects.map((project, index) => (
+        {projects.map((project, index) => {
+          const award = projectAward(project.id)
+          return (
           <li key={project.id} className="relative flex h-[calc(2.5rem+26cqw)] items-center [transform-style:preserve-3d]">
             <button
               type="button"
@@ -86,6 +90,7 @@ export default function ProjectStack() {
                 className="relative flex h-10 items-center justify-center gap-2 truncate rounded-sm px-4 text-sm text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),inset_0_-2px_0_rgba(0,0,0,0.25)] transition-[filter] group-hover:brightness-110 sm:text-base"
                 style={{ backgroundColor: project.color }}
               >
+                {award?.award && <AwardPill label={award.award[lang]} />}
                 <span className="font-display font-bold">{project.name}</span>
                 <span className="truncate opacity-85">{project.tagline[lang]}</span>
               </span>
@@ -96,7 +101,8 @@ export default function ProjectStack() {
               )}
             </button>
           </li>
-        ))}
+          )
+        })}
       </ul>
       {open && (
         <ProjectFolder

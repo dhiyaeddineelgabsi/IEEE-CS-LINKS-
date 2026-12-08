@@ -266,6 +266,7 @@ const en: Dictionary = {
     demo: 'Demo',
     slides: 'Presentation',
     close: 'Close the project',
+    seeAward: 'See the award',
     idea: {
       title: 'Have an idea for a project?',
       text: 'Tell us about it: we help members turn their ideas into real projects, from the first sketch to the demo.',

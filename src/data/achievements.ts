@@ -83,10 +83,10 @@ const all: Achievement[] = [
     url: CSTAM3,
   },
   {
-    id: 'cstam3-olivesoft-top3',
+    id: 'cstam3-olivesoft-2nd',
     date: '2026-11',
-    title: L('Top 3 · Défi OliveSoft, CSTAM 3.0', 'Top 3 · OliveSoft challenge, CSTAM 3.0'),
-    description: L('Plateforme de veille d’appels d’offres.', 'Tender intelligence platform.'),
+    title: L('Deuxième place au défi OliveSoft du CSTAM 3.0', 'Second place in the OliveSoft challenge at CSTAM 3.0'),
+    description: L('Sur le podium du défi avec une plateforme de veille d’appels d’offres.', 'On the challenge podium with a tender intelligence platform.'),
     level: 'national',
     recipient: L('Équipe Integrale IT · OliveBranch', 'Team Integrale IT · OliveBranch'),
     image: '/achievements/cstam3-olivebranch-team.webp',
@@ -104,7 +104,7 @@ const all: Achievement[] = [
         alt: L('Les finalistes du défi OliveSoft avec leurs certificats au CSTAM 3.0', 'OliveSoft challenge finalists with their certificates at CSTAM 3.0'),
       },
     ],
-    award: L('Top 3', 'Top 3'),
+    award: L('2e place', '2nd place'),
     subject: L('OliveBranch', 'OliveBranch'),
     issuer: 'CSTAM 3.0',
     color: '#1d6f63',
@@ -178,3 +178,7 @@ const all: Achievement[] = [
 export const achievements: Achievement[] = all
   .filter((a) => !a.draft || __SHOW_DRAFTS__)
   .sort((a, b) => b.date.localeCompare(a.date))
+
+/** The award a project won (from its linked achievement), to show on the project itself. */
+export const projectAward = (projectId: string): Achievement | undefined =>
+  achievements.find((a) => a.project === projectId && a.award && !a.pending)

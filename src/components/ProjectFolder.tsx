@@ -1,5 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
-import { FaArrowRight, FaGithub, FaGlobe, FaPlay, FaRegFileAlt, FaTimes } from 'react-icons/fa'
+import { Link } from 'react-router-dom'
+import { FaArrowRight, FaGithub, FaGlobe, FaPlay, FaRegFileAlt, FaTimes, FaTrophy } from 'react-icons/fa'
+import { projectAward } from '../data/achievements'
 import type { Project } from '../data/projects'
 import { useI18n } from '../i18n'
 
@@ -35,7 +37,8 @@ interface Props {
  * the viewer while it grows into the folder, then the cover slides up.
  */
 export default function ProjectFolder({ project, index, total, origin, onClosed }: Props) {
-  const { lang, t } = useI18n()
+  const { lang, t, path } = useI18n()
+  const award = projectAward(project.id)
   const BACK = tint(project.color, 55, '#2a2c31')
   const FRONT = tint(project.color, 32, '#1f2125')
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -193,6 +196,24 @@ export default function ProjectFolder({ project, index, total, origin, onClosed 
                   {project.tagline[lang]}
                 </p>
               </div>
+              {award?.award && (
+                <div className="flex max-w-2xl flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-cs-orange/40 bg-cs-orange/10 px-4 py-3 shadow-[0_0_40px_-12px_rgba(250,164,26,0.6)]">
+                  <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cs-orange text-[#3a2500]">
+                    <FaTrophy className="h-4 w-4" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-display text-lg font-extrabold text-[#ffc861]">{award.award[lang]}</span>
+                    <span className="block text-xs text-white/70 sm:text-sm">{award.title[lang]}</span>
+                  </span>
+                  <Link
+                    to={path('/achievements')}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#ffc861] hover:underline focus-visible:outline-2 focus-visible:outline-white"
+                  >
+                    {t.projects.seeAward}
+                    <FaArrowRight aria-hidden="true" className="h-3 w-3" />
+                  </Link>
+                </div>
+              )}
               <p className="max-w-2xl text-sm leading-relaxed text-white/70">{project.description[lang]}</p>
               <div className="max-w-2xl border-l-2 pl-4" style={{ borderColor: project.color }}>
                 <p className="font-mono text-[11px] uppercase tracking-widest text-white/45">{t.projects.impact}</p>
