@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
+import { Analytics } from '@vercel/analytics/react'
 import '@fontsource-variable/inter'
 import '@fontsource-variable/montserrat'
 import '@fontsource/allura/latin-400.css'
@@ -14,6 +15,9 @@ const app = (
     <BrowserRouter>
       <App />
     </BrowserRouter>
+    {/* Visit counts (Vercel Web Analytics: no cookies). Client only: it renders nothing, so
+        it is not part of the prerendered HTML; route changes are tracked through the history API. */}
+    <Analytics />
   </StrictMode>
 )
 
